@@ -1,0 +1,1219 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+    <title>Carta Oficial | Bar Luna Llena 16 — Santa Catalina, Palma</title>
+    <meta name="description" content="Carta gastronómica oficial de Bar Luna Llena 16 en Santa Catalina, Palma de Mallorca. 29 especialidades caseras con precios transparentes e información oficial de alérgenos.">
+    <meta name="robots" content="noindex, nofollow">
+    <link rel="icon" type="image/png" href="../assets/favicon-512x512.png">
+
+    <!-- Tipografías Editoriales Finas: Cormorant Garamond (Títulos) + Albert Sans (Cuerpo) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@400;500;600;700&family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;0,9..144,800;1,9..144,500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../assets/tailwind.min.css">
+
+    <style>
+        :root {
+            --bg-dark: #070A14;
+            --paper: #FAF8F4;
+            --ink: #231F1B;
+            --ink-soft: #6C6359;
+            --bronze: #8F7356;
+            --liver-red: #722024;
+            --hairline: rgba(35, 31, 27, 0.11);
+            --gold: #C5A059;
+        }
+
+        *, *::before, *::after { box-sizing: border-box; }
+        html, body { max-width: 100%; overflow-x: hidden; }
+
+        body {
+            background-color: var(--paper);
+            color: var(--ink);
+            font-family: 'Albert Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+            font-size: 16px;
+            line-height: 1.5;
+            margin: 0;
+            padding: 0;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        ::selection { background: var(--liver-red); color: #FFFFFF; }
+
+        .font-serif-ed { font-family: 'Cormorant Garamond', Georgia, serif; }
+        .font-title-md { font-family: 'Albert Sans', sans-serif; }
+        .font-body-md { font-family: 'Albert Sans', sans-serif; }
+        .text-secondary { color: var(--gold); }
+        .bg-surface-dim { background-color: #050811; }
+
+        /* =====================================================================
+           HEADER NEGRO CON AUTO-HIDE FLUIDO + SELECTOR DE IDIOMAS CON BANDERA
+           ===================================================================== */
+        .carta-header {
+            position: fixed;
+            top: 0; left: 0; right: 0;
+            z-index: 60;
+            background: rgba(7, 10, 20, 0.96);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+            transform: translateY(0);
+            transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+            will-change: transform;
+        }
+        .carta-header.is-hidden { transform: translateY(-100%); }
+        .carta-header-inner {
+            width: 100%;
+            max-width: 1120px;
+            margin: 0 auto;
+            height: 54px;
+            padding: 0 18px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+        }
+        .close-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            min-height: 40px;
+            color: #FFFFFF;
+            background: transparent;
+            border: none;
+            font-family: inherit;
+            font-size: 14px;
+            font-weight: 600;
+            letter-spacing: 0.04em;
+            padding: 6px 6px 6px 0;
+            cursor: pointer;
+            transition: opacity 0.2s ease;
+        }
+        .close-btn:hover { opacity: 0.78; }
+
+        .lang-drawer {
+            display: inline-flex;
+            align-items: center;
+            justify-content: flex-end;
+            gap: 2px;
+        }
+        .lang-others {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            overflow: hidden;
+            max-width: 0;
+            opacity: 0;
+            transform: translateX(12px);
+            pointer-events: none;
+            transition:
+                max-width 0.38s cubic-bezier(0.22, 1, 0.36, 1),
+                opacity 0.28s ease,
+                transform 0.38s cubic-bezier(0.22, 1, 0.36, 1),
+                margin-right 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+            margin-right: 0;
+        }
+        .lang-drawer.is-open .lang-others {
+            max-width: 160px;
+            opacity: 1;
+            transform: translateX(0);
+            pointer-events: auto;
+            margin-right: 8px;
+        }
+        .lang-btn {
+            position: relative;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 36px;
+            min-width: 30px;
+            background: transparent;
+            border: none;
+            color: rgba(255, 255, 255, 0.72);
+            font-family: inherit;
+            font-size: 14px;
+            font-weight: 600;
+            letter-spacing: 0.08em;
+            padding: 5px 6px 8px;
+            cursor: pointer;
+            white-space: nowrap;
+            transition: color 0.2s ease;
+        }
+        .lang-btn:hover, .lang-btn.is-current { color: #FFFFFF; }
+        .lang-btn::after {
+            content: "";
+            position: absolute;
+            left: 4px; right: 4px; bottom: 1px;
+            height: 3.5px; border-radius: 999px; opacity: 1;
+            box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.22);
+        }
+        .lang-btn[data-lang="es"]::after {
+            background: linear-gradient(90deg, #E11D2E 0%, #E11D2E 24%, #FFD400 24%, #FFD400 76%, #E11D2E 76%, #E11D2E 100%);
+        }
+        .lang-btn[data-lang="en"]::after {
+            background: linear-gradient(90deg, #2563EB 0%, #2563EB 30%, #FFFFFF 30%, #FFFFFF 41%, #EF233C 41%, #EF233C 59%, #FFFFFF 59%, #FFFFFF 70%, #2563EB 70%, #2563EB 100%);
+        }
+        .lang-btn[data-lang="de"]::after {
+            background: linear-gradient(90deg, #111111 0%, #111111 33%, #FF1E1E 33%, #FF1E1E 67%, #FFD500 67%, #FFD500 100%);
+            box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.32);
+        }
+
+        /* =====================================================================
+           CARTA EDITORIAL A PANTALLA COMPLETA (#FAF8F4) + ZIG-ZAG
+           ===================================================================== */
+        .carta-page {
+            width: 100%;
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 74px 16px 56px;
+        }
+        @media (min-width: 640px) { .carta-page { padding: 92px 32px 80px; } }
+        @media (min-width: 1024px) { .carta-page { padding: 104px 48px 96px; } }
+
+        .carta-masthead {
+            position: relative;
+            text-align: center;
+            padding: 8px 0 4px;
+            margin-bottom: 18px;
+        }
+        .masthead-h1 {
+            position: relative;
+            font-family: 'Fraunces', Georgia, serif;
+            font-optical-sizing: auto;
+            font-weight: 800;
+            font-size: clamp(2.6rem, 8.5vw, 4.6rem);
+            line-height: 1;
+            letter-spacing: -0.02em;
+            color: var(--ink);
+            margin: 0;
+        }
+
+        /* Índice limpio por categorías (sin "Todos", sin píldoras, con rombos) */
+        .cat-nav {
+            display: flex;
+            align-items: center;
+            justify-content: flex-start;
+            gap: 12px;
+            overflow-x: auto;
+            scrollbar-width: none;
+            -ms-overflow-style: none;
+            scroll-padding-inline: 16px;
+            padding: 8px 24px 12px 0;
+            margin-bottom: 32px;
+            border-bottom: 1px solid var(--hairline);
+            -webkit-mask-image: linear-gradient(to right, #000 88%, transparent 100%);
+            mask-image: linear-gradient(to right, #000 88%, transparent 100%);
+        }
+        @media (min-width: 860px) {
+            .cat-nav {
+                justify-content: center;
+                gap: 16px;
+                padding-right: 0;
+                margin-bottom: 54px;
+                -webkit-mask-image: none;
+                mask-image: none;
+            }
+        }
+        .cat-nav::-webkit-scrollbar { display: none; }
+        .cat-sep {
+            flex: none;
+            font-size: 7px;
+            color: var(--liver-red);
+            opacity: 0.6;
+            user-select: none;
+        }
+        .cat-link {
+            flex: none;
+            background: transparent;
+            border: none;
+            border-bottom: 2px solid transparent;
+            color: var(--ink-soft);
+            font-family: inherit;
+            font-size: 13px;
+            font-weight: 600;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            padding: 6px 2px;
+            cursor: pointer;
+            white-space: nowrap;
+            transition: color 0.15s ease, border-color 0.15s ease;
+        }
+        .cat-link:hover { color: var(--ink); }
+        .cat-link[aria-current="true"] {
+            color: var(--ink);
+            border-bottom-color: var(--liver-red);
+        }
+
+        /* Secciones en Zig-Zag Editorial */
+        .editorial-sections {
+            display: flex;
+            flex-direction: column;
+            gap: 40px;
+        }
+        @media (min-width: 900px) {
+            .editorial-sections { gap: 80px; }
+        }
+
+        .editorial-row {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr);
+            gap: 26px;
+            align-items: center;
+        }
+        @media (min-width: 860px) {
+            .editorial-row {
+                grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+                gap: 56px;
+            }
+            .editorial-row.is-flipped .editorial-list-col { order: 2; }
+            .editorial-row.is-flipped .editorial-art-col { order: 1; }
+        }
+
+        /* Fila doble para Sándwiches + Bocadillos (2 columnas limpias en escritorio) */
+        .editorial-pair {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr);
+            gap: 44px;
+        }
+        @media (min-width: 860px) {
+            .editorial-pair {
+                grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+                gap: 56px;
+            }
+        }
+
+        .section-heading-wrap {
+            margin-bottom: 18px;
+        }
+        .section-title {
+            font-family: 'Fraunces', Georgia, serif;
+            font-optical-sizing: auto;
+            font-size: clamp(1.65rem, 3.6vw, 2.2rem);
+            font-weight: 700;
+            letter-spacing: -0.015em;
+            color: var(--liver-red);
+            margin: 0;
+            line-height: 1.12;
+        }
+        .section-note {
+            font-family: 'Fraunces', Georgia, serif;
+            font-style: italic;
+            font-size: 14.5px;
+            font-weight: 500;
+            color: #7A4F26;
+            margin: 5px 0 0;
+        }
+
+        .dish-list {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+        }
+        .dish-row {
+            padding: 11px 0;
+            border-bottom: 1px solid var(--hairline);
+        }
+        .dish-row:first-child { border-top: 1px solid var(--hairline); }
+
+        .dish-top {
+            display: flex;
+            align-items: baseline;
+            justify-content: space-between;
+            gap: 12px;
+        }
+        .dish-title-group {
+            display: flex;
+            align-items: baseline;
+            gap: 8px;
+            min-width: 0;
+            flex: 1;
+        }
+        .dish-num {
+            font-family: 'Fraunces', Georgia, serif;
+            font-size: 15px;
+            font-weight: 700;
+            color: var(--liver-red);
+            min-width: 24px;
+            flex-shrink: 0;
+            font-variant-numeric: tabular-nums;
+        }
+        .dish-name {
+            font-size: 15.5px;
+            font-weight: 500;
+            color: var(--ink);
+            line-height: 1.4;
+        }
+        .dish-price {
+            font-size: 15px;
+            font-weight: 600;
+            font-variant-numeric: tabular-nums;
+            color: var(--ink);
+            white-space: nowrap;
+            flex-shrink: 0;
+        }
+
+        /* Iconos Oficiales PNG de Alérgenos (Directos sobre papel, sin cajas) */
+        .dish-allergens {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 6px;
+            padding-left: 32px;
+            margin-top: 6px;
+        }
+        .al-btn {
+            position: relative;
+            width: 21px;
+            height: 21px;
+            border-radius: 50%;
+            background: transparent;
+            border: none;
+            padding: 0;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            transition: transform 0.15s ease;
+        }
+        @media (pointer: coarse) {
+            .al-btn { width: 25px; height: 25px; }
+            .dish-allergens { gap: 7px; }
+        }
+        .al-btn img {
+            width: 100%;
+            height: 100%;
+            display: block;
+            object-fit: contain;
+        }
+        .al-btn:hover, .al-btn:focus-visible, .al-btn.is-active {
+            transform: scale(1.16);
+            outline: none;
+        }
+        .al-btn.is-active {
+            box-shadow: 0 0 0 1.5px var(--paper), 0 0 0 3px var(--liver-red);
+        }
+        .al-active-name {
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--ink);
+            margin-left: 4px;
+            opacity: 0;
+            transition: opacity 0.18s ease;
+            white-space: nowrap;
+        }
+        .al-active-name.is-visible {
+            opacity: 1;
+        }
+        @media (hover: hover) {
+            .al-btn[data-tip]::after {
+                content: attr(data-tip);
+                position: absolute;
+                top: calc(100% + 5px);
+                left: 50%;
+                transform: translateX(-50%);
+                background-color: #FFFFFF;
+                color: var(--ink);
+                border: 1px solid rgba(35, 31, 27, 0.16);
+                box-shadow: 0 4px 12px rgba(35, 31, 27, 0.08);
+                font-size: 11px;
+                font-weight: 600;
+                padding: 2px 7px;
+                border-radius: 3px;
+                white-space: nowrap;
+                opacity: 0;
+                pointer-events: none;
+                transition: opacity 0.15s ease;
+                z-index: 30;
+            }
+            .al-btn:hover::after, .al-btn:focus-visible::after { opacity: 1; }
+        }
+
+        /* Columna de Ilustración 3D flotante */
+        .editorial-art-col {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .art-frame {
+            position: relative;
+            width: 100%;
+            max-width: 255px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 4px 0;
+        }
+        @media (min-width: 640px) {
+            .art-frame { max-width: 310px; }
+        }
+        @media (min-width: 860px) {
+            .art-frame { max-width: 380px; }
+        }
+        .art-img {
+            width: 100%;
+            height: auto;
+            max-height: 220px;
+            object-fit: contain;
+            display: block;
+            filter: drop-shadow(0 18px 26px rgba(35, 31, 27, 0.16));
+        }
+        @media (min-width: 860px) {
+            .art-img { max-height: 280px; }
+        }
+
+        /* =====================================================================
+           BANDA DIFERENCIADA DE GUÍA DE ALÉRGENOS (Piedra Arena #EFEAE0)
+           ===================================================================== */
+        .allergen-band {
+            width: 100%;
+            background-color: #EFEAE0;
+            color: var(--ink);
+            border-top: 1px solid rgba(35, 31, 27, 0.08);
+        }
+        .allergen-guide {
+            width: 100%;
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 36px 18px 40px;
+        }
+        @media (min-width: 640px) {
+            .allergen-guide { padding: 44px 32px 48px; }
+        }
+        @media (min-width: 1024px) {
+            .allergen-guide { padding: 48px 48px 52px; }
+        }
+        .legend-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 8px 16px;
+            margin-top: 16px;
+        }
+        @media (min-width: 640px) {
+            .legend-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px 20px; }
+        }
+        .legend-filter-btn {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            min-height: 36px;
+            background: transparent;
+            color: var(--ink);
+            border: none;
+            padding: 4px 2px;
+            font-family: inherit;
+            font-size: 13.5px;
+            font-weight: 600;
+            cursor: pointer;
+            text-align: left;
+            transition: opacity 0.15s ease;
+        }
+        .legend-filter-btn:hover { opacity: 0.72; }
+        .legend-filter-btn[aria-pressed="true"] {
+            color: var(--liver-red);
+            font-weight: 700;
+            text-decoration: line-through;
+        }
+        .legend-icon-img {
+            width: 22px;
+            height: 22px;
+            flex-shrink: 0;
+            display: block;
+            object-fit: contain;
+        }
+        .allergens-notice-box {
+            margin-top: 22px;
+            padding-top: 16px;
+            border-top: 1px solid rgba(35, 31, 27, 0.12);
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            max-width: 65ch;
+        }
+        .allergens-notice-text {
+            font-size: 14px;
+            font-weight: 500;
+            color: #231F1B;
+            line-height: 1.55;
+            margin: 0;
+        }
+
+        /* Footer Social Pills */
+        .wrapper { display: inline-flex; list-style: none; }
+        .wrapper .icon {
+            position: relative; background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 50%;
+            width: 42px; height: 42px; display: flex; justify-content: center; align-items: center;
+            cursor: pointer; color: rgba(255, 255, 255, 0.8);
+            transition: all 0.25s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+        }
+        .wrapper .icon:hover { border-color: var(--gold); color: #E5C98D; transform: translateY(-2px); }
+        .wrapper .tooltip {
+            position: absolute; top: 0; font-size: 13px; background: #111827; color: #fff;
+            padding: 4px 8px; border-radius: 6px; opacity: 0; pointer-events: none; white-space: nowrap; transition: all 0.25s ease;
+        }
+        .wrapper .icon:hover .tooltip { top: -36px; opacity: 1; }
+    </style>
+</head>
+<body>
+
+    <!-- Header Negro Fijo con Smart Auto-Hide -->
+    <header id="carta-header" class="carta-header">
+        <div class="carta-header-inner">
+            <button type="button" id="close-carta-btn" class="close-btn">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M19 12H5"></path>
+                    <path d="m12 19-7-7 7-7"></path>
+                </svg>
+                <span data-i18n="close_label">Cerrar</span>
+            </button>
+
+            <div id="lang-drawer" class="lang-drawer" role="group" aria-label="Idioma">
+                <div id="lang-others" class="lang-others" aria-hidden="true"></div>
+                <button type="button" id="lang-current-btn" class="lang-btn is-current" data-lang="es" aria-expanded="false">ES</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Carta Editorial a Pantalla Completa -->
+    <main id="carta-digital" class="carta-page" itemscope itemtype="https://schema.org/Menu">
+        <meta itemprop="name" content="Carta Oficial - Bar Luna Llena 16">
+
+        <header class="carta-masthead">
+            <h1 class="masthead-h1" data-i18n="giant_word">La Carta</h1>
+        </header>
+
+        <nav class="cat-nav" aria-label="Secciones de la carta">
+            <button type="button" class="cat-link" data-target="sec-desayunos" aria-current="true" data-i18n="cat_desayunos">Desayunos</button>
+            <span class="cat-sep" aria-hidden="true">◆</span>
+            <button type="button" class="cat-link" data-target="sec-cafes" data-i18n="cat_cafes">Cafés</button>
+            <span class="cat-sep" aria-hidden="true">◆</span>
+            <button type="button" class="cat-link" data-target="sec-sandwiches-bocadillos" data-i18n="cat_sand_boc">Sándwiches &amp; Bocadillos</button>
+            <span class="cat-sep" aria-hidden="true">◆</span>
+            <button type="button" class="cat-link" data-target="sec-picar" data-i18n="cat_picar">Para Picar</button>
+            <span class="cat-sep" aria-hidden="true">◆</span>
+            <button type="button" class="cat-link" data-target="sec-menus" data-i18n="cat_menus">Hamburguesa y Menús</button>
+            <span class="cat-sep" aria-hidden="true">◆</span>
+            <button type="button" class="cat-link" data-target="sec-combinados" data-i18n="cat_combinados">Platos Combinados</button>
+        </nav>
+
+        <div id="menu-blocks" class="editorial-sections"></div>
+
+        <div id="menu-empty-state" hidden style="text-align:center; padding: 32px 16px;">
+            <p style="font-weight:600; margin:0 0 12px; color: var(--ink);" data-i18n="menu_search_empty_title">No hay platos con los filtros de alérgenos activos</p>
+            <button type="button" id="reset-all-filters"
+                style="background:var(--ink); color:var(--paper); border:none; border-radius:4px; padding:10px 18px; font-size:13px; font-weight:600; text-transform:uppercase; letter-spacing:0.08em; cursor:pointer;"
+                data-i18n="menu_search_reset">Ver toda la carta</button>
+        </div>
+    </main>
+
+    <!-- Banda Independiente: Guía de Alérgenos (Piedra Arena #EFEAE0) -->
+    <section id="guia-alergenos" class="allergen-band" aria-label="Guía de alérgenos">
+        <div class="allergen-guide">
+            <div class="flex flex-wrap items-baseline justify-between gap-2">
+                <h2 class="font-serif-ed" style="font-family:'Fraunces',Georgia,serif; font-size:1.35rem; font-weight:700; margin:0; color:var(--liver-red);" data-i18n="legend_title">
+                    Guía de Alérgenos
+                </h2>
+                <button type="button" id="clear-allergen-filters" hidden
+                    style="background:transparent; border:none; color:var(--liver-red); text-decoration:underline; font-size:13px; font-weight:600; cursor:pointer; padding:0;"
+                    data-i18n="allergen_clear">Mostrar todos</button>
+            </div>
+            <p style="font-size: 13.5px; color: #3D352E; margin: 4px 0 0; font-weight: 500;" data-i18n="legend_hint">
+                Toca cualquier icono para ocultar los platos que contienen ese alérgeno (Reglamento UE 1169/2011).
+            </p>
+            <div id="allergen-legend-grid" class="legend-grid"></div>
+            <div class="allergens-notice-box">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#722024" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0; margin-top:2px;" aria-hidden="true">
+                    <circle cx="12" cy="12" r="10"></circle>
+                    <line x1="12" y1="16" x2="12" y2="12"></line>
+                    <line x1="12" y1="8" x2="12.01" y2="8"></line>
+                </svg>
+                <p class="allergens-notice-text" data-i18n="menu_allergens_notice">
+                    Si presenta alguna alergia o intolerancia alimentaria, consulte siempre con nuestro personal antes de realizar su pedido.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer Oficial -->
+    <footer class="bg-surface-dim full-width py-14 text-white">
+        <div style="max-width:1400px;margin:0 auto;padding:0 24px;">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-12 text-center md:text-left items-start">
+                <div class="flex flex-col items-center md:items-start gap-4">
+                    <a href="../index.html#inicio" class="block transition-transform duration-300 hover:scale-105">
+                        <img src="../assets/NEWLOGO.webp" alt="Logo Bar Luna Llena"
+                            class="w-20 h-20 md:w-24 md:h-24 rounded-full border border-secondary/30 object-cover"
+                            loading="lazy" decoding="async" width="96" height="96">
+                    </a>
+                    <div>
+                        <h3 class="font-title-md text-lg text-white font-semibold tracking-wide">Bar Luna Llena</h3>
+                        <p data-i18n="footer_slogan" class="text-sm text-secondary/85 mt-1 font-medium font-body-md">El bar del barrio</p>
+                    </div>
+                    <div class="mt-2">
+                        <ul class="wrapper !w-auto !p-0 !m-0 flex flex-wrap !justify-center md:!justify-start">
+                            <li class="icon google-maps !m-1.5 md:!ml-0 md:!mr-2.5">
+                                <a href="https://maps.app.goo.gl/Wvg1TphkJxpHRdtUA?g_st=ic" target="_blank" rel="noopener noreferrer"
+                                    style="color:inherit;text-decoration:none;display:flex;align-items:center;justify-content:center;width:100%;height:100%;" aria-label="Reseñas en Google Maps">
+                                    <span data-i18n="footer_tooltip_reviews" class="tooltip">Reseñas</span>
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                        <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle>
+                                    </svg>
+                                </a>
+                            </li>
+                            <li class="icon instagram !m-1.5 md:!mx-2.5">
+                                <a href="#" onclick="return false;" style="color:inherit;text-decoration:none;display:flex;align-items:center;justify-content:center;width:100%;height:100%;" aria-label="Instagram">
+                                    <span data-i18n="footer_tooltip_maintenance" class="tooltip">En mantenimiento</span>
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                        <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+                                    </svg>
+                                </a>
+                            </li>
+                            <li class="icon facebook !m-1.5 md:!ml-2.5 md:!mr-0">
+                                <a href="#" onclick="return false;" style="color:inherit;text-decoration:none;display:flex;align-items:center;justify-content:center;width:100%;height:100%;" aria-label="Facebook">
+                                    <span data-i18n="footer_tooltip_maintenance" class="tooltip">En mantenimiento</span>
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                        <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path>
+                                    </svg>
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="flex flex-col items-center md:items-start">
+                    <h4 data-i18n="footer_col_nav" class="font-title-md text-xs uppercase tracking-[0.24em] font-semibold text-secondary mb-5">Navegación</h4>
+                    <nav class="flex flex-col gap-2.5 items-center md:items-start w-full">
+                        <a href="../index.html#inicio" data-i18n="nav_inicio" class="font-body-md text-sm text-white/70 hover:text-secondary uppercase tracking-[0.14em] transition-colors py-1">Inicio</a>
+                        <a href="../index.html#origen" data-i18n="nav_historia" class="font-body-md text-sm text-white/70 hover:text-secondary uppercase tracking-[0.14em] transition-colors py-1">Historia</a>
+                        <a href="#carta-digital" data-i18n="nav_carta" class="font-body-md text-sm text-secondary uppercase tracking-[0.14em] transition-colors py-1">Carta</a>
+                        <a href="../index.html#ubicacion" data-i18n="nav_ubicacion" class="font-body-md text-sm text-white/70 hover:text-secondary uppercase tracking-[0.14em] transition-colors py-1">Dónde estamos</a>
+                        <a href="../index.html#ubicacion" data-i18n="btn_reservar_mesa" class="font-body-md text-sm text-secondary hover:text-secondary/80 uppercase tracking-[0.14em] transition-colors py-1 font-semibold">Reservar Mesa</a>
+                    </nav>
+                </div>
+
+                <div class="flex flex-col items-center md:items-start">
+                    <h4 data-i18n="footer_col_legal" class="font-title-md text-xs uppercase tracking-[0.24em] font-semibold text-secondary mb-5">Legal &amp; Pagos</h4>
+                    <div class="flex flex-col gap-2 items-center md:items-start w-full mb-6">
+                        <a data-i18n="footer_legal_aviso" href="../legal.html#aviso" class="font-body-md text-xs text-white/60 hover:text-secondary uppercase tracking-[0.16em] transition-colors py-1">Aviso Legal</a>
+                        <a data-i18n="footer_legal_terminos" href="../legal.html#terminos" class="font-body-md text-xs text-white/60 hover:text-secondary uppercase tracking-[0.16em] transition-colors py-1">Términos y Condiciones</a>
+                        <a data-i18n="footer_legal_privacidad" href="../legal.html#privacidad" class="font-body-md text-xs text-white/60 hover:text-secondary uppercase tracking-[0.16em] transition-colors py-1">Privacidad</a>
+                        <a data-i18n="footer_legal_cookies" href="../legal.html#cookies" class="font-body-md text-xs text-white/60 hover:text-secondary uppercase tracking-[0.16em] transition-colors py-1">Cookies</a>
+                    </div>
+                    <div class="flex items-center gap-3" style="opacity: 0.9;">
+                        <svg width="38" height="24" viewBox="0 0 38 24" fill="none" aria-label="Visa" class="shadow-md rounded-[4px] overflow-hidden shrink-0">
+                            <rect width="38" height="24" rx="4" fill="#1434CB" />
+                            <text x="19" y="17" text-anchor="middle" font-family="'Albert Sans', sans-serif" font-size="10" font-weight="800" fill="#F7B600" letter-spacing="1">VISA</text>
+                        </svg>
+                        <svg width="38" height="24" viewBox="0 0 38 24" fill="none" aria-label="Mastercard" class="shadow-md rounded-[4px] overflow-hidden shrink-0">
+                            <rect width="38" height="24" rx="4" fill="#FFFFFF" />
+                            <circle cx="15" cy="12" r="7" fill="#EB001B" /><circle cx="23" cy="12" r="7" fill="#F79E1B" fill-opacity="0.85" />
+                        </svg>
+                        <span data-i18n="footer_cards" class="font-body-md text-[13px] tracking-[0.12em] text-white/60 uppercase">Aceptamos tarjetas</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mt-12 pt-8 border-t border-white/5 flex flex-col md:flex-row justify-between items-center gap-4 text-center md:text-left">
+                <span data-i18n="footer_copyright" class="font-body-md text-[13px] tracking-[0.12em] uppercase font-light text-white/60">© 2026 Bar Luna Llena. Todos los derechos reservados.</span>
+                <span class="font-body-md text-[13px] tracking-[0.12em] uppercase font-light text-white/60">
+                    <span data-i18n="footer_made_by">Desarrollado por</span> <a href="https://mynextbymusa.com" target="_blank" rel="noopener noreferrer" class="text-secondary font-medium tracking-[0.2em]">MYNEXT</a>
+                </span>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // 8 Iconos oficiales PNG extraídos de menu-nuevo.md
+        const ALLERGENS = {
+            gluten:   { file: 'gluten.png',   label: { es: 'Gluten',            en: 'Gluten',       de: 'Gluten' } },
+            huevos:   { file: 'huevos.png',   label: { es: 'Huevos',            en: 'Eggs',         de: 'Eier' } },
+            soja:     { file: 'soja.png',     label: { es: 'Soja',              en: 'Soy',          de: 'Soja' } },
+            leche:    { file: 'leche.png',    label: { es: 'Lácteos',           en: 'Dairy',        de: 'Milch' } },
+            frutos:   { file: 'frutos.png',   label: { es: 'Frutos de cáscara', en: 'Tree nuts',    de: 'Schalenfrüchte' } },
+            mostaza:  { file: 'mostaza.png',  label: { es: 'Mostaza',           en: 'Mustard',      de: 'Senf' } },
+            sesamo:   { file: 'sesamo.png',   label: { es: 'Sésamo',            en: 'Sesame',       de: 'Sesam' } },
+            moluscos: { file: 'moluscos.png', label: { es: 'Moluscos',          en: 'Molluscs',     de: 'Weichtiere' } }
+        };
+
+        // Carta oficial actualizada (29 platos exactos de menu-nuevo.md)
+        const MENU_SECTIONS = [
+            {
+                id: 'desayunos', type: 'single', img: './assets/illustrations/desayunos.png',
+                titleKey: 'cat_desayunos', noteKey: null,
+                items: [
+                    { id: 1, price: '5.50€', allergens: ['gluten', 'huevos', 'leche'] },
+                    { id: 2, price: '6.50€', allergens: ['gluten', 'huevos'] },
+                    { id: 3, price: '6.50€', allergens: ['gluten', 'leche'] }
+                ]
+            },
+            {
+                id: 'cafes', type: 'single', img: './assets/illustrations/cafes.png',
+                titleKey: 'cat_cafes', noteKey: null,
+                items: [
+                    { id: 4, price: '1.80€', allergens: [] },
+                    { id: 5, price: '1.80€', allergens: ['leche'] },
+                    { id: 6, price: '2.40€', allergens: ['leche'] },
+                    { id: 7, price: '2.80€', allergens: [] }
+                ]
+            },
+            {
+                id: 'sandwiches-bocadillos', type: 'pair',
+                left: {
+                    titleKey: 'cat_sandwiches', noteKey: null,
+                    items: [
+                        { id: 8,  price: '4.50€', allergens: ['gluten', 'huevos', 'soja', 'leche', 'frutos', 'mostaza', 'sesamo'] },
+                        { id: 9,  price: '5.80€', allergens: ['gluten', 'huevos', 'soja', 'leche', 'frutos', 'mostaza', 'sesamo'] },
+                        { id: 10, price: '5.50€', allergens: ['gluten', 'huevos', 'soja', 'leche', 'frutos', 'mostaza', 'sesamo'] }
+                    ]
+                },
+                right: {
+                    titleKey: 'cat_bocadillos', noteKey: null,
+                    items: [
+                        { id: 11, price: '5.50€', allergens: ['gluten', 'huevos'] },
+                        { id: 12, price: '5.50€', allergens: ['gluten', 'huevos', 'soja'] },
+                        { id: 13, price: '5.50€', allergens: ['gluten', 'huevos', 'soja'] }
+                    ]
+                }
+            },
+            {
+                id: 'picar', type: 'single', img: './assets/illustrations/picar.png',
+                titleKey: 'cat_picar', noteKey: null,
+                items: [
+                    { id: 14, price: '4.50€', allergens: [] },
+                    { id: 15, price: '5.50€', allergens: [] },
+                    { id: 16, price: '5.20€', allergens: ['gluten', 'huevos', 'leche'] },
+                    { id: 17, price: '5.50€', allergens: ['gluten', 'huevos', 'leche'] },
+                    { id: 18, price: '6.80€', allergens: [] },
+                    { id: 19, price: '7.50€', allergens: ['gluten', 'huevos', 'moluscos'] },
+                    { id: 20, price: '8.50€', allergens: ['gluten'] },
+                    { id: 21, price: '6.50€', allergens: [] }
+                ]
+            },
+            {
+                id: 'menus', type: 'single', img: './assets/illustrations/menus.png',
+                titleKey: 'cat_menus', noteKey: 'menus_note',
+                items: [
+                    { id: 22, price: '9.50€',  allergens: ['gluten', 'huevos', 'soja', 'leche', 'frutos', 'sesamo'] },
+                    { id: 23, price: '11.50€', allergens: ['gluten', 'huevos', 'leche'] },
+                    { id: 24, price: '10.50€', allergens: ['gluten', 'huevos', 'leche'] },
+                    { id: 25, price: '11.80€', allergens: [] },
+                    { id: 26, price: '12.50€', allergens: ['gluten', 'huevos', 'soja', 'leche', 'frutos', 'sesamo'] }
+                ]
+            },
+            {
+                id: 'combinados', type: 'single', img: './assets/illustrations/combinados.png',
+                titleKey: 'cat_combinados', noteKey: null,
+                items: [
+                    { id: 27, price: '10.50€', allergens: ['huevos'] },
+                    { id: 28, price: '12.50€', allergens: [] },
+                    { id: 29, price: '12.50€', allergens: [] }
+                ]
+            }
+        ];
+
+        const TRANSLATIONS = {
+            es: {
+                close_label: 'Cerrar',
+                nav_inicio: 'Inicio', nav_historia: 'Historia', nav_carta: 'Carta', nav_ubicacion: 'Dónde estamos', btn_reservar_mesa: 'Reservar Mesa',
+                giant_word: 'La Carta',
+                cat_all: 'Todos', cat_desayunos: 'Desayunos', cat_cafes: 'Cafés',
+                cat_sand_boc: 'Sándwiches & Bocadillos', cat_sandwiches: 'Sándwiches', cat_bocadillos: 'Bocadillos',
+                cat_picar: 'Para Picar', cat_menus: 'Hamburguesa y Menús', cat_combinados: 'Platos Combinados',
+                menus_note: 'Los menús incluyen patatas + bebida',
+                legend_title: 'Guía de Alérgenos', legend_hint: 'Toca cualquier icono para ocultar los platos que contienen ese alérgeno (Reglamento UE 1169/2011).', allergen_clear: 'Mostrar todos',
+                menu_search_empty_title: 'No hay platos con los filtros de alérgenos activos', menu_search_reset: 'Ver toda la carta',
+                menu_allergens_notice: 'Si presenta alguna alergia o intolerancia alimentaria, consulte siempre con nuestro personal antes de realizar su pedido.',
+                footer_slogan: 'El bar del barrio', footer_tooltip_reviews: 'Reseñas', footer_tooltip_maintenance: 'En mantenimiento',
+                footer_col_nav: 'Navegación', footer_col_legal: 'Legal & Pagos', footer_legal_aviso: 'Aviso Legal', footer_legal_terminos: 'Términos y Condiciones', footer_legal_privacidad: 'Privacidad', footer_legal_cookies: 'Cookies',
+                footer_cards: 'Aceptamos tarjetas', footer_copyright: '© 2026 Bar Luna Llena. Todos los derechos reservados.', footer_made_by: 'Desarrollado por',
+                dishes: {
+                    1: 'Café + tostada tomate o croassán',
+                    2: 'Café + tostada huevo revuelto',
+                    3: 'Zumo/Lacao + sandwitch jamón y queso',
+                    4: 'Café solo',
+                    5: 'Café cortado',
+                    6: 'Café con leche',
+                    7: 'Carajillo wishqui',
+                    8: 'Sandwitch mixto',
+                    9: 'Sandwitch pollo',
+                    10: 'Sandwitch tortilla francesa',
+                    11: 'Bocadillo tortilla francesa',
+                    12: 'Bocadillo de pepito de lomo',
+                    13: 'Bocadillo de pollo',
+                    14: 'Ración patatas fritas',
+                    15: 'Ración patatas bravas',
+                    16: 'Nuggets pollo',
+                    17: 'Croquetas de pollo',
+                    18: 'Alitas de pollo',
+                    19: 'Calamares a la romana',
+                    20: 'Falafel con ensalada',
+                    21: 'Ensalada',
+                    22: 'Hamburguesa de ternera con patatas o ensalada',
+                    23: 'Menú Nugget, patatas + bebida',
+                    24: 'Menú Croquetas de pollo, patatas + bebida',
+                    25: 'Menú Alitas de pollo, patatas + bebida',
+                    26: 'Menú Hamburguesa de ternera, patatas + bebida',
+                    27: 'Huevos fritos con salchichas y ensalada',
+                    28: 'Pechuga de pollo con ensalada y patatas',
+                    29: 'Lomo con patatas y ensalada'
+                }
+            },
+            en: {
+                close_label: 'Close',
+                nav_inicio: 'Home', nav_historia: 'Our Story', nav_carta: 'Menu', nav_ubicacion: 'Location', btn_reservar_mesa: 'Book a Table',
+                giant_word: 'The Menu',
+                cat_all: 'All', cat_desayunos: 'Breakfast', cat_cafes: 'Coffees',
+                cat_sand_boc: 'Sandwiches & Baguettes', cat_sandwiches: 'Sandwiches', cat_bocadillos: 'Baguettes',
+                cat_picar: 'Tapas & Bites', cat_menus: 'Burgers & Set Menus', cat_combinados: 'Combo Plates',
+                menus_note: 'Set menus include fries + drink',
+                legend_title: 'Allergen Guide', legend_hint: 'Tap any icon to hide dishes containing that allergen (EU Reg. 1169/2011).', allergen_clear: 'Show all',
+                menu_search_empty_title: 'No dishes match the active allergen filters', menu_search_reset: 'View full menu',
+                menu_allergens_notice: 'If you have any food allergy or intolerance, please always inform our staff before placing your order.',
+                footer_slogan: 'Your neighbourhood bar', footer_tooltip_reviews: 'Reviews', footer_tooltip_maintenance: 'Coming soon',
+                footer_col_nav: 'Navigation', footer_col_legal: 'Legal & Payment', footer_legal_aviso: 'Legal Notice', footer_legal_terminos: 'Terms & Conditions', footer_legal_privacidad: 'Privacy Policy', footer_legal_cookies: 'Cookies Policy',
+                footer_cards: 'Card payments accepted', footer_copyright: '© 2026 Bar Luna Llena. All rights reserved.', footer_made_by: 'Developed by',
+                dishes: {
+                    1: 'Coffee + tomato toast or croissant',
+                    2: 'Coffee + scrambled egg toast',
+                    3: 'Juice/ColaCao + ham & cheese sandwich',
+                    4: 'Espresso',
+                    5: 'Cortado',
+                    6: 'Coffee with milk',
+                    7: 'Whisky carajillo',
+                    8: 'Ham & cheese toastie',
+                    9: 'Chicken sandwich',
+                    10: 'French omelette sandwich',
+                    11: 'French omelette baguette',
+                    12: 'Pork loin baguette (Pepito)',
+                    13: 'Chicken baguette',
+                    14: 'French fries',
+                    15: 'Patatas bravas',
+                    16: 'Chicken nuggets',
+                    17: 'Chicken croquettes',
+                    18: 'Chicken wings',
+                    19: 'Fried calamari',
+                    20: 'Falafel with salad',
+                    21: 'Salad',
+                    22: 'Beef burger with fries or salad',
+                    23: 'Nuggets meal, fries + drink',
+                    24: 'Chicken croquettes meal, fries + drink',
+                    25: 'Chicken wings meal, fries + drink',
+                    26: 'Beef burger meal, fries + drink',
+                    27: 'Fried eggs with sausages and salad',
+                    28: 'Chicken breast with salad and fries',
+                    29: 'Pork loin with fries and salad'
+                }
+            },
+            de: {
+                close_label: 'Schließen',
+                nav_inicio: 'Start', nav_historia: 'Über uns', nav_carta: 'Speisekarte', nav_ubicacion: 'Standort', btn_reservar_mesa: 'Tisch reservieren',
+                giant_word: 'Speisekarte',
+                cat_all: 'Alle', cat_desayunos: 'Frühstück', cat_cafes: 'Kaffee',
+                cat_sand_boc: 'Sandwiches & Baguettes', cat_sandwiches: 'Sandwiches', cat_bocadillos: 'Baguettes',
+                cat_picar: 'Tapas & Snacks', cat_menus: 'Burger & Menüs', cat_combinados: 'Teller-Gerichte',
+                menus_note: 'Menüs inkl. Pommes + Getränk',
+                legend_title: 'Allergenhinweise', legend_hint: 'Tippen Sie auf ein Symbol, um Gerichte damit auszublenden (EU 1169/2011).', allergen_clear: 'Alle anzeigen',
+                menu_search_empty_title: 'Keine Gerichte mit den aktiven Allergenfiltern', menu_search_reset: 'Ganze Karte anzeigen',
+                menu_allergens_notice: 'Bei Lebensmittelallergien oder Unverträglichkeiten informieren Sie bitte vor Ihrer Bestellung unser Personal.',
+                footer_slogan: 'Die Bar des Viertels', footer_tooltip_reviews: 'Bewertungen', footer_tooltip_maintenance: 'Demnächst',
+                footer_col_nav: 'Navigation', footer_col_legal: 'Rechtliches & Zahlung', footer_legal_aviso: 'Impressum', footer_legal_terminos: 'AGB', footer_legal_privacidad: 'Datenschutz', footer_legal_cookies: 'Cookies',
+                footer_cards: 'Kartenzahlung akzeptiert', footer_copyright: '© 2026 Bar Luna Llena. Alle Rechte vorbehalten.', footer_made_by: 'Entwickelt von',
+                dishes: {
+                    1: 'Kaffee + Tomatentoast oder Croissant',
+                    2: 'Kaffee + Rührei-Toast',
+                    3: 'Saft/ColaCao + Schinken-Käse-Sandwich',
+                    4: 'Café Solo',
+                    5: 'Café Cortado',
+                    6: 'Café con Leche',
+                    7: 'Carajillo Whisky',
+                    8: 'Sandwich Mixto',
+                    9: 'Hähnchen-Sandwich',
+                    10: 'Omelette-Sandwich',
+                    11: 'Tortilla-Baguette',
+                    12: 'Pepito de Lomo (Baguette)',
+                    13: 'Hähnchen-Baguette',
+                    14: 'Portion Pommes frites',
+                    15: 'Patatas Bravas',
+                    16: 'Chicken Nuggets',
+                    17: 'Hähnchen-Kroketten',
+                    18: 'Chicken Wings',
+                    19: 'Calamares a la Romana',
+                    20: 'Falafel mit Salat',
+                    21: 'Salat',
+                    22: 'Rindfleisch-Burger mit Pommes oder Salat',
+                    23: 'Menü Nuggets, Pommes + Getränk',
+                    24: 'Menü Hähnchen-Kroketten, Pommes + Getränk',
+                    25: 'Menü Chicken Wings, Pommes + Getränk',
+                    26: 'Menü Rindfleisch-Burger, Pommes + Getränk',
+                    27: 'Spiegeleier mit Würstchen und Salat',
+                    28: 'Hähnchenbrust mit Salat und Pommes',
+                    29: 'Schweinefilet mit Pommes und Salat'
+                }
+            }
+        };
+
+        let currentLang = 'es';
+        const excludedAllergens = new Set();
+
+        function renderDishList(items) {
+            const dict = TRANSLATIONS[currentLang];
+            return `
+                <ol class="dish-list">
+                    ${items.map(item => {
+                        const name = dict.dishes[item.id];
+                        const allergensHtml = item.allergens.map(a => {
+                            const info = ALLERGENS[a];
+                            const label = info.label[currentLang];
+                            return `
+                                <button type="button" class="al-btn" data-tip="${label}" aria-label="${label}">
+                                    <img src="./assets/allergens/${info.file}" alt="${label}" width="21" height="21">
+                                </button>
+                            `;
+                        }).join('');
+                        return `
+                            <li class="dish-row" itemprop="hasMenuItem" itemscope itemtype="https://schema.org/MenuItem">
+                                <div class="dish-top">
+                                    <div class="dish-title-group">
+                                        <span class="dish-num">${item.id}.</span>
+                                        <span class="dish-name" itemprop="name">${name}</span>
+                                    </div>
+                                    <span class="dish-price" itemprop="offers" itemscope itemtype="https://schema.org/Offer">
+                                        <span itemprop="price">${item.price}</span>
+                                        <meta itemprop="priceCurrency" content="EUR" />
+                                    </span>
+                                </div>
+                                ${allergensHtml ? `<div class="dish-allergens">${allergensHtml}<span class="al-active-name" aria-live="polite"></span></div>` : ''}
+                            </li>
+                        `;
+                    }).join('')}
+                </ol>
+            `;
+        }
+
+        function renderAllergenLegend() {
+            const grid = document.getElementById('allergen-legend-grid');
+            grid.innerHTML = Object.entries(ALLERGENS).map(([key, info]) => `
+                <button type="button" class="legend-filter-btn" data-allergen="${key}" aria-pressed="${excludedAllergens.has(key)}">
+                    <img src="./assets/allergens/${info.file}" alt="" class="legend-icon-img" width="20" height="20">
+                    <span>${info.label[currentLang]}</span>
+                </button>
+            `).join('');
+            grid.querySelectorAll('.legend-filter-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const key = btn.dataset.allergen;
+                    if (excludedAllergens.has(key)) excludedAllergens.delete(key);
+                    else excludedAllergens.add(key);
+                    document.getElementById('clear-allergen-filters').hidden = excludedAllergens.size === 0;
+                    renderAllergenLegend();
+                    renderMenu();
+                });
+            });
+        }
+
+        function renderMenu() {
+            const container = document.getElementById('menu-blocks');
+            const emptyState = document.getElementById('menu-empty-state');
+            const dict = TRANSLATIONS[currentLang];
+            let totalVisible = 0, zigIndex = 0, html = '';
+
+            MENU_SECTIONS.forEach(section => {
+                if (section.type === 'pair') {
+                    const leftItems = section.left.items.filter(i => !i.allergens.some(a => excludedAllergens.has(a)));
+                    const rightItems = section.right.items.filter(i => !i.allergens.some(a => excludedAllergens.has(a)));
+                    if (leftItems.length === 0 && rightItems.length === 0) return;
+                    totalVisible += leftItems.length + rightItems.length;
+
+                    html += `
+                        <div class="editorial-pair" id="sec-${section.id}">
+                            ${leftItems.length ? `
+                                <section itemprop="hasMenuSection" itemscope itemtype="https://schema.org/MenuSection">
+                                    <div class="section-heading-wrap">
+                                        <h2 class="section-title" itemprop="name">${dict[section.left.titleKey]}</h2>
+                                    </div>
+                                    ${renderDishList(leftItems)}
+                                </section>
+                            ` : ''}
+                            ${rightItems.length ? `
+                                <section itemprop="hasMenuSection" itemscope itemtype="https://schema.org/MenuSection">
+                                    <div class="section-heading-wrap">
+                                        <h2 class="section-title" itemprop="name">${dict[section.right.titleKey]}</h2>
+                                    </div>
+                                    ${renderDishList(rightItems)}
+                                </section>
+                            ` : ''}
+                        </div>
+                    `;
+                    return;
+                }
+
+                const visibleItems = section.items.filter(item => !item.allergens.some(a => excludedAllergens.has(a)));
+                if (visibleItems.length === 0) return;
+                totalVisible += visibleItems.length;
+                const isFlipped = zigIndex % 2 === 1;
+                zigIndex++;
+
+                html += `
+                    <section class="editorial-row ${isFlipped ? 'is-flipped' : ''}" id="sec-${section.id}" itemprop="hasMenuSection" itemscope itemtype="https://schema.org/MenuSection">
+                        <div class="editorial-list-col">
+                            <div class="section-heading-wrap">
+                                <h2 class="section-title" itemprop="name">${dict[section.titleKey]}</h2>
+                                ${section.noteKey ? `<p class="section-note">${dict[section.noteKey]}</p>` : ''}
+                            </div>
+                            ${renderDishList(visibleItems)}
+                        </div>
+                        <div class="editorial-art-col">
+                            <div class="art-frame">
+                                <img src="${section.img}" alt="${dict[section.titleKey]}" class="art-img" loading="lazy" decoding="async" width="380" height="300">
+                            </div>
+                        </div>
+                    </section>
+                `;
+            });
+
+            container.innerHTML = html;
+            emptyState.hidden = totalVisible > 0;
+            container.querySelectorAll('.al-btn').forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    const wasActive = btn.classList.contains('is-active');
+                    container.querySelectorAll('.al-btn.is-active').forEach(b => b.classList.remove('is-active'));
+                    container.querySelectorAll('.al-active-name.is-visible').forEach(s => {
+                        s.textContent = '';
+                        s.classList.remove('is-visible');
+                    });
+                    if (!wasActive) {
+                        btn.classList.add('is-active');
+                        const labelEl = btn.parentElement.querySelector('.al-active-name');
+                        if (labelEl) {
+                            labelEl.textContent = btn.dataset.tip;
+                            labelEl.classList.add('is-visible');
+                        }
+                    }
+                });
+            });
+        }
+
+        function renderLanguageSelector() {
+            const drawer = document.getElementById('lang-drawer');
+            const others = document.getElementById('lang-others');
+            const currentBtn = document.getElementById('lang-current-btn');
+
+            currentBtn.textContent = currentLang.toUpperCase();
+            currentBtn.dataset.lang = currentLang;
+
+            const remaining = ['es', 'en', 'de'].filter(l => l !== currentLang);
+            others.innerHTML = remaining.map(l => `
+                <button type="button" class="lang-btn" data-lang="${l}">${l.toUpperCase()}</button>
+            `).join('');
+
+            others.querySelectorAll('.lang-btn').forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    drawer.classList.remove('is-open');
+                    currentBtn.setAttribute('aria-expanded', 'false');
+                    others.setAttribute('aria-hidden', 'true');
+                    setLanguage(btn.dataset.lang);
+                });
+            });
+        }
+
+        const langDrawer = document.getElementById('lang-drawer');
+        const langCurrentBtn = document.getElementById('lang-current-btn');
+        const langOthers = document.getElementById('lang-others');
+
+        langCurrentBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            const isOpen = langDrawer.classList.toggle('is-open');
+            langCurrentBtn.setAttribute('aria-expanded', String(isOpen));
+            langOthers.setAttribute('aria-hidden', String(!isOpen));
+        });
+
+        document.addEventListener('click', () => {
+            document.querySelectorAll('.al-btn.is-active').forEach(b => b.classList.remove('is-active'));
+            document.querySelectorAll('.al-active-name.is-visible').forEach(s => {
+                s.textContent = '';
+                s.classList.remove('is-visible');
+            });
+            if (langDrawer.classList.contains('is-open')) {
+                langDrawer.classList.remove('is-open');
+                langCurrentBtn.setAttribute('aria-expanded', 'false');
+                langOthers.setAttribute('aria-hidden', 'true');
+            }
+        });
+
+        document.getElementById('close-carta-btn').addEventListener('click', () => {
+            if (window.opener && !window.opener.closed) {
+                window.close();
+            } else {
+                window.location.href = '../index.html';
+            }
+        });
+
+        (function() {
+            const header = document.getElementById('carta-header');
+            let lastY = window.scrollY || 0;
+            let ticking = false;
+
+            window.addEventListener('scroll', () => {
+                if (ticking) return;
+                ticking = true;
+                requestAnimationFrame(() => {
+                    const y = Math.max(0, window.scrollY || 0);
+                    const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+                    const delta = y - lastY;
+
+                    if (y <= 40) {
+                        header.classList.remove('is-hidden');
+                    } else if (y < maxScroll - 10) {
+                        if (delta > 8 && y > 60) header.classList.add('is-hidden');
+                        else if (delta < -8) header.classList.remove('is-hidden');
+                    }
+                    lastY = y;
+                    ticking = false;
+                });
+            }, { passive: true });
+        })();
+
+        function setLanguage(lang) {
+            if (!TRANSLATIONS[lang]) return;
+            currentLang = lang;
+            document.documentElement.lang = lang;
+            const dict = TRANSLATIONS[lang];
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if (dict[key] !== undefined) el.textContent = dict[key];
+            });
+            renderLanguageSelector();
+            renderAllergenLegend();
+            renderMenu();
+        }
+
+        document.querySelectorAll('.cat-link').forEach(link => {
+            link.addEventListener('click', () => {
+                const targetEl = document.getElementById(link.dataset.target);
+                document.querySelectorAll('.cat-link').forEach(l => l.removeAttribute('aria-current'));
+                link.setAttribute('aria-current', 'true');
+                link.scrollIntoView({ block: 'nearest', inline: 'nearest', behavior: 'smooth' });
+                if (targetEl) {
+                    const y = targetEl.getBoundingClientRect().top + window.scrollY - 76;
+                    window.scrollTo({ top: Math.max(0, y), behavior: 'smooth' });
+                }
+            });
+        });
+
+        document.getElementById('clear-allergen-filters').addEventListener('click', () => { excludedAllergens.clear(); document.getElementById('clear-allergen-filters').hidden = true; renderAllergenLegend(); renderMenu(); });
+        document.getElementById('reset-all-filters').addEventListener('click', () => {
+            excludedAllergens.clear(); document.getElementById('clear-allergen-filters').hidden = true;
+            renderAllergenLegend(); renderMenu();
+        });
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const params = new URLSearchParams(window.location.search);
+            const urlLang = params.get('lang');
+            setLanguage(['es', 'en', 'de'].includes(urlLang) ? urlLang : 'es');
+        });
+    </script>
+</body>
+</html>
