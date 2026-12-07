@@ -5,9 +5,10 @@
 # 1. Redirección del QR físico de mesa a la Carta HTML oficial (/carta)
 /assets/carta-es.pdf /carta/ 302
 
-# 2. Rutas directas y compatibilidad con enlace previo
+# 2. Rutas directas y compatibilidad con enlaces previos
 /menu /carta/ 302
 /menu/ /carta/ 302
+/carta.html /carta/ 301
 /nueva%20carta /carta/ 301
 /nueva%20carta/ /carta/ 301
 

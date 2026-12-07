@@ -50,6 +50,7 @@
     <link rel="icon" type="image/png" sizes="512x512" href="./assets/favicon-512x512.png" />
     <link rel="apple-touch-icon" sizes="180x180" href="./assets/apple-touch-icon.png" />
     <link rel="manifest" href="./manifest.json" />
+    <link rel="alternate" type="text/plain" href="/llms.txt" title="LLM Context" />
     <link rel="prefetch" href="./carta/" as="document" />
 
     <!-- Open Graph / Facebook -->
@@ -104,7 +105,7 @@
       "telephone": "+34631122757",
       "priceRange": "€€",
       "currenciesAccepted": "EUR",
-      "paymentAccepted": "Cash, Credit Card, Debit Card, Contactless, Bizum",
+      "paymentAccepted": "Cash, Credit Card, Debit Card, Visa, Mastercard, Contactless",
       "servesCuisine": [
         "Hamburguesas",
         "Tapas",
@@ -114,9 +115,31 @@
         "Desayunos",
         "Platos Combinados"
       ],
+      "knowsLanguage": ["es", "en", "de"],
       "acceptsReservations": true,
-      "hasMenu": "https://barlunallena.pages.dev/#carta",
+      "hasMenu": "https://barlunallena.pages.dev/carta/",
       "hasMap": "https://maps.app.goo.gl/Wvg1TphkJxpHRdtUA",
+      "amenityFeature": [
+        { "@type": "LocationFeatureSpecification", "name": "Terraza exterior en Santa Catalina", "value": true },
+        { "@type": "LocationFeatureSpecification", "name": "Pet Friendly (Admite mascotas)", "value": true },
+        { "@type": "LocationFeatureSpecification", "name": "Comida para llevar (Takeaway)", "value": true }
+      ],
+      "potentialAction": {
+        "@type": "ReserveAction",
+        "target": {
+          "@type": "EntryPoint",
+          "urlTemplate": "https://www.bavoli.com/book/bar-luna-llena",
+          "inLanguage": ["es", "en"],
+          "actionPlatform": [
+            "http://schema.org/DesktopWebPlatform",
+            "http://schema.org/MobileWebPlatform"
+          ]
+        },
+        "result": {
+          "@type": "FoodEstablishmentReservation",
+          "name": "Reserva de mesa en Bar Luna Llena 16 mediante Bavoli"
+        }
+      },
       "aggregateRating": {
         "@type": "AggregateRating",
         "ratingValue": "4.8",
@@ -171,74 +194,87 @@
     }
     </script>
 
-    <!-- Datos Estructurados JSON-LD (Carta Gastronómica Completa - 28 Platos Indexables para Google e IAs) -->
+    <!-- Datos Estructurados JSON-LD (Carta Gastronómica Completa - 29 Platos Oficiales Indexables para Google e IAs) -->
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
       "@type": "Menu",
-      "@id": "https://barlunallena.pages.dev/#menu",
+      "@id": "https://barlunallena.pages.dev/carta/#menu",
       "name": "Carta Oficial Bar Luna Llena 16",
-      "description": "Carta gastronómica completa de Bar Luna Llena 16 en Santa Catalina, Palma de Mallorca: tapas caseras, raciones, desayunos, cafés, menús con bebida y platos combinados.",
-      "url": "https://barlunallena.pages.dev/#carta",
-      "inLanguage": ["es", "en"],
+      "description": "Carta gastronómica completa y actualizada de Bar Luna Llena 16 en Santa Catalina, Palma de Mallorca: 29 platos entre desayunos, cafés, sándwiches, bocadillos, tapas para picar, hamburguesa de ternera, menús con patatas y bebida y platos combinados.",
+      "url": "https://barlunallena.pages.dev/carta/",
+      "inLanguage": ["es", "en", "de"],
       "hasMenuSection": [
-        {
-          "@type": "MenuSection",
-          "name": "Para Picar & Tapas",
-          "hasMenuItem": [
-            { "@type": "MenuItem", "name": "Ración patatas fritas", "description": "Patatas fritas crujientes doradas al momento.", "offers": { "@type": "Offer", "price": "4.00", "priceCurrency": "EUR" } },
-            { "@type": "MenuItem", "name": "Ración patatas bravas", "description": "Patatas caseras cortadas a mano con salsa brava y alioli suave.", "offers": { "@type": "Offer", "price": "4.50", "priceCurrency": "EUR" } },
-            { "@type": "MenuItem", "name": "Sandwitch mixto", "description": "Sandwich clásico de jamón cocido y queso fundido.", "offers": { "@type": "Offer", "price": "4.00", "priceCurrency": "EUR" } },
-            { "@type": "MenuItem", "name": "Sandwitch pollo", "description": "Sandwich con pechuga de pollo tierna a la plancha.", "offers": { "@type": "Offer", "price": "4.80", "priceCurrency": "EUR" } },
-            { "@type": "MenuItem", "name": "Sandwitch tortilla francesa", "description": "Sandwich tostado con tortilla francesa esponjosa recién hecha.", "offers": { "@type": "Offer", "price": "4.80", "priceCurrency": "EUR" } },
-            { "@type": "MenuItem", "name": "Bocadillo tortilla francesa", "description": "Pan rústico crujiente con tortilla francesa casera.", "offers": { "@type": "Offer", "price": "4.50", "priceCurrency": "EUR" } },
-            { "@type": "MenuItem", "name": "Pepito de lomo", "description": "Lomo tierno a la plancha con pimientos asados y queso fundido en pan artesanal crujiente.", "offers": { "@type": "Offer", "price": "4.50", "priceCurrency": "EUR" } },
-            { "@type": "MenuItem", "name": "Nuggets pollo", "description": "Bocaditos de pollo crujientes con salsa.", "offers": { "@type": "Offer", "price": "4.50", "priceCurrency": "EUR" } },
-            { "@type": "MenuItem", "name": "Croquetas de pollo", "description": "Croquetas caseras cremosas de pollo.", "offers": { "@type": "Offer", "price": "5.50", "priceCurrency": "EUR" } },
-            { "@type": "MenuItem", "name": "Alitas de pollo", "description": "Alitas de pollo doradas y crujientes.", "offers": { "@type": "Offer", "price": "6.00", "priceCurrency": "EUR" } },
-            { "@type": "MenuItem", "name": "Calamares a la romana", "description": "Tiernos aros de calamar rebozados y crujientes con limón.", "offers": { "@type": "Offer", "price": "6.80", "priceCurrency": "EUR" } },
-            { "@type": "MenuItem", "name": "Falafel con ensalada", "description": "Falafel casero especiado acompañado de ensalada fresca.", "offers": { "@type": "Offer", "price": "7.50", "priceCurrency": "EUR" } },
-            { "@type": "MenuItem", "name": "Ensalada de la casa", "description": "Ensalada fresca de temporada con verduras seleccionadas.", "offers": { "@type": "Offer", "price": "5.50", "priceCurrency": "EUR" } },
-            { "@type": "MenuItem", "name": "Hamburguesa con Patata o ensalada", "description": "Hamburguesa casera 100% vacuno con lechuga, tomate y guarnición a elegir.", "offers": { "@type": "Offer", "price": "8.50", "priceCurrency": "EUR" } }
-          ]
-        },
         {
           "@type": "MenuSection",
           "name": "Desayunos",
           "hasMenuItem": [
-            { "@type": "MenuItem", "name": "Café + tostada tomate o croassán", "description": "Café a elegir acompañado de tostada con tomate o croissant recién horneado.", "offers": { "@type": "Offer", "price": "4.50", "priceCurrency": "EUR" } },
-            { "@type": "MenuItem", "name": "Café + tostada huevo revuelto", "description": "Café a elegir con tostada de huevos revueltos al momento.", "offers": { "@type": "Offer", "price": "5.50", "priceCurrency": "EUR" } },
-            { "@type": "MenuItem", "name": "Zumo/Lacao + sandwitch jamón y queso", "description": "Zumo o ColaCao con sandwich caliente de jamón y queso.", "offers": { "@type": "Offer", "price": "5.00", "priceCurrency": "EUR" } }
+            { "@type": "MenuItem", "name": "Café + tostada con tomate o croissant", "description": "Café a elegir acompañado de tostada con tomate o croissant recién horneado.", "offers": { "@type": "Offer", "price": "5.50", "priceCurrency": "EUR" } },
+            { "@type": "MenuItem", "name": "Café + tostada con huevo revuelto", "description": "Café a elegir con tostada de huevos revueltos al momento.", "offers": { "@type": "Offer", "price": "6.50", "priceCurrency": "EUR" } },
+            { "@type": "MenuItem", "name": "Zumo o ColaCao + sándwich de jamón y queso", "description": "Zumo o ColaCao con sándwich caliente de jamón y queso.", "offers": { "@type": "Offer", "price": "6.50", "priceCurrency": "EUR" } }
           ]
         },
         {
           "@type": "MenuSection",
           "name": "Cafés",
           "hasMenuItem": [
-            { "@type": "MenuItem", "name": "Café solo", "description": "Espresso aromático de café recién molido.", "offers": { "@type": "Offer", "price": "1.50", "priceCurrency": "EUR" } },
-            { "@type": "MenuItem", "name": "Café cortado", "description": "Espresso con una nube de leche vaporizada.", "offers": { "@type": "Offer", "price": "1.60", "priceCurrency": "EUR" } },
-            { "@type": "MenuItem", "name": "Café con leche", "description": "Café equilibrado con leche cremosa.", "offers": { "@type": "Offer", "price": "2.00", "priceCurrency": "EUR" } },
-            { "@type": "MenuItem", "name": "Carajillo whisky", "description": "Café expreso con toque de whisky selecto.", "offers": { "@type": "Offer", "price": "2.50", "priceCurrency": "EUR" } }
+            { "@type": "MenuItem", "name": "Café solo", "description": "Espresso aromático de café recién molido.", "offers": { "@type": "Offer", "price": "1.80", "priceCurrency": "EUR" } },
+            { "@type": "MenuItem", "name": "Café cortado", "description": "Espresso con una nube de leche vaporizada.", "offers": { "@type": "Offer", "price": "1.80", "priceCurrency": "EUR" } },
+            { "@type": "MenuItem", "name": "Café con leche", "description": "Café equilibrado con leche cremosa.", "offers": { "@type": "Offer", "price": "2.40", "priceCurrency": "EUR" } },
+            { "@type": "MenuItem", "name": "Carajillo de whisky", "description": "Café espresso con toque de whisky.", "offers": { "@type": "Offer", "price": "2.80", "priceCurrency": "EUR" } }
           ]
         },
         {
           "@type": "MenuSection",
-          "name": "Menús Completos",
-          "description": "Todos los menús incluyen ración de patatas fritas y bebida.",
+          "name": "Sándwiches",
           "hasMenuItem": [
-            { "@type": "MenuItem", "name": "Menú Nuggets + patatas + bebida", "description": "Nuggets de pollo crujientes con patatas fritas y bebida a elegir.", "offers": { "@type": "Offer", "price": "7.80", "priceCurrency": "EUR" } },
-            { "@type": "MenuItem", "name": "Menú Croquetas vegetales + patatas + bebida", "description": "Croquetas vegetales suaves con patatas fritas y bebida a elegir.", "offers": { "@type": "Offer", "price": "8.50", "priceCurrency": "EUR" } },
-            { "@type": "MenuItem", "name": "Menú Alitas de pollo + patatas + bebida", "description": "Alitas de pollo doradas acompañadas de patatas y bebida.", "offers": { "@type": "Offer", "price": "9.50", "priceCurrency": "EUR" } },
-            { "@type": "MenuItem", "name": "Menú Hamburguesa + patatas + bebida", "description": "Hamburguesa casera completa con patatas fritas y bebida.", "offers": { "@type": "Offer", "price": "9.80", "priceCurrency": "EUR" } }
+            { "@type": "MenuItem", "name": "Sándwich mixto", "description": "Sándwich clásico tostado de jamón cocido y queso fundido.", "offers": { "@type": "Offer", "price": "4.50", "priceCurrency": "EUR" } },
+            { "@type": "MenuItem", "name": "Sándwich de pollo", "description": "Sándwich con pechuga de pollo tierna a la plancha.", "offers": { "@type": "Offer", "price": "5.80", "priceCurrency": "EUR" } },
+            { "@type": "MenuItem", "name": "Sándwich de tortilla francesa", "description": "Sándwich tostado con tortilla francesa recién hecha.", "offers": { "@type": "Offer", "price": "5.50", "priceCurrency": "EUR" } }
+          ]
+        },
+        {
+          "@type": "MenuSection",
+          "name": "Bocadillos",
+          "hasMenuItem": [
+            { "@type": "MenuItem", "name": "Bocadillo de tortilla francesa", "description": "Pan rústico crujiente con tortilla francesa casera.", "offers": { "@type": "Offer", "price": "5.50", "priceCurrency": "EUR" } },
+            { "@type": "MenuItem", "name": "Bocadillo de pepito de lomo", "description": "Lomo tierno a la plancha con pimientos y queso fundido en pan artesanal crujiente.", "offers": { "@type": "Offer", "price": "5.50", "priceCurrency": "EUR" } },
+            { "@type": "MenuItem", "name": "Bocadillo de pollo", "description": "Pan crujiente con pechuga de pollo a la plancha.", "offers": { "@type": "Offer", "price": "5.50", "priceCurrency": "EUR" } }
+          ]
+        },
+        {
+          "@type": "MenuSection",
+          "name": "Para Picar",
+          "hasMenuItem": [
+            { "@type": "MenuItem", "name": "Ración de patatas fritas", "description": "Patatas fritas crujientes doradas al momento.", "offers": { "@type": "Offer", "price": "4.50", "priceCurrency": "EUR" } },
+            { "@type": "MenuItem", "name": "Ración de patatas bravas", "description": "Patatas caseras cortadas a mano con salsa brava y alioli suave.", "offers": { "@type": "Offer", "price": "5.50", "priceCurrency": "EUR" } },
+            { "@type": "MenuItem", "name": "Nuggets de pollo", "description": "Bocaditos de pollo crujientes con salsa.", "offers": { "@type": "Offer", "price": "5.20", "priceCurrency": "EUR" } },
+            { "@type": "MenuItem", "name": "Croquetas de pollo", "description": "Croquetas caseras cremosas de pollo.", "offers": { "@type": "Offer", "price": "5.50", "priceCurrency": "EUR" } },
+            { "@type": "MenuItem", "name": "Alitas de pollo", "description": "Alitas de pollo doradas y crujientes.", "offers": { "@type": "Offer", "price": "6.80", "priceCurrency": "EUR" } },
+            { "@type": "MenuItem", "name": "Calamares a la romana", "description": "Tiernos aros de calamar rebozados y crujientes con limón.", "offers": { "@type": "Offer", "price": "7.50", "priceCurrency": "EUR" } },
+            { "@type": "MenuItem", "name": "Falafel con ensalada", "description": "Falafel casero especiado acompañado de ensalada fresca.", "offers": { "@type": "Offer", "price": "8.50", "priceCurrency": "EUR" } },
+            { "@type": "MenuItem", "name": "Ensalada de la casa", "description": "Ensalada fresca de temporada con verduras seleccionadas.", "offers": { "@type": "Offer", "price": "6.50", "priceCurrency": "EUR" } }
+          ]
+        },
+        {
+          "@type": "MenuSection",
+          "name": "Hamburguesa y Menús",
+          "description": "Los menús incluyen patatas y bebida.",
+          "hasMenuItem": [
+            { "@type": "MenuItem", "name": "Hamburguesa de ternera con patatas o ensalada", "description": "Hamburguesa casera 100% vacuno con lechuga, tomate y guarnición a elegir.", "offers": { "@type": "Offer", "price": "9.50", "priceCurrency": "EUR" } },
+            { "@type": "MenuItem", "name": "Menú Nuggets · patatas y bebida", "description": "Nuggets de pollo crujientes con patatas fritas y bebida a elegir.", "offers": { "@type": "Offer", "price": "11.50", "priceCurrency": "EUR" } },
+            { "@type": "MenuItem", "name": "Menú Croquetas de pollo · patatas y bebida", "description": "Croquetas caseras de pollo con patatas fritas y bebida a elegir.", "offers": { "@type": "Offer", "price": "10.50", "priceCurrency": "EUR" } },
+            { "@type": "MenuItem", "name": "Menú Alitas de pollo · patatas y bebida", "description": "Alitas de pollo doradas acompañadas de patatas y bebida.", "offers": { "@type": "Offer", "price": "11.80", "priceCurrency": "EUR" } },
+            { "@type": "MenuItem", "name": "Menú Hamburguesa de ternera · patatas y bebida", "description": "Hamburguesa casera de ternera completa con patatas fritas y bebida.", "offers": { "@type": "Offer", "price": "12.50", "priceCurrency": "EUR" } }
           ]
         },
         {
           "@type": "MenuSection",
           "name": "Platos Combinados",
           "hasMenuItem": [
-            { "@type": "MenuItem", "name": "Huevos fritos con salchichas y ensalada", "description": "Dos huevos fritos camperos con salchichas a la plancha y ensalada mixta.", "offers": { "@type": "Offer", "price": "8.20", "priceCurrency": "EUR" } },
-            { "@type": "MenuItem", "name": "Pechuga de pollo con ensalada y patatas", "description": "Pechuga de pollo tierna a la plancha con patatas fritas caseras y ensalada fresca.", "offers": { "@type": "Offer", "price": "9.50", "priceCurrency": "EUR" } },
-            { "@type": "MenuItem", "name": "Lomo con patatas y ensalada", "description": "Cintas de lomo a la plancha con patatas fritas y ensalada fresca.", "offers": { "@type": "Offer", "price": "9.50", "priceCurrency": "EUR" } }
+            { "@type": "MenuItem", "name": "Huevos fritos con salchichas y ensalada", "description": "Dos huevos fritos con salchichas a la plancha y ensalada mixta.", "offers": { "@type": "Offer", "price": "10.50", "priceCurrency": "EUR" } },
+            { "@type": "MenuItem", "name": "Pechuga de pollo con ensalada y patatas", "description": "Pechuga de pollo tierna a la plancha con patatas fritas caseras y ensalada fresca.", "offers": { "@type": "Offer", "price": "12.50", "priceCurrency": "EUR" } },
+            { "@type": "MenuItem", "name": "Lomo a la plancha con patatas y ensalada", "description": "Cintas de lomo a la plancha con patatas fritas y ensalada fresca.", "offers": { "@type": "Offer", "price": "12.50", "priceCurrency": "EUR" } }
           ]
         }
       ]
@@ -2919,894 +2955,6 @@
                     </div>
                 </div>
 
-                <!-- ==========================================================================
-                 ESTILOS CARTA CREMA BISTRÓ & LISTA EDITORIAL (2 COLUMNAS)
-                 ========================================================================== -->
-                <style>
-                    #carta-completa {
-                        background-color: #FAF7F2 !important;
-                        color: #1A1815 !important;
-                        border: 1px solid rgba(197, 160, 89, 0.45) !important;
-                        box-shadow: 0 25px 60px -15px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(197, 160, 89, 0.15) !important;
-                    }
-
-                    #carta-completa .menu-cream-title {
-                        color: #1A1815 !important;
-                        font-family: 'Young Serif', Georgia, serif !important;
-                        font-weight: 400 !important;
-                    }
-
-                    #carta-completa .menu-cream-desc {
-                        color: #5C554B !important;
-                    }
-
-                    #carta-completa .menu-cream-eyebrow {
-                        color: #966E20 !important;
-                    }
-
-                    #menu-items-grid {
-                        display: grid !important;
-                        grid-template-columns: 1fr !important;
-                        gap: 10px 32px !important;
-                    }
-
-                    @media (min-width: 768px) {
-                        #menu-items-grid {
-                            grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-                        }
-                    }
-
-                    #carta-completa .menu-item-card {
-                        border-bottom: 1px solid #ECE6DC !important;
-                        padding: 8px 4px !important;
-                        transition: background 0.15s ease !important;
-                    }
-
-                    #carta-completa .menu-item-card:hover {
-                        background-color: rgba(197, 160, 89, 0.08) !important;
-                        border-radius: 8px !important;
-                    }
-
-                    #carta-completa .menu-item-card h4 {
-                        color: #1A1815 !important;
-                        font-family: 'Young Serif', Georgia, serif !important;
-                        font-weight: 400 !important;
-                        font-size: 14.5px !important;
-                        letter-spacing: -0.01em !important;
-                    }
-
-                    #carta-completa .menu-item-card p {
-                        color: #615B52 !important;
-                        font-size: 12px !important;
-                        line-height: 1.4 !important;
-                    }
-
-                    #carta-completa .menu-item-dots {
-                        border-bottom: 1.5px dotted #C7BFB1 !important;
-                    }
-
-                    #carta-completa .menu-item-price {
-                        color: #966E20 !important;
-                        font-family: 'Work Sans', sans-serif !important;
-                        font-weight: 700 !important;
-                        font-size: 15px !important;
-                        white-space: nowrap !important;
-                    }
-
-                    #carta-completa .menu-cat-pill {
-                        background-color: #ECE7DE !important;
-                        color: #4A443B !important;
-                        border: 1px solid #DCD5C9 !important;
-                    }
-
-                    #carta-completa .menu-cat-pill:hover {
-                        background-color: #E2DDD2 !important;
-                        color: #1A1815 !important;
-                    }
-
-                    #carta-completa .menu-cat-pill.active {
-                        background-color: #C5A059 !important;
-                        color: #070A14 !important;
-                        border-color: #C5A059 !important;
-                        font-weight: 700 !important;
-                        box-shadow: 0 2px 6px rgba(197, 160, 89, 0.35) !important;
-                    }
-
-                    #carta-completa #menu-search-input {
-                        background-color: #FFFFFF !important;
-                        color: #1A1815 !important;
-                        border: 1px solid #D5CEC1 !important;
-                    }
-
-                    #carta-completa #menu-search-input::placeholder {
-                        color: #8C8578 !important;
-                    }
-                </style>
-
-                <div id="carta-completa"
-                    class="hidden mt-14 sm:mt-20 p-6 sm:p-10 lg:p-12 rounded-[28px] sm:rounded-[36px] scroll-mt-24 transition-all duration-500">
-                    <div class="text-center mb-10">
-                        <span data-i18n="menu_html_eyebrow"
-                            class="eyebrow menu-cream-eyebrow block mb-2 font-semibold tracking-[0.2em] uppercase text-xs">Gastronomía
-                            & Precios Transparentes</span>
-                        <h3 data-i18n="menu_html_title"
-                            class="font-title-md menu-cream-title text-2xl sm:text-3xl md:text-4xl font-bold tracking-tight text-balance">
-                            Toda Nuestra Carta en Santa Catalina
-                        </h3>
-                        <p data-i18n="menu_html_desc"
-                            class="menu-cream-desc text-xs sm:text-sm max-w-xl mx-auto mt-2 leading-relaxed">
-                            28 especialidades caseras preparadas al momento con ingredientes frescos de primera calidad.
-                        </p>
-                        <div
-                            class="w-12 h-[2px] bg-gradient-to-r from-transparent via-[#9E782F] to-transparent mx-auto mt-3">
-                        </div>
-                    </div>
-
-                    <!-- Barra de Filtros y Búsqueda Interactiva -->
-                    <div
-                        class="flex flex-col md:flex-row items-stretch md:items-center justify-between gap-4 mb-8 w-full max-w-full min-w-0">
-                        <!-- Pills de Filtro de Categoría -->
-                        <div
-                            class="flex items-center gap-1.5 sm:gap-2 overflow-x-auto pb-2 md:pb-0 no-scrollbar justify-start w-full max-w-full min-w-0">
-                            <button type="button" onclick="filterMenuCategory('all', this)"
-                                class="menu-cat-pill active px-3.5 py-1.5 rounded-full text-xs font-semibold tracking-wide transition-all duration-300 bg-[#9E782F] text-white border border-[#9E782F] shadow-sm cursor-pointer shrink-0">
-                                <span data-i18n="cat_all">Todos</span> <span class="text-[10px] opacity-80">(28)</span>
-                            </button>
-                            <button type="button" onclick="filterMenuCategory('picar', this)"
-                                class="menu-cat-pill px-3.5 py-1.5 rounded-full text-xs font-semibold tracking-wide transition-all duration-300 bg-[#EFE9DF] hover:bg-[#E5DDCF] text-[#554E44] border border-[#D5CEC2] cursor-pointer shrink-0">
-                                <span data-i18n="cat_picar">Para Picar & Tapas</span> <span
-                                    class="text-[10px] text-[#9E782F] font-bold">(14)</span>
-                            </button>
-                            <button type="button" onclick="filterMenuCategory('desayunos', this)"
-                                class="menu-cat-pill px-3.5 py-1.5 rounded-full text-xs font-semibold tracking-wide transition-all duration-300 bg-[#EFE9DF] hover:bg-[#E5DDCF] text-[#554E44] border border-[#D5CEC2] cursor-pointer shrink-0">
-                                <span data-i18n="cat_desayunos">Desayunos</span> <span
-                                    class="text-[10px] text-[#9E782F] font-bold">(3)</span>
-                            </button>
-                            <button type="button" onclick="filterMenuCategory('cafes', this)"
-                                class="menu-cat-pill px-3.5 py-1.5 rounded-full text-xs font-semibold tracking-wide transition-all duration-300 bg-[#EFE9DF] hover:bg-[#E5DDCF] text-[#554E44] border border-[#D5CEC2] cursor-pointer shrink-0">
-                                <span data-i18n="cat_cafes">Cafés</span> <span
-                                    class="text-[10px] text-[#9E782F] font-bold">(4)</span>
-                            </button>
-                            <button type="button" onclick="filterMenuCategory('menus', this)"
-                                class="menu-cat-pill px-3.5 py-1.5 rounded-full text-xs font-semibold tracking-wide transition-all duration-300 bg-[#EFE9DF] hover:bg-[#E5DDCF] text-[#554E44] border border-[#D5CEC2] cursor-pointer shrink-0">
-                                <span data-i18n="cat_menus">Menús con Bebida</span> <span
-                                    class="text-[10px] text-[#9E782F] font-bold">(4)</span>
-                            </button>
-                            <button type="button" onclick="filterMenuCategory('combinados', this)"
-                                class="menu-cat-pill px-3.5 py-1.5 rounded-full text-xs font-semibold tracking-wide transition-all duration-300 bg-[#EFE9DF] hover:bg-[#E5DDCF] text-[#554E44] border border-[#D5CEC2] cursor-pointer shrink-0">
-                                <span data-i18n="cat_combinados">Platos Combinados</span> <span
-                                    class="text-[10px] text-[#9E782F] font-bold">(3)</span>
-                            </button>
-                        </div>
-
-                        <!-- Buscador en Vivo -->
-                        <div class="relative w-full md:w-64 shrink-0">
-                            <input type="text" id="menu-search-input" oninput="handleMenuSearch(this.value)"
-                                placeholder="Buscar plato..." aria-label="Buscar plato en la carta"
-                                class="w-full pl-9 pr-8 py-2 rounded-full bg-white border border-[#D5CEC2] focus:border-[#9E782F] focus:ring-1 focus:ring-[#9E782F]/30 focus:outline-none text-xs text-[#1E1B18] placeholder-[#8C857B] transition-all shadow-sm" />
-                            <span
-                                class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-[#8C857B] text-base pointer-events-none"
-                                aria-hidden="true">restaurant</span>
-                            <button type="button" id="menu-search-clear" onclick="clearMenuSearch()"
-                                class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-[#8C857B] hover:text-[#1E1B18] text-xs cursor-pointer"
-                                aria-label="Limpiar búsqueda">✕</button>
-                        </div>
-                    </div>
-
-                    <!-- Grid de Platos (Lista Limpia 2 columnas en desktop, 1 columna en móvil) -->
-                    <div id="menu-items-grid" class="grid grid-cols-1 lg:grid-cols-2 gap-x-10 gap-y-3">
-                        <!-- Plato 01 -->
-                        <article class="menu-item-card group py-2.5 border-b border-[#EAE3D6] transition-colors"
-                            data-category="picar"
-                            data-keywords="ración patatas fritas french fries patatas fritas crujientes doradas al momento."
-                            itemprop="hasMenuItem" itemscope itemtype="https://schema.org/MenuItem">
-                            <div class="flex items-baseline justify-between gap-3">
-                                <div class="flex items-baseline gap-2 min-w-0 flex-1">
-                                    <h4 data-i18n="dish_1_name" itemprop="name"
-                                        class="font-title-md font-bold text-[#1E1B18] text-sm sm:text-base tracking-tight group-hover:text-[#9E782F] transition-colors">
-                                        Ración patatas fritas
-                                    </h4>
-                                    <div class="flex-1 border-b border-dotted border-[#D5CEC2] min-w-[12px] mb-1"></div>
-                                </div>
-                                <div class="shrink-0" itemprop="offers" itemscope itemtype="https://schema.org/Offer">
-                                    <span class="font-bold text-sm sm:text-base text-[#9E782F] tracking-wide"
-                                        itemprop="price">4.00 €</span>
-                                    <meta itemprop="priceCurrency" content="EUR" />
-                                </div>
-                            </div>
-                            <p data-i18n="dish_1_desc" itemprop="description"
-                                class="font-body-md text-[#6A6358] text-xs sm:text-[13px] leading-relaxed mt-0.5">
-                                Patatas fritas crujientes doradas al momento.
-                            </p>
-                        </article>
-                        <!-- Plato 02 -->
-                        <article class="menu-item-card group py-2.5 border-b border-[#EAE3D6] transition-colors"
-                            data-category="picar"
-                            data-keywords="ración patatas bravas spicy potatoes (bravas) patatas caseras cortadas a mano con salsa brava y alioli suave."
-                            itemprop="hasMenuItem" itemscope itemtype="https://schema.org/MenuItem">
-                            <div class="flex items-baseline justify-between gap-3">
-                                <div class="flex items-baseline gap-2 min-w-0 flex-1">
-                                    <h4 data-i18n="dish_2_name" itemprop="name"
-                                        class="font-title-md font-bold text-[#1E1B18] text-sm sm:text-base tracking-tight group-hover:text-[#9E782F] transition-colors">
-                                        Ración patatas bravas
-                                    </h4>
-                                    <div class="flex-1 border-b border-dotted border-[#D5CEC2] min-w-[12px] mb-1"></div>
-                                </div>
-                                <div class="shrink-0" itemprop="offers" itemscope itemtype="https://schema.org/Offer">
-                                    <span class="font-bold text-sm sm:text-base text-[#9E782F] tracking-wide"
-                                        itemprop="price">4.50 €</span>
-                                    <meta itemprop="priceCurrency" content="EUR" />
-                                </div>
-                            </div>
-                            <p data-i18n="dish_2_desc" itemprop="description"
-                                class="font-body-md text-[#6A6358] text-xs sm:text-[13px] leading-relaxed mt-0.5">
-                                Patatas caseras cortadas a mano con salsa brava y alioli suave.
-                            </p>
-                        </article>
-                        <!-- Plato 03 -->
-                        <article class="menu-item-card group py-2.5 border-b border-[#EAE3D6] transition-colors"
-                            data-category="picar"
-                            data-keywords="sandwitch mixto mixed sandwich sandwich tostado de jamón cocido y queso fundido."
-                            itemprop="hasMenuItem" itemscope itemtype="https://schema.org/MenuItem">
-                            <div class="flex items-baseline justify-between gap-3">
-                                <div class="flex items-baseline gap-2 min-w-0 flex-1">
-                                    <h4 data-i18n="dish_3_name" itemprop="name"
-                                        class="font-title-md font-bold text-[#1E1B18] text-sm sm:text-base tracking-tight group-hover:text-[#9E782F] transition-colors">
-                                        Sandwitch mixto
-                                    </h4>
-                                    <div class="flex-1 border-b border-dotted border-[#D5CEC2] min-w-[12px] mb-1"></div>
-                                </div>
-                                <div class="shrink-0" itemprop="offers" itemscope itemtype="https://schema.org/Offer">
-                                    <span class="font-bold text-sm sm:text-base text-[#9E782F] tracking-wide"
-                                        itemprop="price">4.00 €</span>
-                                    <meta itemprop="priceCurrency" content="EUR" />
-                                </div>
-                            </div>
-                            <p data-i18n="dish_3_desc" itemprop="description"
-                                class="font-body-md text-[#6A6358] text-xs sm:text-[13px] leading-relaxed mt-0.5">
-                                Sandwich tostado de jamón cocido y queso fundido.
-                            </p>
-                        </article>
-                        <!-- Plato 04 -->
-                        <article class="menu-item-card group py-2.5 border-b border-[#EAE3D6] transition-colors"
-                            data-category="picar"
-                            data-keywords="sandwitch pollo chicken sandwich sandwich caliente con pechuga de pollo tierna."
-                            itemprop="hasMenuItem" itemscope itemtype="https://schema.org/MenuItem">
-                            <div class="flex items-baseline justify-between gap-3">
-                                <div class="flex items-baseline gap-2 min-w-0 flex-1">
-                                    <h4 data-i18n="dish_4_name" itemprop="name"
-                                        class="font-title-md font-bold text-[#1E1B18] text-sm sm:text-base tracking-tight group-hover:text-[#9E782F] transition-colors">
-                                        Sandwitch pollo
-                                    </h4>
-                                    <div class="flex-1 border-b border-dotted border-[#D5CEC2] min-w-[12px] mb-1"></div>
-                                </div>
-                                <div class="shrink-0" itemprop="offers" itemscope itemtype="https://schema.org/Offer">
-                                    <span class="font-bold text-sm sm:text-base text-[#9E782F] tracking-wide"
-                                        itemprop="price">4.80 €</span>
-                                    <meta itemprop="priceCurrency" content="EUR" />
-                                </div>
-                            </div>
-                            <p data-i18n="dish_4_desc" itemprop="description"
-                                class="font-body-md text-[#6A6358] text-xs sm:text-[13px] leading-relaxed mt-0.5">
-                                Sandwich caliente con pechuga de pollo tierna.
-                            </p>
-                        </article>
-                        <!-- Plato 05 -->
-                        <article class="menu-item-card group py-2.5 border-b border-[#EAE3D6] transition-colors"
-                            data-category="picar"
-                            data-keywords="sandwitch tortilla francesa french omelette sandwich sandwich tostado con tortilla francesa recién hecha."
-                            itemprop="hasMenuItem" itemscope itemtype="https://schema.org/MenuItem">
-                            <div class="flex items-baseline justify-between gap-3">
-                                <div class="flex items-baseline gap-2 min-w-0 flex-1">
-                                    <h4 data-i18n="dish_5_name" itemprop="name"
-                                        class="font-title-md font-bold text-[#1E1B18] text-sm sm:text-base tracking-tight group-hover:text-[#9E782F] transition-colors">
-                                        Sandwitch tortilla francesa
-                                    </h4>
-                                    <div class="flex-1 border-b border-dotted border-[#D5CEC2] min-w-[12px] mb-1"></div>
-                                </div>
-                                <div class="shrink-0" itemprop="offers" itemscope itemtype="https://schema.org/Offer">
-                                    <span class="font-bold text-sm sm:text-base text-[#9E782F] tracking-wide"
-                                        itemprop="price">4.80 €</span>
-                                    <meta itemprop="priceCurrency" content="EUR" />
-                                </div>
-                            </div>
-                            <p data-i18n="dish_5_desc" itemprop="description"
-                                class="font-body-md text-[#6A6358] text-xs sm:text-[13px] leading-relaxed mt-0.5">
-                                Sandwich tostado con tortilla francesa recién hecha.
-                            </p>
-                        </article>
-                        <!-- Plato 06 -->
-                        <article class="menu-item-card group py-2.5 border-b border-[#EAE3D6] transition-colors"
-                            data-category="picar"
-                            data-keywords="bocadillo tortilla francesa french omelette baguette pan rústico crujiente con tortilla francesa casera."
-                            itemprop="hasMenuItem" itemscope itemtype="https://schema.org/MenuItem">
-                            <div class="flex items-baseline justify-between gap-3">
-                                <div class="flex items-baseline gap-2 min-w-0 flex-1">
-                                    <h4 data-i18n="dish_6_name" itemprop="name"
-                                        class="font-title-md font-bold text-[#1E1B18] text-sm sm:text-base tracking-tight group-hover:text-[#9E782F] transition-colors">
-                                        Bocadillo tortilla francesa
-                                    </h4>
-                                    <div class="flex-1 border-b border-dotted border-[#D5CEC2] min-w-[12px] mb-1"></div>
-                                </div>
-                                <div class="shrink-0" itemprop="offers" itemscope itemtype="https://schema.org/Offer">
-                                    <span class="font-bold text-sm sm:text-base text-[#9E782F] tracking-wide"
-                                        itemprop="price">4.50 €</span>
-                                    <meta itemprop="priceCurrency" content="EUR" />
-                                </div>
-                            </div>
-                            <p data-i18n="dish_6_desc" itemprop="description"
-                                class="font-body-md text-[#6A6358] text-xs sm:text-[13px] leading-relaxed mt-0.5">
-                                Pan rústico crujiente con tortilla francesa casera.
-                            </p>
-                        </article>
-                        <!-- Plato 07 -->
-                        <article class="menu-item-card group py-2.5 border-b border-[#EAE3D6] transition-colors"
-                            data-category="picar"
-                            data-keywords="pepito de lomo pork loin baguette (pepito) lomo tierno a la plancha con pimientos y queso en pan artesanal."
-                            itemprop="hasMenuItem" itemscope itemtype="https://schema.org/MenuItem">
-                            <div class="flex items-baseline justify-between gap-3">
-                                <div class="flex items-baseline gap-2 min-w-0 flex-1">
-                                    <h4 data-i18n="dish_7_name" itemprop="name"
-                                        class="font-title-md font-bold text-[#1E1B18] text-sm sm:text-base tracking-tight group-hover:text-[#9E782F] transition-colors">
-                                        Pepito de lomo
-                                    </h4>
-                                    <div class="flex-1 border-b border-dotted border-[#D5CEC2] min-w-[12px] mb-1"></div>
-                                </div>
-                                <div class="shrink-0" itemprop="offers" itemscope itemtype="https://schema.org/Offer">
-                                    <span class="font-bold text-sm sm:text-base text-[#9E782F] tracking-wide"
-                                        itemprop="price">4.50 €</span>
-                                    <meta itemprop="priceCurrency" content="EUR" />
-                                </div>
-                            </div>
-                            <p data-i18n="dish_7_desc" itemprop="description"
-                                class="font-body-md text-[#6A6358] text-xs sm:text-[13px] leading-relaxed mt-0.5">
-                                Lomo tierno a la plancha con pimientos y queso en pan artesanal.
-                            </p>
-                        </article>
-                        <!-- Plato 08 -->
-                        <article class="menu-item-card group py-2.5 border-b border-[#EAE3D6] transition-colors"
-                            data-category="picar"
-                            data-keywords="nuggets pollo chicken nuggets bocaditos de pollo crujientes con salsa de la casa."
-                            itemprop="hasMenuItem" itemscope itemtype="https://schema.org/MenuItem">
-                            <div class="flex items-baseline justify-between gap-3">
-                                <div class="flex items-baseline gap-2 min-w-0 flex-1">
-                                    <h4 data-i18n="dish_8_name" itemprop="name"
-                                        class="font-title-md font-bold text-[#1E1B18] text-sm sm:text-base tracking-tight group-hover:text-[#9E782F] transition-colors">
-                                        Nuggets pollo
-                                    </h4>
-                                    <div class="flex-1 border-b border-dotted border-[#D5CEC2] min-w-[12px] mb-1"></div>
-                                </div>
-                                <div class="shrink-0" itemprop="offers" itemscope itemtype="https://schema.org/Offer">
-                                    <span class="font-bold text-sm sm:text-base text-[#9E782F] tracking-wide"
-                                        itemprop="price">4.50 €</span>
-                                    <meta itemprop="priceCurrency" content="EUR" />
-                                </div>
-                            </div>
-                            <p data-i18n="dish_8_desc" itemprop="description"
-                                class="font-body-md text-[#6A6358] text-xs sm:text-[13px] leading-relaxed mt-0.5">
-                                Bocaditos de pollo crujientes con salsa de la casa.
-                            </p>
-                        </article>
-                        <!-- Plato 09 -->
-                        <article class="menu-item-card group py-2.5 border-b border-[#EAE3D6] transition-colors"
-                            data-category="picar"
-                            data-keywords="croquetas de pollo chicken croquettes croquetas caseras cremosas de pollo crujientes."
-                            itemprop="hasMenuItem" itemscope itemtype="https://schema.org/MenuItem">
-                            <div class="flex items-baseline justify-between gap-3">
-                                <div class="flex items-baseline gap-2 min-w-0 flex-1">
-                                    <h4 data-i18n="dish_9_name" itemprop="name"
-                                        class="font-title-md font-bold text-[#1E1B18] text-sm sm:text-base tracking-tight group-hover:text-[#9E782F] transition-colors">
-                                        Croquetas de pollo
-                                    </h4>
-                                    <div class="flex-1 border-b border-dotted border-[#D5CEC2] min-w-[12px] mb-1"></div>
-                                </div>
-                                <div class="shrink-0" itemprop="offers" itemscope itemtype="https://schema.org/Offer">
-                                    <span class="font-bold text-sm sm:text-base text-[#9E782F] tracking-wide"
-                                        itemprop="price">5.50 €</span>
-                                    <meta itemprop="priceCurrency" content="EUR" />
-                                </div>
-                            </div>
-                            <p data-i18n="dish_9_desc" itemprop="description"
-                                class="font-body-md text-[#6A6358] text-xs sm:text-[13px] leading-relaxed mt-0.5">
-                                Croquetas caseras cremosas de pollo crujientes.
-                            </p>
-                        </article>
-                        <!-- Plato 10 -->
-                        <article class="menu-item-card group py-2.5 border-b border-[#EAE3D6] transition-colors"
-                            data-category="picar"
-                            data-keywords="alitas de pollo chicken wings alitas de pollo marinadas y doradas al punto."
-                            itemprop="hasMenuItem" itemscope itemtype="https://schema.org/MenuItem">
-                            <div class="flex items-baseline justify-between gap-3">
-                                <div class="flex items-baseline gap-2 min-w-0 flex-1">
-                                    <h4 data-i18n="dish_10_name" itemprop="name"
-                                        class="font-title-md font-bold text-[#1E1B18] text-sm sm:text-base tracking-tight group-hover:text-[#9E782F] transition-colors">
-                                        Alitas de pollo
-                                    </h4>
-                                    <div class="flex-1 border-b border-dotted border-[#D5CEC2] min-w-[12px] mb-1"></div>
-                                </div>
-                                <div class="shrink-0" itemprop="offers" itemscope itemtype="https://schema.org/Offer">
-                                    <span class="font-bold text-sm sm:text-base text-[#9E782F] tracking-wide"
-                                        itemprop="price">6.00 €</span>
-                                    <meta itemprop="priceCurrency" content="EUR" />
-                                </div>
-                            </div>
-                            <p data-i18n="dish_10_desc" itemprop="description"
-                                class="font-body-md text-[#6A6358] text-xs sm:text-[13px] leading-relaxed mt-0.5">
-                                Alitas de pollo marinadas y doradas al punto.
-                            </p>
-                        </article>
-                        <!-- Plato 11 -->
-                        <article class="menu-item-card group py-2.5 border-b border-[#EAE3D6] transition-colors"
-                            data-category="picar"
-                            data-keywords="calamares a la romana fried calamari aros tiernos de calamar rebozados y crujientes con limón."
-                            itemprop="hasMenuItem" itemscope itemtype="https://schema.org/MenuItem">
-                            <div class="flex items-baseline justify-between gap-3">
-                                <div class="flex items-baseline gap-2 min-w-0 flex-1">
-                                    <h4 data-i18n="dish_11_name" itemprop="name"
-                                        class="font-title-md font-bold text-[#1E1B18] text-sm sm:text-base tracking-tight group-hover:text-[#9E782F] transition-colors">
-                                        Calamares a la romana
-                                    </h4>
-                                    <div class="flex-1 border-b border-dotted border-[#D5CEC2] min-w-[12px] mb-1"></div>
-                                </div>
-                                <div class="shrink-0" itemprop="offers" itemscope itemtype="https://schema.org/Offer">
-                                    <span class="font-bold text-sm sm:text-base text-[#9E782F] tracking-wide"
-                                        itemprop="price">6.80 €</span>
-                                    <meta itemprop="priceCurrency" content="EUR" />
-                                </div>
-                            </div>
-                            <p data-i18n="dish_11_desc" itemprop="description"
-                                class="font-body-md text-[#6A6358] text-xs sm:text-[13px] leading-relaxed mt-0.5">
-                                Aros tiernos de calamar rebozados y crujientes con limón.
-                            </p>
-                        </article>
-                        <!-- Plato 12 -->
-                        <article class="menu-item-card group py-2.5 border-b border-[#EAE3D6] transition-colors"
-                            data-category="picar"
-                            data-keywords="falafel con ensalada falafel with salad falafel casero especiado acompañado de ensalada fresca."
-                            itemprop="hasMenuItem" itemscope itemtype="https://schema.org/MenuItem">
-                            <div class="flex items-baseline justify-between gap-3">
-                                <div class="flex items-baseline gap-2 min-w-0 flex-1">
-                                    <h4 data-i18n="dish_12_name" itemprop="name"
-                                        class="font-title-md font-bold text-[#1E1B18] text-sm sm:text-base tracking-tight group-hover:text-[#9E782F] transition-colors">
-                                        Falafel con ensalada
-                                    </h4>
-                                    <div class="flex-1 border-b border-dotted border-[#D5CEC2] min-w-[12px] mb-1"></div>
-                                </div>
-                                <div class="shrink-0" itemprop="offers" itemscope itemtype="https://schema.org/Offer">
-                                    <span class="font-bold text-sm sm:text-base text-[#9E782F] tracking-wide"
-                                        itemprop="price">7.50 €</span>
-                                    <meta itemprop="priceCurrency" content="EUR" />
-                                </div>
-                            </div>
-                            <p data-i18n="dish_12_desc" itemprop="description"
-                                class="font-body-md text-[#6A6358] text-xs sm:text-[13px] leading-relaxed mt-0.5">
-                                Falafel casero especiado acompañado de ensalada fresca.
-                            </p>
-                        </article>
-                        <!-- Plato 13 -->
-                        <article class="menu-item-card group py-2.5 border-b border-[#EAE3D6] transition-colors"
-                            data-category="picar"
-                            data-keywords="ensalada de la casa house salad ensalada fresca de temporada con verduras seleccionadas."
-                            itemprop="hasMenuItem" itemscope itemtype="https://schema.org/MenuItem">
-                            <div class="flex items-baseline justify-between gap-3">
-                                <div class="flex items-baseline gap-2 min-w-0 flex-1">
-                                    <h4 data-i18n="dish_13_name" itemprop="name"
-                                        class="font-title-md font-bold text-[#1E1B18] text-sm sm:text-base tracking-tight group-hover:text-[#9E782F] transition-colors">
-                                        Ensalada de la casa
-                                    </h4>
-                                    <div class="flex-1 border-b border-dotted border-[#D5CEC2] min-w-[12px] mb-1"></div>
-                                </div>
-                                <div class="shrink-0" itemprop="offers" itemscope itemtype="https://schema.org/Offer">
-                                    <span class="font-bold text-sm sm:text-base text-[#9E782F] tracking-wide"
-                                        itemprop="price">5.50 €</span>
-                                    <meta itemprop="priceCurrency" content="EUR" />
-                                </div>
-                            </div>
-                            <p data-i18n="dish_13_desc" itemprop="description"
-                                class="font-body-md text-[#6A6358] text-xs sm:text-[13px] leading-relaxed mt-0.5">
-                                Ensalada fresca de temporada con verduras seleccionadas.
-                            </p>
-                        </article>
-                        <!-- Plato 14 -->
-                        <article class="menu-item-card group py-2.5 border-b border-[#EAE3D6] transition-colors"
-                            data-category="picar"
-                            data-keywords="hamburguesa con patata o ensalada burger with fries or salad hamburguesa 100% vacuno con lechuga, tomate y guarnición."
-                            itemprop="hasMenuItem" itemscope itemtype="https://schema.org/MenuItem">
-                            <div class="flex items-baseline justify-between gap-3">
-                                <div class="flex items-baseline gap-2 min-w-0 flex-1">
-                                    <h4 data-i18n="dish_14_name" itemprop="name"
-                                        class="font-title-md font-bold text-[#1E1B18] text-sm sm:text-base tracking-tight group-hover:text-[#9E782F] transition-colors">
-                                        Hamburguesa con Patata o ensalada
-                                    </h4>
-                                    <div class="flex-1 border-b border-dotted border-[#D5CEC2] min-w-[12px] mb-1"></div>
-                                </div>
-                                <div class="shrink-0" itemprop="offers" itemscope itemtype="https://schema.org/Offer">
-                                    <span class="font-bold text-sm sm:text-base text-[#9E782F] tracking-wide"
-                                        itemprop="price">8.50 €</span>
-                                    <meta itemprop="priceCurrency" content="EUR" />
-                                </div>
-                            </div>
-                            <p data-i18n="dish_14_desc" itemprop="description"
-                                class="font-body-md text-[#6A6358] text-xs sm:text-[13px] leading-relaxed mt-0.5">
-                                Hamburguesa 100% vacuno con lechuga, tomate y guarnición.
-                            </p>
-                        </article>
-                        <!-- Plato 15 -->
-                        <article class="menu-item-card group py-2.5 border-b border-[#EAE3D6] transition-colors"
-                            data-category="desayunos"
-                            data-keywords="café + tostada tomate o croassán coffee + tomato toast or croissant café a elegir con tostada de tomate o croissant horneado."
-                            itemprop="hasMenuItem" itemscope itemtype="https://schema.org/MenuItem">
-                            <div class="flex items-baseline justify-between gap-3">
-                                <div class="flex items-baseline gap-2 min-w-0 flex-1">
-                                    <h4 data-i18n="dish_15_name" itemprop="name"
-                                        class="font-title-md font-bold text-[#1E1B18] text-sm sm:text-base tracking-tight group-hover:text-[#9E782F] transition-colors">
-                                        Café + tostada tomate o croassán
-                                    </h4>
-                                    <div class="flex-1 border-b border-dotted border-[#D5CEC2] min-w-[12px] mb-1"></div>
-                                </div>
-                                <div class="shrink-0" itemprop="offers" itemscope itemtype="https://schema.org/Offer">
-                                    <span class="font-bold text-sm sm:text-base text-[#9E782F] tracking-wide"
-                                        itemprop="price">4.50 €</span>
-                                    <meta itemprop="priceCurrency" content="EUR" />
-                                </div>
-                            </div>
-                            <p data-i18n="dish_15_desc" itemprop="description"
-                                class="font-body-md text-[#6A6358] text-xs sm:text-[13px] leading-relaxed mt-0.5">
-                                Café a elegir con tostada de tomate o croissant horneado.
-                            </p>
-                        </article>
-                        <!-- Plato 16 -->
-                        <article class="menu-item-card group py-2.5 border-b border-[#EAE3D6] transition-colors"
-                            data-category="desayunos"
-                            data-keywords="café + tostada huevo revuelto coffee + scrambled egg toast café a elegir con tostada recién preparada con huevos revueltos."
-                            itemprop="hasMenuItem" itemscope itemtype="https://schema.org/MenuItem">
-                            <div class="flex items-baseline justify-between gap-3">
-                                <div class="flex items-baseline gap-2 min-w-0 flex-1">
-                                    <h4 data-i18n="dish_16_name" itemprop="name"
-                                        class="font-title-md font-bold text-[#1E1B18] text-sm sm:text-base tracking-tight group-hover:text-[#9E782F] transition-colors">
-                                        Café + tostada huevo revuelto
-                                    </h4>
-                                    <div class="flex-1 border-b border-dotted border-[#D5CEC2] min-w-[12px] mb-1"></div>
-                                </div>
-                                <div class="shrink-0" itemprop="offers" itemscope itemtype="https://schema.org/Offer">
-                                    <span class="font-bold text-sm sm:text-base text-[#9E782F] tracking-wide"
-                                        itemprop="price">5.50 €</span>
-                                    <meta itemprop="priceCurrency" content="EUR" />
-                                </div>
-                            </div>
-                            <p data-i18n="dish_16_desc" itemprop="description"
-                                class="font-body-md text-[#6A6358] text-xs sm:text-[13px] leading-relaxed mt-0.5">
-                                Café a elegir con tostada recién preparada con huevos revueltos.
-                            </p>
-                        </article>
-                        <!-- Plato 17 -->
-                        <article class="menu-item-card group py-2.5 border-b border-[#EAE3D6] transition-colors"
-                            data-category="desayunos"
-                            data-keywords="zumo/lacao + sandwitch jamón y queso juice/colacao + ham & cheese sandwich zumo natural o colacao con sandwich caliente mixto."
-                            itemprop="hasMenuItem" itemscope itemtype="https://schema.org/MenuItem">
-                            <div class="flex items-baseline justify-between gap-3">
-                                <div class="flex items-baseline gap-2 min-w-0 flex-1">
-                                    <h4 data-i18n="dish_17_name" itemprop="name"
-                                        class="font-title-md font-bold text-[#1E1B18] text-sm sm:text-base tracking-tight group-hover:text-[#9E782F] transition-colors">
-                                        Zumo/Lacao + sandwitch jamón y queso
-                                    </h4>
-                                    <div class="flex-1 border-b border-dotted border-[#D5CEC2] min-w-[12px] mb-1"></div>
-                                </div>
-                                <div class="shrink-0" itemprop="offers" itemscope itemtype="https://schema.org/Offer">
-                                    <span class="font-bold text-sm sm:text-base text-[#9E782F] tracking-wide"
-                                        itemprop="price">5.00 €</span>
-                                    <meta itemprop="priceCurrency" content="EUR" />
-                                </div>
-                            </div>
-                            <p data-i18n="dish_17_desc" itemprop="description"
-                                class="font-body-md text-[#6A6358] text-xs sm:text-[13px] leading-relaxed mt-0.5">
-                                Zumo natural o ColaCao con sandwich caliente mixto.
-                            </p>
-                        </article>
-                        <!-- Plato 18 -->
-                        <article class="menu-item-card group py-2.5 border-b border-[#EAE3D6] transition-colors"
-                            data-category="cafes"
-                            data-keywords="café solo espresso café espresso aromático de grano seleccionado recién molido."
-                            itemprop="hasMenuItem" itemscope itemtype="https://schema.org/MenuItem">
-                            <div class="flex items-baseline justify-between gap-3">
-                                <div class="flex items-baseline gap-2 min-w-0 flex-1">
-                                    <h4 data-i18n="dish_18_name" itemprop="name"
-                                        class="font-title-md font-bold text-[#1E1B18] text-sm sm:text-base tracking-tight group-hover:text-[#9E782F] transition-colors">
-                                        Café solo
-                                    </h4>
-                                    <div class="flex-1 border-b border-dotted border-[#D5CEC2] min-w-[12px] mb-1"></div>
-                                </div>
-                                <div class="shrink-0" itemprop="offers" itemscope itemtype="https://schema.org/Offer">
-                                    <span class="font-bold text-sm sm:text-base text-[#9E782F] tracking-wide"
-                                        itemprop="price">1.50 €</span>
-                                    <meta itemprop="priceCurrency" content="EUR" />
-                                </div>
-                            </div>
-                            <p data-i18n="dish_18_desc" itemprop="description"
-                                class="font-body-md text-[#6A6358] text-xs sm:text-[13px] leading-relaxed mt-0.5">
-                                Café espresso aromático de grano seleccionado recién molido.
-                            </p>
-                        </article>
-                        <!-- Plato 19 -->
-                        <article class="menu-item-card group py-2.5 border-b border-[#EAE3D6] transition-colors"
-                            data-category="cafes"
-                            data-keywords="café cortado cortado café espresso con una nube suave de leche."
-                            itemprop="hasMenuItem" itemscope itemtype="https://schema.org/MenuItem">
-                            <div class="flex items-baseline justify-between gap-3">
-                                <div class="flex items-baseline gap-2 min-w-0 flex-1">
-                                    <h4 data-i18n="dish_19_name" itemprop="name"
-                                        class="font-title-md font-bold text-[#1E1B18] text-sm sm:text-base tracking-tight group-hover:text-[#9E782F] transition-colors">
-                                        Café cortado
-                                    </h4>
-                                    <div class="flex-1 border-b border-dotted border-[#D5CEC2] min-w-[12px] mb-1"></div>
-                                </div>
-                                <div class="shrink-0" itemprop="offers" itemscope itemtype="https://schema.org/Offer">
-                                    <span class="font-bold text-sm sm:text-base text-[#9E782F] tracking-wide"
-                                        itemprop="price">1.60 €</span>
-                                    <meta itemprop="priceCurrency" content="EUR" />
-                                </div>
-                            </div>
-                            <p data-i18n="dish_19_desc" itemprop="description"
-                                class="font-body-md text-[#6A6358] text-xs sm:text-[13px] leading-relaxed mt-0.5">
-                                Café espresso con una nube suave de leche.
-                            </p>
-                        </article>
-                        <!-- Plato 20 -->
-                        <article class="menu-item-card group py-2.5 border-b border-[#EAE3D6] transition-colors"
-                            data-category="cafes"
-                            data-keywords="café con leche latte / coffee with milk café equilibrado con leche cremosa vaporizada."
-                            itemprop="hasMenuItem" itemscope itemtype="https://schema.org/MenuItem">
-                            <div class="flex items-baseline justify-between gap-3">
-                                <div class="flex items-baseline gap-2 min-w-0 flex-1">
-                                    <h4 data-i18n="dish_20_name" itemprop="name"
-                                        class="font-title-md font-bold text-[#1E1B18] text-sm sm:text-base tracking-tight group-hover:text-[#9E782F] transition-colors">
-                                        Café con leche
-                                    </h4>
-                                    <div class="flex-1 border-b border-dotted border-[#D5CEC2] min-w-[12px] mb-1"></div>
-                                </div>
-                                <div class="shrink-0" itemprop="offers" itemscope itemtype="https://schema.org/Offer">
-                                    <span class="font-bold text-sm sm:text-base text-[#9E782F] tracking-wide"
-                                        itemprop="price">2.00 €</span>
-                                    <meta itemprop="priceCurrency" content="EUR" />
-                                </div>
-                            </div>
-                            <p data-i18n="dish_20_desc" itemprop="description"
-                                class="font-body-md text-[#6A6358] text-xs sm:text-[13px] leading-relaxed mt-0.5">
-                                Café equilibrado con leche cremosa vaporizada.
-                            </p>
-                        </article>
-                        <!-- Plato 21 -->
-                        <article class="menu-item-card group py-2.5 border-b border-[#EAE3D6] transition-colors"
-                            data-category="cafes"
-                            data-keywords="carajillo whisky whisky carajillo café espresso tradicional con toque de whisky selecto."
-                            itemprop="hasMenuItem" itemscope itemtype="https://schema.org/MenuItem">
-                            <div class="flex items-baseline justify-between gap-3">
-                                <div class="flex items-baseline gap-2 min-w-0 flex-1">
-                                    <h4 data-i18n="dish_21_name" itemprop="name"
-                                        class="font-title-md font-bold text-[#1E1B18] text-sm sm:text-base tracking-tight group-hover:text-[#9E782F] transition-colors">
-                                        Carajillo whisky
-                                    </h4>
-                                    <div class="flex-1 border-b border-dotted border-[#D5CEC2] min-w-[12px] mb-1"></div>
-                                </div>
-                                <div class="shrink-0" itemprop="offers" itemscope itemtype="https://schema.org/Offer">
-                                    <span class="font-bold text-sm sm:text-base text-[#9E782F] tracking-wide"
-                                        itemprop="price">2.50 €</span>
-                                    <meta itemprop="priceCurrency" content="EUR" />
-                                </div>
-                            </div>
-                            <p data-i18n="dish_21_desc" itemprop="description"
-                                class="font-body-md text-[#6A6358] text-xs sm:text-[13px] leading-relaxed mt-0.5">
-                                Café espresso tradicional con toque de whisky selecto.
-                            </p>
-                        </article>
-                        <!-- Plato 22 -->
-                        <article class="menu-item-card group py-2.5 border-b border-[#EAE3D6] transition-colors"
-                            data-category="menus"
-                            data-keywords="menú nuggets + patatas + bebida nuggets menu + fries + drink nuggets de pollo crujientes con patatas fritas y bebida."
-                            itemprop="hasMenuItem" itemscope itemtype="https://schema.org/MenuItem">
-                            <div class="flex items-baseline justify-between gap-3">
-                                <div class="flex items-baseline gap-2 min-w-0 flex-1">
-                                    <h4 data-i18n="dish_22_name" itemprop="name"
-                                        class="font-title-md font-bold text-[#1E1B18] text-sm sm:text-base tracking-tight group-hover:text-[#9E782F] transition-colors">
-                                        Menú Nuggets + patatas + bebida
-                                    </h4>
-                                    <div class="flex-1 border-b border-dotted border-[#D5CEC2] min-w-[12px] mb-1"></div>
-                                </div>
-                                <div class="shrink-0" itemprop="offers" itemscope itemtype="https://schema.org/Offer">
-                                    <span class="font-bold text-sm sm:text-base text-[#9E782F] tracking-wide"
-                                        itemprop="price">7.80 €</span>
-                                    <meta itemprop="priceCurrency" content="EUR" />
-                                </div>
-                            </div>
-                            <p data-i18n="dish_22_desc" itemprop="description"
-                                class="font-body-md text-[#6A6358] text-xs sm:text-[13px] leading-relaxed mt-0.5">
-                                Nuggets de pollo crujientes con patatas fritas y bebida.
-                            </p>
-                        </article>
-                        <!-- Plato 23 -->
-                        <article class="menu-item-card group py-2.5 border-b border-[#EAE3D6] transition-colors"
-                            data-category="menus"
-                            data-keywords="menú croquetas vegetales + patatas + bebida veggie croquettes menu + fries + drink croquetas vegetales suaves con patatas y bebida incluida."
-                            itemprop="hasMenuItem" itemscope itemtype="https://schema.org/MenuItem">
-                            <div class="flex items-baseline justify-between gap-3">
-                                <div class="flex items-baseline gap-2 min-w-0 flex-1">
-                                    <h4 data-i18n="dish_23_name" itemprop="name"
-                                        class="font-title-md font-bold text-[#1E1B18] text-sm sm:text-base tracking-tight group-hover:text-[#9E782F] transition-colors">
-                                        Menú Croquetas vegetales + patatas + bebida
-                                    </h4>
-                                    <div class="flex-1 border-b border-dotted border-[#D5CEC2] min-w-[12px] mb-1"></div>
-                                </div>
-                                <div class="shrink-0" itemprop="offers" itemscope itemtype="https://schema.org/Offer">
-                                    <span class="font-bold text-sm sm:text-base text-[#9E782F] tracking-wide"
-                                        itemprop="price">8.50 €</span>
-                                    <meta itemprop="priceCurrency" content="EUR" />
-                                </div>
-                            </div>
-                            <p data-i18n="dish_23_desc" itemprop="description"
-                                class="font-body-md text-[#6A6358] text-xs sm:text-[13px] leading-relaxed mt-0.5">
-                                Croquetas vegetales suaves con patatas y bebida incluida.
-                            </p>
-                        </article>
-                        <!-- Plato 24 -->
-                        <article class="menu-item-card group py-2.5 border-b border-[#EAE3D6] transition-colors"
-                            data-category="menus"
-                            data-keywords="menú alitas de pollo + patatas + bebida chicken wings menu + fries + drink alitas de pollo doradas acompañadas de patatas y bebida."
-                            itemprop="hasMenuItem" itemscope itemtype="https://schema.org/MenuItem">
-                            <div class="flex items-baseline justify-between gap-3">
-                                <div class="flex items-baseline gap-2 min-w-0 flex-1">
-                                    <h4 data-i18n="dish_24_name" itemprop="name"
-                                        class="font-title-md font-bold text-[#1E1B18] text-sm sm:text-base tracking-tight group-hover:text-[#9E782F] transition-colors">
-                                        Menú Alitas de pollo + patatas + bebida
-                                    </h4>
-                                    <div class="flex-1 border-b border-dotted border-[#D5CEC2] min-w-[12px] mb-1"></div>
-                                </div>
-                                <div class="shrink-0" itemprop="offers" itemscope itemtype="https://schema.org/Offer">
-                                    <span class="font-bold text-sm sm:text-base text-[#9E782F] tracking-wide"
-                                        itemprop="price">9.50 €</span>
-                                    <meta itemprop="priceCurrency" content="EUR" />
-                                </div>
-                            </div>
-                            <p data-i18n="dish_24_desc" itemprop="description"
-                                class="font-body-md text-[#6A6358] text-xs sm:text-[13px] leading-relaxed mt-0.5">
-                                Alitas de pollo doradas acompañadas de patatas y bebida.
-                            </p>
-                        </article>
-                        <!-- Plato 25 -->
-                        <article class="menu-item-card group py-2.5 border-b border-[#EAE3D6] transition-colors"
-                            data-category="menus"
-                            data-keywords="menú hamburguesa + patatas + bebida burger menu + fries + drink hamburguesa casera completa con patatas fritas y bebida."
-                            itemprop="hasMenuItem" itemscope itemtype="https://schema.org/MenuItem">
-                            <div class="flex items-baseline justify-between gap-3">
-                                <div class="flex items-baseline gap-2 min-w-0 flex-1">
-                                    <h4 data-i18n="dish_25_name" itemprop="name"
-                                        class="font-title-md font-bold text-[#1E1B18] text-sm sm:text-base tracking-tight group-hover:text-[#9E782F] transition-colors">
-                                        Menú Hamburguesa + patatas + bebida
-                                    </h4>
-                                    <div class="flex-1 border-b border-dotted border-[#D5CEC2] min-w-[12px] mb-1"></div>
-                                </div>
-                                <div class="shrink-0" itemprop="offers" itemscope itemtype="https://schema.org/Offer">
-                                    <span class="font-bold text-sm sm:text-base text-[#9E782F] tracking-wide"
-                                        itemprop="price">9.80 €</span>
-                                    <meta itemprop="priceCurrency" content="EUR" />
-                                </div>
-                            </div>
-                            <p data-i18n="dish_25_desc" itemprop="description"
-                                class="font-body-md text-[#6A6358] text-xs sm:text-[13px] leading-relaxed mt-0.5">
-                                Hamburguesa casera completa con patatas fritas y bebida.
-                            </p>
-                        </article>
-                        <!-- Plato 26 -->
-                        <article class="menu-item-card group py-2.5 border-b border-[#EAE3D6] transition-colors"
-                            data-category="combinados"
-                            data-keywords="huevos fritos con salchichas y ensalada fried eggs with sausages and salad dos huevos fritos camperos con salchichas y ensalada mixta."
-                            itemprop="hasMenuItem" itemscope itemtype="https://schema.org/MenuItem">
-                            <div class="flex items-baseline justify-between gap-3">
-                                <div class="flex items-baseline gap-2 min-w-0 flex-1">
-                                    <h4 data-i18n="dish_26_name" itemprop="name"
-                                        class="font-title-md font-bold text-[#1E1B18] text-sm sm:text-base tracking-tight group-hover:text-[#9E782F] transition-colors">
-                                        Huevos fritos con salchichas y ensalada
-                                    </h4>
-                                    <div class="flex-1 border-b border-dotted border-[#D5CEC2] min-w-[12px] mb-1"></div>
-                                </div>
-                                <div class="shrink-0" itemprop="offers" itemscope itemtype="https://schema.org/Offer">
-                                    <span class="font-bold text-sm sm:text-base text-[#9E782F] tracking-wide"
-                                        itemprop="price">8.20 €</span>
-                                    <meta itemprop="priceCurrency" content="EUR" />
-                                </div>
-                            </div>
-                            <p data-i18n="dish_26_desc" itemprop="description"
-                                class="font-body-md text-[#6A6358] text-xs sm:text-[13px] leading-relaxed mt-0.5">
-                                Dos huevos fritos camperos con salchichas y ensalada mixta.
-                            </p>
-                        </article>
-                        <!-- Plato 27 -->
-                        <article class="menu-item-card group py-2.5 border-b border-[#EAE3D6] transition-colors"
-                            data-category="combinados"
-                            data-keywords="pechuga de pollo con ensalada y patatas chicken breast with salad and fries pechuga tierna a la plancha con patatas fritas y ensalada."
-                            itemprop="hasMenuItem" itemscope itemtype="https://schema.org/MenuItem">
-                            <div class="flex items-baseline justify-between gap-3">
-                                <div class="flex items-baseline gap-2 min-w-0 flex-1">
-                                    <h4 data-i18n="dish_27_name" itemprop="name"
-                                        class="font-title-md font-bold text-[#1E1B18] text-sm sm:text-base tracking-tight group-hover:text-[#9E782F] transition-colors">
-                                        Pechuga de pollo con ensalada y patatas
-                                    </h4>
-                                    <div class="flex-1 border-b border-dotted border-[#D5CEC2] min-w-[12px] mb-1"></div>
-                                </div>
-                                <div class="shrink-0" itemprop="offers" itemscope itemtype="https://schema.org/Offer">
-                                    <span class="font-bold text-sm sm:text-base text-[#9E782F] tracking-wide"
-                                        itemprop="price">9.50 €</span>
-                                    <meta itemprop="priceCurrency" content="EUR" />
-                                </div>
-                            </div>
-                            <p data-i18n="dish_27_desc" itemprop="description"
-                                class="font-body-md text-[#6A6358] text-xs sm:text-[13px] leading-relaxed mt-0.5">
-                                Pechuga tierna a la plancha con patatas fritas y ensalada.
-                            </p>
-                        </article>
-                        <!-- Plato 28 -->
-                        <article class="menu-item-card group py-2.5 border-b border-[#EAE3D6] transition-colors"
-                            data-category="combinados"
-                            data-keywords="lomo con patatas y ensalada pork loin with fries and salad lomo a la plancha con patatas fritas y ensalada de temporada."
-                            itemprop="hasMenuItem" itemscope itemtype="https://schema.org/MenuItem">
-                            <div class="flex items-baseline justify-between gap-3">
-                                <div class="flex items-baseline gap-2 min-w-0 flex-1">
-                                    <h4 data-i18n="dish_28_name" itemprop="name"
-                                        class="font-title-md font-bold text-[#1E1B18] text-sm sm:text-base tracking-tight group-hover:text-[#9E782F] transition-colors">
-                                        Lomo con patatas y ensalada
-                                    </h4>
-                                    <div class="flex-1 border-b border-dotted border-[#D5CEC2] min-w-[12px] mb-1"></div>
-                                </div>
-                                <div class="shrink-0" itemprop="offers" itemscope itemtype="https://schema.org/Offer">
-                                    <span class="font-bold text-sm sm:text-base text-[#9E782F] tracking-wide"
-                                        itemprop="price">9.50 €</span>
-                                    <meta itemprop="priceCurrency" content="EUR" />
-                                </div>
-                            </div>
-                            <p data-i18n="dish_28_desc" itemprop="description"
-                                class="font-body-md text-[#6A6358] text-xs sm:text-[13px] leading-relaxed mt-0.5">
-                                Lomo a la plancha con patatas fritas y ensalada de temporada.
-                            </p>
-                        </article>
-                    </div>
-
-                    <!-- Mensaje de no resultados en búsqueda -->
-                    <div id="menu-no-results"
-                        class="hidden text-center py-10 px-4 rounded-2xl bg-white border border-[#D5CEC2] mt-4 shadow-sm">
-                        <span class="material-symbols-outlined text-[#9E782F] text-3xl mb-2"
-                            aria-hidden="true">search_off</span>
-                        <p class="text-[#1E1B18] text-sm font-semibold mb-1" data-i18n="menu_search_empty_title">No
-                            encontramos ningún plato con ese término</p>
-                        <p class="text-[#6A6358] text-xs" data-i18n="menu_search_empty_desc">Intenta buscar por
-                            "bravas", "café", "pepito", "menú" o "ensalada".</p>
-                        <button type="button" onclick="clearMenuSearch()"
-                            class="mt-3 px-4 py-1.5 rounded-full bg-[#9E782F]/15 hover:bg-[#9E782F]/25 text-[#9E782F] text-xs font-semibold transition-colors cursor-pointer"
-                            data-i18n="menu_search_reset">Ver toda la carta</button>
-                    </div>
-
-                    <!-- Dos botones sencillos y chiquititos solicitados por el usuario -->
-                    <div class="mt-8 pt-6 border-t border-[#D5CEC2]/60 flex items-center justify-center gap-3">
-                        <button type="button" onclick="toggleCartaDesplegable(false)"
-                            style="background-color: #ECE7DF !important; color: #1E1B18 !important; border: 1px solid #D5CEC2 !important;"
-                            class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs font-bold tracking-[0.16em] uppercase transition-all duration-200 shadow-sm cursor-pointer active:scale-95 hover:bg-[#E2DDD3]">
-                            <svg class="w-3.5 h-3.5 text-[#9E782F]" viewBox="0 0 24 24" fill="none"
-                                stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"
-                                aria-hidden="true">
-                                <polyline points="18 15 12 9 6 15"></polyline>
-                            </svg>
-                            <span data-i18n="menu_btn_close">Cerrar Carta</span>
-                        </button>
-                        <a href="https://www.bavoli.com/book/bar-luna-llena" target="_blank" rel="noopener noreferrer"
-                            style="background: #C5A059 !important; color: #070A14 !important; border: 1px solid #B8924B !important; box-shadow: 0 4px 14px rgba(197, 160, 89, 0.4) !important;"
-                            class="inline-flex items-center gap-1.5 px-5 py-2 rounded-full text-xs font-bold tracking-[0.16em] uppercase transition-all duration-200 cursor-pointer active:scale-95 no-underline hover:brightness-105">
-                            <span class="material-symbols-outlined text-sm text-[#070A14]"
-                                aria-hidden="true">calendar_month</span>
-                            <span data-i18n="menu_btn_book">Reservar Mesa</span>
-                        </a>
-                    </div>
-                </div>
-
-
-
             </div>
     </section>
 
@@ -6195,12 +5343,12 @@
                 "dish_1_desc": "Patatas fritas crujientes doradas al momento.",
                 "dish_2_name": "Ración patatas bravas",
                 "dish_2_desc": "Patatas caseras cortadas a mano con salsa brava y alioli suave.",
-                "dish_3_name": "Sandwitch mixto",
-                "dish_3_desc": "Sandwich tostado de jamón cocido y queso fundido.",
-                "dish_4_name": "Sandwitch pollo",
-                "dish_4_desc": "Sandwich caliente con pechuga de pollo tierna.",
-                "dish_5_name": "Sandwitch tortilla francesa",
-                "dish_5_desc": "Sandwich tostado con tortilla francesa recién hecha.",
+                "dish_3_name": "Sándwich mixto",
+                "dish_3_desc": "Sándwich tostado de jamón cocido y queso fundido.",
+                "dish_4_name": "Sándwich de pollo",
+                "dish_4_desc": "Sándwich caliente con pechuga de pollo tierna.",
+                "dish_5_name": "Sándwich de tortilla francesa",
+                "dish_5_desc": "Sándwich tostado con tortilla francesa recién hecha.",
                 "dish_6_name": "Bocadillo tortilla francesa",
                 "dish_6_desc": "Pan rústico crujiente con tortilla francesa casera.",
                 "dish_7_name": "Pepito de lomo",
@@ -6219,12 +5367,12 @@
                 "dish_13_desc": "Ensalada fresca de temporada con verduras seleccionadas.",
                 "dish_14_name": "Hamburguesa con Patata o ensalada",
                 "dish_14_desc": "Hamburguesa 100% vacuno con lechuga, tomate y guarnición.",
-                "dish_15_name": "Café + tostada tomate o croassán",
+                "dish_15_name": "Café + tostada con tomate o croissant",
                 "dish_15_desc": "Café a elegir con tostada de tomate o croissant horneado.",
-                "dish_16_name": "Café + tostada huevo revuelto",
+                "dish_16_name": "Café + tostada con huevo revuelto",
                 "dish_16_desc": "Café a elegir con tostada recién preparada con huevos revueltos.",
-                "dish_17_name": "Zumo/Lacao + sandwitch jamón y queso",
-                "dish_17_desc": "Zumo natural o ColaCao con sandwich caliente mixto.",
+                "dish_17_name": "Zumo o ColaCao + sándwich de jamón y queso",
+                "dish_17_desc": "Zumo natural o ColaCao con sándwich caliente mixto.",
                 "dish_18_name": "Café solo",
                 "dish_18_desc": "Café espresso aromático de grano seleccionado recién molido.",
                 "dish_19_name": "Café cortado",
