@@ -25,7 +25,7 @@ class CloudflarePagesHandler(http.server.SimpleHTTPRequestHandler):
         clean_path = self.path.split('?')[0].rstrip('/')
         
         # 1. Redirección del QR físico o rutas de menú a la Carta HTML oficial (/carta/)
-        if clean_path in ('/assets/carta-es.pdf', '/menu', '/nueva%20carta'):
+        if clean_path in ('/assets/carta-es.pdf', '/menu', '/nueva%20carta', '/carta.html'):
             self.send_response(302)
             self.send_header('Location', '/carta/')
             self.end_headers()
@@ -35,7 +35,7 @@ class CloudflarePagesHandler(http.server.SimpleHTTPRequestHandler):
 
     def do_HEAD(self):
         clean_path = self.path.split('?')[0].rstrip('/')
-        if clean_path in ('/assets/carta-es.pdf', '/menu', '/nueva%20carta'):
+        if clean_path in ('/assets/carta-es.pdf', '/menu', '/nueva%20carta', '/carta.html'):
             self.send_response(302)
             self.send_header('Location', '/carta/')
             self.end_headers()
