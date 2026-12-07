@@ -2,14 +2,14 @@
 # Cloudflare Pages Redirects - Bar Luna Llena
 # ----------------------------------------------------------------------------
 
-# 1. Redirección del QR físico de mesa al menú interactivo
-/assets/carta-es.pdf /?menu=1 302
+# 1. Redirección del QR físico de mesa a la nueva Carta HTML oficial
+/assets/carta-es.pdf /nueva%20carta/ 302
 
-# 2. Rutas directas para compartir o entrar al Menú
-/menu /?menu=1 302
-/menu/ /?menu=1 302
-/carta /carta.html 302
-/carta/ /carta.html 302
+# 2. Rutas directas para compartir o entrar a la Carta oficial
+/menu /nueva%20carta/ 302
+/menu/ /nueva%20carta/ 302
+/carta /nueva%20carta/ 302
+/carta/ /nueva%20carta/ 302
 
 # 3. Rutas directas de información legal (Cloudflare sirve legal.html en /legal)
 /aviso-legal /legal#aviso 302

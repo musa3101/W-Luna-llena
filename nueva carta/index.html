@@ -5,13 +5,14 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
     <title>Carta Oficial | Bar Luna Llena 16 — Santa Catalina, Palma</title>
     <meta name="description" content="Carta gastronómica oficial de Bar Luna Llena 16 en Santa Catalina, Palma de Mallorca. 29 especialidades caseras con precios transparentes e información oficial de alérgenos.">
-    <meta name="robots" content="noindex, nofollow">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://barlunallena.pages.dev/nueva%20carta/">
     <link rel="icon" type="image/png" href="../assets/favicon-512x512.png">
 
-    <!-- Tipografías Editoriales Finas: Cormorant Garamond (Títulos) + Albert Sans (Cuerpo) -->
+    <!-- Tipografías Open Foundry Suite (Opción C): Young Serif + EB Garamond + Work Sans -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@400;500;600;700&family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;0,9..144,800;1,9..144,500&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Work+Sans:wght@400;500;600;700&family=Young+Serif&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="../assets/tailwind.min.css">
 
     <style>
@@ -32,7 +33,7 @@
         body {
             background-color: var(--paper);
             color: var(--ink);
-            font-family: 'Albert Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+            font-family: 'Work Sans', -apple-system, BlinkMacSystemFont, sans-serif;
             font-size: 16px;
             line-height: 1.5;
             margin: 0;
@@ -43,9 +44,9 @@
 
         ::selection { background: var(--liver-red); color: #FFFFFF; }
 
-        .font-serif-ed { font-family: 'Cormorant Garamond', Georgia, serif; }
-        .font-title-md { font-family: 'Albert Sans', sans-serif; }
-        .font-body-md { font-family: 'Albert Sans', sans-serif; }
+        .font-serif-ed { font-family: 'EB Garamond', Georgia, serif; }
+        .font-title-md { font-family: 'Young Serif', Georgia, serif; font-weight: 400; }
+        .font-body-md { font-family: 'Work Sans', sans-serif; }
         .text-secondary { color: var(--gold); }
         .bg-surface-dim { background-color: #050811; }
 
@@ -181,7 +182,7 @@
         }
         .masthead-h1 {
             position: relative;
-            font-family: 'Fraunces', Georgia, serif;
+            font-family: 'Young Serif', Georgia, serif;
             font-optical-sizing: auto;
             font-weight: 800;
             font-size: clamp(2.6rem, 8.5vw, 4.6rem);
@@ -289,7 +290,7 @@
             margin-bottom: 18px;
         }
         .section-title {
-            font-family: 'Fraunces', Georgia, serif;
+            font-family: 'Young Serif', Georgia, serif;
             font-optical-sizing: auto;
             font-size: clamp(1.65rem, 3.6vw, 2.2rem);
             font-weight: 700;
@@ -299,7 +300,7 @@
             line-height: 1.12;
         }
         .section-note {
-            font-family: 'Fraunces', Georgia, serif;
+            font-family: 'Young Serif', Georgia, serif;
             font-style: italic;
             font-size: 14.5px;
             font-weight: 500;
@@ -332,7 +333,7 @@
             flex: 1;
         }
         .dish-num {
-            font-family: 'Fraunces', Georgia, serif;
+            font-family: 'Young Serif', Georgia, serif;
             font-size: 15px;
             font-weight: 700;
             color: var(--liver-red);
@@ -540,21 +541,273 @@
             margin: 0;
         }
 
-        /* Footer Social Pills */
-        .wrapper { display: inline-flex; list-style: none; }
-        .wrapper .icon {
-            position: relative; background: rgba(255, 255, 255, 0.04);
-            border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 50%;
-            width: 42px; height: 42px; display: flex; justify-content: center; align-items: center;
-            cursor: pointer; color: rgba(255, 255, 255, 0.8);
+        /* Botón minimalista Kinetic Skew-Wipe (21st.dev button-6 adaptado al papel cálido) */
+        .carta-reserve-wrap {
+            margin-top: 28px;
+            display: flex;
+            justify-content: center;
+        }
+        .carta-btn6 {
+            position: relative;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            height: 38px;
+            overflow: hidden;
+            border-radius: 9999px;
+            border: 1.5px solid #231F1B;
+            font-family: inherit;
+            font-weight: 700;
+            font-size: 10px;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            text-decoration: none;
+            cursor: pointer;
+            box-shadow: 0 6px 16px -6px rgba(35, 31, 27, 0.25);
+            transition: border-color 0.35s ease, transform 0.2s ease, box-shadow 0.35s ease;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .carta-btn6:hover,
+        .carta-btn6:focus-visible {
+            border-color: #722024;
+            box-shadow: 0 8px 20px -6px rgba(114, 32, 36, 0.32);
+        }
+        .carta-btn6:active { transform: scale(0.97); }
+        .carta-btn6-front {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            height: 100%;
+            padding: 0 20px;
+            white-space: nowrap;
+            background: #231F1B;
+            color: #FAF8F4;
+            transform: translateY(0);
+            transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .carta-btn6:hover .carta-btn6-front,
+        .carta-btn6:focus-visible .carta-btn6-front {
+            transform: translateY(-150%);
+        }
+        .carta-btn6-back {
+            position: absolute;
+            inset: 0;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 0 20px;
+            white-space: nowrap;
+            color: #FAF8F4;
+            transform: translateY(100%);
+            transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .carta-btn6:hover .carta-btn6-back,
+        .carta-btn6:focus-visible .carta-btn6-back {
+            transform: translateY(0);
+        }
+        .carta-btn6-skew {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #8B282D 0%, #722024 100%);
+            transform: translateY(100%) skewY(12deg) scaleY(0);
+            transform-origin: center;
+            transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+            pointer-events: none;
+        }
+        .carta-btn6:hover .carta-btn6-skew,
+        .carta-btn6:focus-visible .carta-btn6-skew {
+            transform: translateY(0) skewY(0deg) scaleY(1.5);
+        }
+        .carta-btn6-label {
+            position: relative;
+            z-index: 10;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        /* Nuevo Footer Editorial Compacto (Versión Negro Puro para contrastar con la carta clara) */
+        .ll-footer {
+            background: linear-gradient(180deg, #0A0B0F 0%, #050608 100%);
+            border-top: 1px solid rgba(197, 160, 89, 0.22);
+            padding: 2.5rem 0 1.75rem;
+            color: #ffffff;
+        }
+        .ll-footer-inner {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 1.25rem;
+        }
+        .ll-footer-top {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 1.15rem;
+            padding-bottom: 1.75rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        }
+        .ll-footer-brand {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.7rem;
+            text-align: center;
+            text-decoration: none;
+        }
+        .ll-footer-logo {
+            width: 72px;
+            height: 72px;
+            border-radius: 9999px;
+            border: 1.5px solid rgba(197, 160, 89, 0.45);
+            object-fit: cover;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45);
+            flex-shrink: 0;
+        }
+        .ll-footer-brand-title {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: #ffffff;
+            letter-spacing: 0.04em;
+            line-height: 1.2;
+            margin: 0;
+        }
+        .ll-footer-brand-slogan {
+            font-size: 10px;
+            color: rgba(197, 160, 89, 0.85);
+            letter-spacing: 0.24em;
+            text-transform: uppercase;
+            margin: 4px 0 0;
+            font-weight: 500;
+        }
+        .wrapper { display: inline-flex; list-style: none; padding: 0; margin: 0; }
+        .ll-footer .wrapper .icon {
+            position: relative;
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(197, 160, 89, 0.3);
+            border-radius: 50%;
+            width: 38px;
+            height: 38px;
+            margin: 5px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            color: #F5F5F3;
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.3);
             transition: all 0.25s cubic-bezier(0.68, -0.55, 0.265, 1.55);
         }
-        .wrapper .icon:hover { border-color: var(--gold); color: #E5C98D; transform: translateY(-2px); }
-        .wrapper .tooltip {
-            position: absolute; top: 0; font-size: 13px; background: #111827; color: #fff;
-            padding: 4px 8px; border-radius: 6px; opacity: 0; pointer-events: none; white-space: nowrap; transition: all 0.25s ease;
+        .ll-footer .wrapper .tooltip {
+            position: absolute;
+            top: 0;
+            font-size: 10px;
+            font-weight: 600;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            background: #C5A059;
+            color: #050608;
+            padding: 4px 8px;
+            border-radius: 5px;
+            opacity: 0;
+            pointer-events: none;
+            white-space: nowrap;
+            transition: all 0.25s cubic-bezier(0.68, -0.55, 0.265, 1.55);
         }
-        .wrapper .icon:hover .tooltip { top: -36px; opacity: 1; }
+        .ll-footer .wrapper .icon:hover .tooltip { top: -36px; opacity: 1; }
+        .ll-footer .wrapper .google-maps:hover,
+        .ll-footer .wrapper .google-maps:hover .tooltip { background: #4285F4; border-color: #4285F4; color: #fff; }
+        .ll-footer .wrapper .instagram:hover,
+        .ll-footer .wrapper .instagram:hover .tooltip { background: #e4405f; border-color: #e4405f; color: #fff; }
+        .ll-footer .wrapper .facebook:hover,
+        .ll-footer .wrapper .facebook:hover .tooltip { background: #1877f2; border-color: #1877f2; color: #fff; }
+
+        .ll-footer-nav {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: center;
+            gap: 10px 28px;
+            padding: 1.5rem 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        }
+        .ll-footer-nav a {
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 0.16em;
+            color: rgba(255, 255, 255, 0.74);
+            text-decoration: none;
+            padding: 5px 4px;
+            transition: color 0.25s ease;
+        }
+        .ll-footer-nav a:hover { color: #C5A059; }
+        .ll-footer-nav a.ll-footer-nav-cta { color: #C5A059; font-weight: 600; }
+        .ll-footer-nav a.ll-footer-nav-cta:hover { color: #E5C98D; }
+
+        .ll-footer-meta {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 1.25rem;
+            padding: 1.5rem 0;
+        }
+        .ll-footer-legal {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: center;
+            gap: 10px 24px;
+        }
+        .ll-footer-legal a {
+            font-size: 10.5px;
+            text-transform: uppercase;
+            letter-spacing: 0.14em;
+            color: rgba(255, 255, 255, 0.58);
+            text-decoration: none;
+            padding: 4px 2px;
+            transition: color 0.25s ease;
+        }
+        .ll-footer-legal a:hover { color: #C5A059; }
+        .ll-footer-cards {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            opacity: 0.9;
+        }
+        .ll-footer-cards-text {
+            font-size: 9.5px;
+            letter-spacing: 0.16em;
+            color: rgba(255, 255, 255, 0.55);
+            text-transform: uppercase;
+        }
+        .ll-footer-bottom {
+            padding-top: 1.25rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            text-align: center;
+        }
+        .ll-footer-copy {
+            font-size: 10px;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            color: rgba(255, 255, 255, 0.52);
+            font-weight: 300;
+        }
+        @media (min-width: 768px) {
+            .ll-footer { padding: 3rem 0 2rem; }
+            .ll-footer-inner { padding: 0 2.5rem; }
+            .ll-footer-logo { width: 80px; height: 80px; }
+            .ll-footer-nav { gap: 12px 36px; }
+            .ll-footer-legal { gap: 10px 30px; }
+            .ll-footer-meta { flex-direction: row; justify-content: space-between; align-items: center; }
+            .ll-footer-bottom { flex-direction: row; justify-content: space-between; text-align: left; }
+        }
     </style>
 </head>
 <body>
@@ -567,7 +820,7 @@
                     <path d="M19 12H5"></path>
                     <path d="m12 19-7-7 7-7"></path>
                 </svg>
-                <span data-i18n="close_label">Cerrar</span>
+                <span data-i18n="close_label">Volver</span>
             </button>
 
             <div id="lang-drawer" class="lang-drawer" role="group" aria-label="Idioma">
@@ -613,7 +866,7 @@
     <section id="guia-alergenos" class="allergen-band" aria-label="Guía de alérgenos">
         <div class="allergen-guide">
             <div class="flex flex-wrap items-baseline justify-between gap-2">
-                <h2 class="font-serif-ed" style="font-family:'Fraunces',Georgia,serif; font-size:1.35rem; font-weight:700; margin:0; color:var(--liver-red);" data-i18n="legend_title">
+                <h2 class="font-serif-ed" style="font-family:'Young Serif',Georgia,serif; font-size:1.35rem; font-weight:400; margin:0; color:var(--liver-red);" data-i18n="legend_title">
                     Guía de Alérgenos
                 </h2>
                 <button type="button" id="clear-allergen-filters" hidden
@@ -634,91 +887,104 @@
                     Si presenta alguna alergia o intolerancia alimentaria, consulte siempre con nuestro personal antes de realizar su pedido.
                 </p>
             </div>
+
+            <!-- Mini Botón Minimalista: Reservar Mesa (21st.dev button-6) -->
+            <div class="carta-reserve-wrap">
+                <a href="../index.html#reserva-seccion" class="carta-btn6">
+                    <span class="carta-btn6-front">
+                        <span data-i18n="btn_reservar_mesa">Reservar mesa</span>
+                        <span aria-hidden="true">→</span>
+                    </span>
+                    <span class="carta-btn6-back" aria-hidden="true">
+                        <span class="carta-btn6-skew"></span>
+                        <span class="carta-btn6-label">
+                            <span data-i18n="btn_reservar_mesa">Reservar mesa</span>
+                            <span>→</span>
+                        </span>
+                    </span>
+                </a>
+            </div>
         </div>
     </section>
 
-    <!-- Footer Oficial -->
-    <footer class="bg-surface-dim full-width py-14 text-white">
-        <div style="max-width:1400px;margin:0 auto;padding:0 24px;">
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-12 text-center md:text-left items-start">
-                <div class="flex flex-col items-center md:items-start gap-4">
-                    <a href="../index.html#inicio" class="block transition-transform duration-300 hover:scale-105">
-                        <img src="../assets/NEWLOGO.webp" alt="Logo Bar Luna Llena"
-                            class="w-20 h-20 md:w-24 md:h-24 rounded-full border border-secondary/30 object-cover"
-                            loading="lazy" decoding="async" width="96" height="96">
-                    </a>
+    <!-- Nuevo Footer Editorial Compacto (Negro Puro) -->
+    <footer class="ll-footer full-width relative">
+        <div class="ll-footer-inner">
+            <div class="ll-footer-top">
+                <a href="../index.html#inicio" class="ll-footer-brand transition-transform duration-300 hover:scale-[1.02]">
+                    <img src="../assets/NEWLOGO.webp" alt="Logo Bar Luna Llena"
+                        class="ll-footer-logo"
+                        loading="lazy" decoding="async" width="80" height="80">
                     <div>
-                        <h3 class="font-title-md text-lg text-white font-semibold tracking-wide">Bar Luna Llena</h3>
-                        <p data-i18n="footer_slogan" class="text-sm text-secondary/85 mt-1 font-medium font-body-md">El bar del barrio</p>
+                        <h3 class="font-title-md ll-footer-brand-title">Bar Luna Llena</h3>
+                        <p data-i18n="footer_slogan" class="font-body-md ll-footer-brand-slogan">El bar del barrio</p>
                     </div>
-                    <div class="mt-2">
-                        <ul class="wrapper !w-auto !p-0 !m-0 flex flex-wrap !justify-center md:!justify-start">
-                            <li class="icon google-maps !m-1.5 md:!ml-0 md:!mr-2.5">
-                                <a href="https://maps.app.goo.gl/Wvg1TphkJxpHRdtUA?g_st=ic" target="_blank" rel="noopener noreferrer"
-                                    style="color:inherit;text-decoration:none;display:flex;align-items:center;justify-content:center;width:100%;height:100%;" aria-label="Reseñas en Google Maps">
-                                    <span data-i18n="footer_tooltip_reviews" class="tooltip">Reseñas</span>
-                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                        <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle>
-                                    </svg>
-                                </a>
-                            </li>
-                            <li class="icon instagram !m-1.5 md:!mx-2.5">
-                                <a href="#" onclick="return false;" style="color:inherit;text-decoration:none;display:flex;align-items:center;justify-content:center;width:100%;height:100%;" aria-label="Instagram">
-                                    <span data-i18n="footer_tooltip_maintenance" class="tooltip">En mantenimiento</span>
-                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                        <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
-                                    </svg>
-                                </a>
-                            </li>
-                            <li class="icon facebook !m-1.5 md:!ml-2.5 md:!mr-0">
-                                <a href="#" onclick="return false;" style="color:inherit;text-decoration:none;display:flex;align-items:center;justify-content:center;width:100%;height:100%;" aria-label="Facebook">
-                                    <span data-i18n="footer_tooltip_maintenance" class="tooltip">En mantenimiento</span>
-                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                        <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path>
-                                    </svg>
-                                </a>
-                            </li>
-                        </ul>
-                    </div>
+                </a>
+
+                <ul class="wrapper flex flex-wrap justify-center">
+                    <li class="icon google-maps">
+                        <a href="https://maps.app.goo.gl/Wvg1TphkJxpHRdtUA?g_st=ic" target="_blank" rel="noopener noreferrer"
+                            style="color:inherit;text-decoration:none;display:flex;align-items:center;justify-content:center;width:100%;height:100%;" aria-label="Reseñas en Google Maps">
+                            <span data-i18n="footer_tooltip_reviews" class="tooltip">Reseñas</span>
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle>
+                            </svg>
+                        </a>
+                    </li>
+                    <li class="icon instagram">
+                        <a href="#" onclick="return false;" style="color:inherit;text-decoration:none;display:flex;align-items:center;justify-content:center;width:100%;height:100%;" aria-label="Instagram">
+                            <span data-i18n="footer_tooltip_maintenance" class="tooltip">En mantenimiento</span>
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+                            </svg>
+                        </a>
+                    </li>
+                    <li class="icon facebook">
+                        <a href="#" onclick="return false;" style="color:inherit;text-decoration:none;display:flex;align-items:center;justify-content:center;width:100%;height:100%;" aria-label="Facebook">
+                            <span data-i18n="footer_tooltip_maintenance" class="tooltip">En mantenimiento</span>
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path>
+                            </svg>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+
+            <nav class="ll-footer-nav" aria-label="Navegación pie de página">
+                <a href="../index.html#inicio" data-i18n="nav_inicio" class="font-body-md">Inicio</a>
+                <a href="../index.html#origen" data-i18n="nav_historia" class="font-body-md">Historia</a>
+                <a href="#carta-digital" data-i18n="nav_carta" class="font-body-md">Carta</a>
+                <a href="../index.html#ubicacion" data-i18n="nav_ubicacion" class="font-body-md">Ubicación</a>
+                <a href="../index.html#reserva-seccion" data-i18n="btn_reservar_short" class="font-body-md ll-footer-nav-cta">Reservar</a>
+            </nav>
+
+            <div class="ll-footer-meta">
+                <div class="ll-footer-legal">
+                    <a data-i18n="footer_legal_aviso" href="../legal.html#aviso" class="font-body-md">Aviso Legal</a>
+                    <a data-i18n="footer_legal_terminos" href="../legal.html#terminos" class="font-body-md">Términos y Condiciones</a>
+                    <a data-i18n="footer_legal_privacidad" href="../legal.html#privacidad" class="font-body-md">Privacidad</a>
+                    <a data-i18n="footer_legal_cookies" href="../legal.html#cookies" class="font-body-md">Cookies</a>
                 </div>
 
-                <div class="flex flex-col items-center md:items-start">
-                    <h4 data-i18n="footer_col_nav" class="font-title-md text-xs uppercase tracking-[0.24em] font-semibold text-secondary mb-5">Navegación</h4>
-                    <nav class="flex flex-col gap-2.5 items-center md:items-start w-full">
-                        <a href="../index.html#inicio" data-i18n="nav_inicio" class="font-body-md text-sm text-white/70 hover:text-secondary uppercase tracking-[0.14em] transition-colors py-1">Inicio</a>
-                        <a href="../index.html#origen" data-i18n="nav_historia" class="font-body-md text-sm text-white/70 hover:text-secondary uppercase tracking-[0.14em] transition-colors py-1">Historia</a>
-                        <a href="#carta-digital" data-i18n="nav_carta" class="font-body-md text-sm text-secondary uppercase tracking-[0.14em] transition-colors py-1">Carta</a>
-                        <a href="../index.html#ubicacion" data-i18n="nav_ubicacion" class="font-body-md text-sm text-white/70 hover:text-secondary uppercase tracking-[0.14em] transition-colors py-1">Dónde estamos</a>
-                        <a href="../index.html#ubicacion" data-i18n="btn_reservar_mesa" class="font-body-md text-sm text-secondary hover:text-secondary/80 uppercase tracking-[0.14em] transition-colors py-1 font-semibold">Reservar Mesa</a>
-                    </nav>
-                </div>
-
-                <div class="flex flex-col items-center md:items-start">
-                    <h4 data-i18n="footer_col_legal" class="font-title-md text-xs uppercase tracking-[0.24em] font-semibold text-secondary mb-5">Legal &amp; Pagos</h4>
-                    <div class="flex flex-col gap-2 items-center md:items-start w-full mb-6">
-                        <a data-i18n="footer_legal_aviso" href="../legal.html#aviso" class="font-body-md text-xs text-white/60 hover:text-secondary uppercase tracking-[0.16em] transition-colors py-1">Aviso Legal</a>
-                        <a data-i18n="footer_legal_terminos" href="../legal.html#terminos" class="font-body-md text-xs text-white/60 hover:text-secondary uppercase tracking-[0.16em] transition-colors py-1">Términos y Condiciones</a>
-                        <a data-i18n="footer_legal_privacidad" href="../legal.html#privacidad" class="font-body-md text-xs text-white/60 hover:text-secondary uppercase tracking-[0.16em] transition-colors py-1">Privacidad</a>
-                        <a data-i18n="footer_legal_cookies" href="../legal.html#cookies" class="font-body-md text-xs text-white/60 hover:text-secondary uppercase tracking-[0.16em] transition-colors py-1">Cookies</a>
-                    </div>
-                    <div class="flex items-center gap-3" style="opacity: 0.9;">
-                        <svg width="38" height="24" viewBox="0 0 38 24" fill="none" aria-label="Visa" class="shadow-md rounded-[4px] overflow-hidden shrink-0">
-                            <rect width="38" height="24" rx="4" fill="#1434CB" />
-                            <text x="19" y="17" text-anchor="middle" font-family="'Albert Sans', sans-serif" font-size="10" font-weight="800" fill="#F7B600" letter-spacing="1">VISA</text>
-                        </svg>
-                        <svg width="38" height="24" viewBox="0 0 38 24" fill="none" aria-label="Mastercard" class="shadow-md rounded-[4px] overflow-hidden shrink-0">
-                            <rect width="38" height="24" rx="4" fill="#FFFFFF" />
-                            <circle cx="15" cy="12" r="7" fill="#EB001B" /><circle cx="23" cy="12" r="7" fill="#F79E1B" fill-opacity="0.85" />
-                        </svg>
-                        <span data-i18n="footer_cards" class="font-body-md text-[13px] tracking-[0.12em] text-white/60 uppercase">Aceptamos tarjetas</span>
-                    </div>
+                <div class="ll-footer-cards">
+                    <svg width="32" height="20" viewBox="0 0 38 24" fill="none" aria-label="Visa" class="shadow-md rounded-[4px] overflow-hidden shrink-0">
+                        <rect width="38" height="24" rx="4" fill="#1434CB" />
+                        <text x="19" y="17" text-anchor="middle" font-family="'Outfit', sans-serif" font-size="10" font-weight="800" fill="#F7B600" letter-spacing="1">VISA</text>
+                    </svg>
+                    <svg width="32" height="20" viewBox="0 0 38 24" fill="none" aria-label="Mastercard" class="shadow-md rounded-[4px] overflow-hidden shrink-0">
+                        <rect width="38" height="24" rx="4" fill="#FFFFFF" />
+                        <circle cx="15" cy="12" r="7" fill="#EB001B" /><circle cx="23" cy="12" r="7" fill="#F79E1B" fill-opacity="0.85" />
+                    </svg>
+                    <span data-i18n="footer_cards" class="font-body-md ll-footer-cards-text">Aceptamos tarjetas</span>
                 </div>
             </div>
 
-            <div class="mt-12 pt-8 border-t border-white/5 flex flex-col md:flex-row justify-between items-center gap-4 text-center md:text-left">
-                <span data-i18n="footer_copyright" class="font-body-md text-[13px] tracking-[0.12em] uppercase font-light text-white/60">© 2026 Bar Luna Llena. Todos los derechos reservados.</span>
-                <span class="font-body-md text-[13px] tracking-[0.12em] uppercase font-light text-white/60">
-                    <span data-i18n="footer_made_by">Desarrollado por</span> <a href="https://mynextbymusa.com" target="_blank" rel="noopener noreferrer" class="text-secondary font-medium tracking-[0.2em]">MYNEXT</a>
+            <div class="ll-footer-bottom">
+                <span data-i18n="footer_copyright" class="font-body-md ll-footer-copy">© 2026 Bar Luna Llena 16. Todos los derechos reservados.</span>
+                <span class="font-body-md ll-footer-copy">
+                    <span data-i18n="footer_made_by">Made by</span>
+                    <a href="https://mynextbymusa.com" target="_blank" rel="noopener noreferrer"
+                        class="text-secondary font-medium tracking-[0.22em] hover:opacity-100 opacity-90 transition-opacity no-underline">MYNEXT</a>
                 </span>
             </div>
         </div>
@@ -740,7 +1006,7 @@
         // Carta oficial actualizada (29 platos exactos de menu-nuevo.md)
         const MENU_SECTIONS = [
             {
-                id: 'desayunos', type: 'single', img: './assets/illustrations/desayunos.png',
+                id: 'desayunos', type: 'single', img: './assets/illustrations/desayunos.webp',
                 titleKey: 'cat_desayunos', noteKey: null,
                 items: [
                     { id: 1, price: '5.50€', allergens: ['gluten', 'huevos', 'leche'] },
@@ -749,7 +1015,7 @@
                 ]
             },
             {
-                id: 'cafes', type: 'single', img: './assets/illustrations/cafes.png',
+                id: 'cafes', type: 'single', img: './assets/illustrations/cafes.webp',
                 titleKey: 'cat_cafes', noteKey: null,
                 items: [
                     { id: 4, price: '1.80€', allergens: [] },
@@ -778,7 +1044,7 @@
                 }
             },
             {
-                id: 'picar', type: 'single', img: './assets/illustrations/picar.png',
+                id: 'picar', type: 'single', img: './assets/illustrations/picar.webp',
                 titleKey: 'cat_picar', noteKey: null,
                 items: [
                     { id: 14, price: '4.50€', allergens: [] },
@@ -792,7 +1058,7 @@
                 ]
             },
             {
-                id: 'menus', type: 'single', img: './assets/illustrations/menus.png',
+                id: 'menus', type: 'single', img: './assets/illustrations/menus.webp',
                 titleKey: 'cat_menus', noteKey: 'menus_note',
                 items: [
                     { id: 22, price: '9.50€',  allergens: ['gluten', 'huevos', 'soja', 'leche', 'frutos', 'sesamo'] },
@@ -803,7 +1069,7 @@
                 ]
             },
             {
-                id: 'combinados', type: 'single', img: './assets/illustrations/combinados.png',
+                id: 'combinados', type: 'single', img: './assets/illustrations/combinados.webp',
                 titleKey: 'cat_combinados', noteKey: null,
                 items: [
                     { id: 27, price: '10.50€', allergens: ['huevos'] },
@@ -815,141 +1081,144 @@
 
         const TRANSLATIONS = {
             es: {
-                close_label: 'Cerrar',
-                nav_inicio: 'Inicio', nav_historia: 'Historia', nav_carta: 'Carta', nav_ubicacion: 'Dónde estamos', btn_reservar_mesa: 'Reservar Mesa',
+                page_title: 'Carta Oficial | Bar Luna Llena 16 — Santa Catalina, Palma',
+                close_label: 'Volver',
+                nav_inicio: 'Inicio', nav_historia: 'Historia', nav_carta: 'Carta', nav_ubicacion: 'Ubicación', btn_reservar_short: 'Reservar', btn_reservar_mesa: 'Reservar mesa',
                 giant_word: 'La Carta',
                 cat_all: 'Todos', cat_desayunos: 'Desayunos', cat_cafes: 'Cafés',
                 cat_sand_boc: 'Sándwiches & Bocadillos', cat_sandwiches: 'Sándwiches', cat_bocadillos: 'Bocadillos',
                 cat_picar: 'Para Picar', cat_menus: 'Hamburguesa y Menús', cat_combinados: 'Platos Combinados',
-                menus_note: 'Los menús incluyen patatas + bebida',
+                menus_note: 'Los menús incluyen patatas y bebida',
                 legend_title: 'Guía de Alérgenos', legend_hint: 'Toca cualquier icono para ocultar los platos que contienen ese alérgeno (Reglamento UE 1169/2011).', allergen_clear: 'Mostrar todos',
                 menu_search_empty_title: 'No hay platos con los filtros de alérgenos activos', menu_search_reset: 'Ver toda la carta',
                 menu_allergens_notice: 'Si presenta alguna alergia o intolerancia alimentaria, consulte siempre con nuestro personal antes de realizar su pedido.',
                 footer_slogan: 'El bar del barrio', footer_tooltip_reviews: 'Reseñas', footer_tooltip_maintenance: 'En mantenimiento',
                 footer_col_nav: 'Navegación', footer_col_legal: 'Legal & Pagos', footer_legal_aviso: 'Aviso Legal', footer_legal_terminos: 'Términos y Condiciones', footer_legal_privacidad: 'Privacidad', footer_legal_cookies: 'Cookies',
-                footer_cards: 'Aceptamos tarjetas', footer_copyright: '© 2026 Bar Luna Llena. Todos los derechos reservados.', footer_made_by: 'Desarrollado por',
+                footer_cards: 'Aceptamos tarjetas', footer_copyright: '© 2026 Bar Luna Llena 16. Todos los derechos reservados.', footer_made_by: 'Made by',
                 dishes: {
-                    1: 'Café + tostada tomate o croassán',
-                    2: 'Café + tostada huevo revuelto',
-                    3: 'Zumo/Lacao + sandwitch jamón y queso',
+                    1: 'Café + tostada con tomate o croissant',
+                    2: 'Café + tostada con huevo revuelto',
+                    3: 'Zumo o ColaCao + sándwich de jamón y queso',
                     4: 'Café solo',
                     5: 'Café cortado',
                     6: 'Café con leche',
-                    7: 'Carajillo wishqui',
-                    8: 'Sandwitch mixto',
-                    9: 'Sandwitch pollo',
-                    10: 'Sandwitch tortilla francesa',
-                    11: 'Bocadillo tortilla francesa',
+                    7: 'Carajillo de whisky',
+                    8: 'Sándwich mixto',
+                    9: 'Sándwich de pollo',
+                    10: 'Sándwich de tortilla francesa',
+                    11: 'Bocadillo de tortilla francesa',
                     12: 'Bocadillo de pepito de lomo',
                     13: 'Bocadillo de pollo',
-                    14: 'Ración patatas fritas',
-                    15: 'Ración patatas bravas',
-                    16: 'Nuggets pollo',
+                    14: 'Ración de patatas fritas',
+                    15: 'Ración de patatas bravas',
+                    16: 'Nuggets de pollo',
                     17: 'Croquetas de pollo',
                     18: 'Alitas de pollo',
                     19: 'Calamares a la romana',
                     20: 'Falafel con ensalada',
-                    21: 'Ensalada',
+                    21: 'Ensalada de la casa',
                     22: 'Hamburguesa de ternera con patatas o ensalada',
-                    23: 'Menú Nugget, patatas + bebida',
-                    24: 'Menú Croquetas de pollo, patatas + bebida',
-                    25: 'Menú Alitas de pollo, patatas + bebida',
-                    26: 'Menú Hamburguesa de ternera, patatas + bebida',
+                    23: 'Menú Nuggets · patatas y bebida',
+                    24: 'Menú Croquetas de pollo · patatas y bebida',
+                    25: 'Menú Alitas de pollo · patatas y bebida',
+                    26: 'Menú Hamburguesa de ternera · patatas y bebida',
                     27: 'Huevos fritos con salchichas y ensalada',
                     28: 'Pechuga de pollo con ensalada y patatas',
-                    29: 'Lomo con patatas y ensalada'
+                    29: 'Lomo a la plancha con patatas y ensalada'
                 }
             },
             en: {
-                close_label: 'Close',
-                nav_inicio: 'Home', nav_historia: 'Our Story', nav_carta: 'Menu', nav_ubicacion: 'Location', btn_reservar_mesa: 'Book a Table',
+                page_title: 'Official Menu | Bar Luna Llena 16 — Santa Catalina, Palma',
+                close_label: 'Back',
+                nav_inicio: 'Home', nav_historia: 'Our Story', nav_carta: 'Menu', nav_ubicacion: 'Location', btn_reservar_short: 'Book', btn_reservar_mesa: 'Book a table',
                 giant_word: 'The Menu',
                 cat_all: 'All', cat_desayunos: 'Breakfast', cat_cafes: 'Coffees',
                 cat_sand_boc: 'Sandwiches & Baguettes', cat_sandwiches: 'Sandwiches', cat_bocadillos: 'Baguettes',
                 cat_picar: 'Tapas & Bites', cat_menus: 'Burgers & Set Menus', cat_combinados: 'Combo Plates',
-                menus_note: 'Set menus include fries + drink',
+                menus_note: 'Set menus include fries & drink',
                 legend_title: 'Allergen Guide', legend_hint: 'Tap any icon to hide dishes containing that allergen (EU Reg. 1169/2011).', allergen_clear: 'Show all',
                 menu_search_empty_title: 'No dishes match the active allergen filters', menu_search_reset: 'View full menu',
                 menu_allergens_notice: 'If you have any food allergy or intolerance, please always inform our staff before placing your order.',
                 footer_slogan: 'Your neighbourhood bar', footer_tooltip_reviews: 'Reviews', footer_tooltip_maintenance: 'Coming soon',
                 footer_col_nav: 'Navigation', footer_col_legal: 'Legal & Payment', footer_legal_aviso: 'Legal Notice', footer_legal_terminos: 'Terms & Conditions', footer_legal_privacidad: 'Privacy Policy', footer_legal_cookies: 'Cookies Policy',
-                footer_cards: 'Card payments accepted', footer_copyright: '© 2026 Bar Luna Llena. All rights reserved.', footer_made_by: 'Developed by',
+                footer_cards: 'Card payments accepted', footer_copyright: '© 2026 Bar Luna Llena 16. All rights reserved.', footer_made_by: 'Made by',
                 dishes: {
                     1: 'Coffee + tomato toast or croissant',
-                    2: 'Coffee + scrambled egg toast',
-                    3: 'Juice/ColaCao + ham & cheese sandwich',
+                    2: 'Coffee + scrambled eggs on toast',
+                    3: 'Juice or ColaCao + ham & cheese toastie',
                     4: 'Espresso',
                     5: 'Cortado',
-                    6: 'Coffee with milk',
+                    6: 'Café con leche (White coffee)',
                     7: 'Whisky carajillo',
                     8: 'Ham & cheese toastie',
-                    9: 'Chicken sandwich',
-                    10: 'French omelette sandwich',
-                    11: 'French omelette baguette',
+                    9: 'Grilled chicken sandwich',
+                    10: 'Plain omelette sandwich',
+                    11: 'Plain omelette baguette',
                     12: 'Pork loin baguette (Pepito)',
-                    13: 'Chicken baguette',
-                    14: 'French fries',
+                    13: 'Grilled chicken baguette',
+                    14: 'Portion of French fries',
                     15: 'Patatas bravas',
                     16: 'Chicken nuggets',
                     17: 'Chicken croquettes',
                     18: 'Chicken wings',
-                    19: 'Fried calamari',
-                    20: 'Falafel with salad',
-                    21: 'Salad',
+                    19: 'Battered calamari',
+                    20: 'Falafel with fresh salad',
+                    21: 'House salad',
                     22: 'Beef burger with fries or salad',
-                    23: 'Nuggets meal, fries + drink',
-                    24: 'Chicken croquettes meal, fries + drink',
-                    25: 'Chicken wings meal, fries + drink',
-                    26: 'Beef burger meal, fries + drink',
-                    27: 'Fried eggs with sausages and salad',
-                    28: 'Chicken breast with salad and fries',
-                    29: 'Pork loin with fries and salad'
+                    23: 'Nuggets menu · fries & drink',
+                    24: 'Chicken croquettes menu · fries & drink',
+                    25: 'Chicken wings menu · fries & drink',
+                    26: 'Beef burger menu · fries & drink',
+                    27: 'Fried eggs with sausages & salad',
+                    28: 'Grilled chicken breast with salad & fries',
+                    29: 'Grilled pork loin with fries & salad'
                 }
             },
             de: {
-                close_label: 'Schließen',
-                nav_inicio: 'Start', nav_historia: 'Über uns', nav_carta: 'Speisekarte', nav_ubicacion: 'Standort', btn_reservar_mesa: 'Tisch reservieren',
+                page_title: 'Speisekarte | Bar Luna Llena 16 — Santa Catalina, Palma',
+                close_label: 'Zurück',
+                nav_inicio: 'Start', nav_historia: 'Über uns', nav_carta: 'Karte', nav_ubicacion: 'Standort', btn_reservar_short: 'Reservieren', btn_reservar_mesa: 'Tisch reservieren',
                 giant_word: 'Speisekarte',
                 cat_all: 'Alle', cat_desayunos: 'Frühstück', cat_cafes: 'Kaffee',
                 cat_sand_boc: 'Sandwiches & Baguettes', cat_sandwiches: 'Sandwiches', cat_bocadillos: 'Baguettes',
-                cat_picar: 'Tapas & Snacks', cat_menus: 'Burger & Menüs', cat_combinados: 'Teller-Gerichte',
-                menus_note: 'Menüs inkl. Pommes + Getränk',
-                legend_title: 'Allergenhinweise', legend_hint: 'Tippen Sie auf ein Symbol, um Gerichte damit auszublenden (EU 1169/2011).', allergen_clear: 'Alle anzeigen',
-                menu_search_empty_title: 'Keine Gerichte mit den aktiven Allergenfiltern', menu_search_reset: 'Ganze Karte anzeigen',
+                cat_picar: 'Tapas & Snacks', cat_menus: 'Burger & Menüs', cat_combinados: 'Tellergerichte',
+                menus_note: 'Alle Menüs inkl. Pommes & Getränk',
+                legend_title: 'Allergenhinweise', legend_hint: 'Tippen Sie auf ein Symbol, um Gerichte mit diesem Allergen auszublenden (EU 1169/2011).', allergen_clear: 'Alle anzeigen',
+                menu_search_empty_title: 'Keine Gerichte für die gewählten Allergenfilter', menu_search_reset: 'Ganze Karte anzeigen',
                 menu_allergens_notice: 'Bei Lebensmittelallergien oder Unverträglichkeiten informieren Sie bitte vor Ihrer Bestellung unser Personal.',
                 footer_slogan: 'Die Bar des Viertels', footer_tooltip_reviews: 'Bewertungen', footer_tooltip_maintenance: 'Demnächst',
                 footer_col_nav: 'Navigation', footer_col_legal: 'Rechtliches & Zahlung', footer_legal_aviso: 'Impressum', footer_legal_terminos: 'AGB', footer_legal_privacidad: 'Datenschutz', footer_legal_cookies: 'Cookies',
-                footer_cards: 'Kartenzahlung akzeptiert', footer_copyright: '© 2026 Bar Luna Llena. Alle Rechte vorbehalten.', footer_made_by: 'Entwickelt von',
+                footer_cards: 'Kartenzahlung akzeptiert', footer_copyright: '© 2026 Bar Luna Llena 16. Alle Rechte vorbehalten.', footer_made_by: 'Made by',
                 dishes: {
                     1: 'Kaffee + Tomatentoast oder Croissant',
-                    2: 'Kaffee + Rührei-Toast',
-                    3: 'Saft/ColaCao + Schinken-Käse-Sandwich',
-                    4: 'Café Solo',
+                    2: 'Kaffee + Toast mit Rührei',
+                    3: 'Saft oder Kakao + Schinken-Käse-Toast',
+                    4: 'Espresso (Café solo)',
                     5: 'Café Cortado',
-                    6: 'Café con Leche',
-                    7: 'Carajillo Whisky',
-                    8: 'Sandwich Mixto',
+                    6: 'Milchkaffee (Café con leche)',
+                    7: 'Carajillo mit Whisky',
+                    8: 'Schinken-Käse-Toast (Mixto)',
                     9: 'Hähnchen-Sandwich',
-                    10: 'Omelette-Sandwich',
-                    11: 'Tortilla-Baguette',
-                    12: 'Pepito de Lomo (Baguette)',
+                    10: 'Omelett-Sandwich',
+                    11: 'Omelett-Baguette',
+                    12: 'Schweinelenden-Baguette (Pepito)',
                     13: 'Hähnchen-Baguette',
                     14: 'Portion Pommes frites',
                     15: 'Patatas Bravas',
                     16: 'Chicken Nuggets',
-                    17: 'Hähnchen-Kroketten',
+                    17: 'Hähnchenkroketten',
                     18: 'Chicken Wings',
-                    19: 'Calamares a la Romana',
+                    19: 'Tintenfischringe (Calamares)',
                     20: 'Falafel mit Salat',
-                    21: 'Salat',
+                    21: 'Gemischter Salat',
                     22: 'Rindfleisch-Burger mit Pommes oder Salat',
-                    23: 'Menü Nuggets, Pommes + Getränk',
-                    24: 'Menü Hähnchen-Kroketten, Pommes + Getränk',
-                    25: 'Menü Chicken Wings, Pommes + Getränk',
-                    26: 'Menü Rindfleisch-Burger, Pommes + Getränk',
-                    27: 'Spiegeleier mit Würstchen und Salat',
-                    28: 'Hähnchenbrust mit Salat und Pommes',
-                    29: 'Schweinefilet mit Pommes und Salat'
+                    23: 'Menü Chicken Nuggets · Pommes & Getränk',
+                    24: 'Menü Hähnchenkroketten · Pommes & Getränk',
+                    25: 'Menü Chicken Wings · Pommes & Getränk',
+                    26: 'Menü Rindfleisch-Burger · Pommes & Getränk',
+                    27: 'Spiegeleier mit Würstchen & Salat',
+                    28: 'Hähnchenbrust mit Salat & Pommes',
+                    29: 'Schweinelende mit Pommes & Salat'
                 }
             }
         };
@@ -1146,8 +1415,16 @@
         document.getElementById('close-carta-btn').addEventListener('click', () => {
             if (window.opener && !window.opener.closed) {
                 window.close();
+            } else if (document.referrer && window.history.length > 1) {
+                try {
+                    if (new URL(document.referrer).origin === window.location.origin) {
+                        window.history.back();
+                        return;
+                    }
+                } catch (e) { }
+                window.location.href = '../';
             } else {
-                window.location.href = '../index.html';
+                window.location.href = '../';
             }
         });
 
@@ -1181,6 +1458,7 @@
             currentLang = lang;
             document.documentElement.lang = lang;
             const dict = TRANSLATIONS[lang];
+            if (dict.page_title) document.title = dict.page_title;
             document.querySelectorAll('[data-i18n]').forEach(el => {
                 const key = el.getAttribute('data-i18n');
                 if (dict[key] !== undefined) el.textContent = dict[key];
