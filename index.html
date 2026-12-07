@@ -50,7 +50,7 @@
     <link rel="icon" type="image/png" sizes="512x512" href="./assets/favicon-512x512.png" />
     <link rel="apple-touch-icon" sizes="180x180" href="./assets/apple-touch-icon.png" />
     <link rel="manifest" href="./manifest.json" />
-    <link rel="prefetch" href="./nueva%20carta/" as="document" />
+    <link rel="prefetch" href="./carta/" as="document" />
 
     <!-- Open Graph / Facebook -->
     <meta property="og:type" content="website" />
@@ -2905,7 +2905,7 @@
                 <div class="carta-cta-wrap text-center pt-2 flex items-center justify-center">
                     <!-- Botón Principal: Carta Editorial HTML Oficial -->
                     <div class="relative inline-flex items-center justify-center">
-                        <a href="./nueva%20carta/" class="liquid-glass-btn pdf-link group">
+                        <a href="./carta/" class="liquid-glass-btn pdf-link group">
                             <!-- Capa de distorsión líquida de fondo -->
                             <div class="absolute inset-0 -z-10 rounded-full overflow-hidden pointer-events-none"
                                 style="backdrop-filter: url(#container-glass) blur(8px); -webkit-backdrop-filter: blur(8px);">
@@ -5573,7 +5573,7 @@
             const urlParams = new URLSearchParams(window.location.search);
             const targetLang = urlParams.get('lang') || localStorage.getItem('user_lang') || 'es';
             const langQuery = (targetLang && targetLang !== 'es') ? `?lang=${encodeURIComponent(targetLang)}` : '';
-            window.location.replace(`./nueva%20carta/${langQuery}`);
+            window.location.replace(`./carta/${langQuery}`);
         }
 
         const isReturnFromLegal = sessionStorage.getItem('return_from_legal') === 'true';
@@ -6731,7 +6731,7 @@
 
             // Update menu link (mantiene idioma seleccionado al abrir la nueva Carta HTML)
             document.querySelectorAll('.pdf-link').forEach(link => {
-                link.setAttribute('href', lang === 'es' ? './nueva%20carta/' : `./nueva%20carta/?lang=${encodeURIComponent(lang)}`);
+                link.setAttribute('href', lang === 'es' ? './carta/' : `./carta/?lang=${encodeURIComponent(lang)}`);
             });
 
             // Update HTML document language
