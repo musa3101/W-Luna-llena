@@ -18,18 +18,16 @@ class CloudflarePagesHandler(http.server.SimpleHTTPRequestHandler):
         return super().translate_path(path)
 
     def end_headers(self):
-        self.send_header('Cache-Control', 'no-cache, no-store, must-revalidate')
-        self.send_header('Pragma', 'no-cache')
-        self.send_header('Expires', '0')
+        self.send_header('Cache-Control', 'no-cache')
         super().end_headers()
 
     def do_GET(self):
         clean_path = self.path.split('?')[0].rstrip('/')
         
-        # 1. Redirección del QR físico o rutas de menú a /?menu=1
+        # 1. Redirección del QR físico o rutas de menú a la nueva Carta HTML
         if clean_path in ('/assets/carta-es.pdf', '/menu', '/carta'):
             self.send_response(302)
-            self.send_header('Location', '/?menu=1')
+            self.send_header('Location', '/nueva%20carta/')
             self.end_headers()
             return
             
@@ -39,16 +37,19 @@ class CloudflarePagesHandler(http.server.SimpleHTTPRequestHandler):
         clean_path = self.path.split('?')[0].rstrip('/')
         if clean_path in ('/assets/carta-es.pdf', '/menu', '/carta'):
             self.send_response(302)
-            self.send_header('Location', '/?menu=1')
+            self.send_header('Location', '/nueva%20carta/')
             self.end_headers()
             return
         return super().do_HEAD()
 
+class ReusableThreadingHTTPServer(http.server.ThreadingHTTPServer):
+    allow_reuse_address = True
+    daemon_threads = True
+
 if __name__ == '__main__':
-    socketserver.TCPServer.allow_reuse_address = True
-    with socketserver.TCPServer(("", PORT), CloudflarePagesHandler) as httpd:
+    with ReusableThreadingHTTPServer(("", PORT), CloudflarePagesHandler) as httpd:
         print(f"🌐 Servidor local Bar Luna Llena en http://localhost:{PORT}")
-        print("⚡ Simulación Cloudflare Pages (_redirects activados)")
+        print("⚡ Simulación Cloudflare Pages (_redirects activados · multihilo)")
         try:
             httpd.serve_forever()
         except KeyboardInterrupt:
