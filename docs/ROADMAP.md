@@ -14,6 +14,7 @@
 - [x] **Auditoría Lighthouse + Playwright + Modern Web Guidance:** Accessibility **100**, Best Practices **100**, SEO **100**, `bf-cache` **PASS**, memoria exacta de scroll y 0 errores JS.
 - [x] **SEO + GEO avanzado (ChatGPT, Claude, Gemini, Perplexity):** `/llms.txt`, JSON-LD `BarOrPub`/`Menu` (29 platos reales) + `<noscript>` en `/carta/`, `robots.txt` ampliado y `sitemap.xml` actualizado y reenviado en Google Search Console.
 - [x] **Nueva suite Favicon (`?v=2`) y Share Icon (`assets/share-og.jpg` `1200×630`):** desplegados en producción en todas las páginas.
+- [x] **Pulido Móvil iPhone, Menú Inmersivo 21st.dev, TextEffect y Sincronización Legal/Carta:** menú derecha-izquierda con GSAP, separadores continuos BD, 7 títulos con `TextEffect`, 1 foto en carrusel móvil + `FrameButton`, descripciones/fotos reales de platos, tarjetas de reseñas arena apagado, tarjeta de contacto, FAQ cerradas por defecto, cookies tras scroll (180 días), alérgenos informativos y footer oficial con «Luna llena 🌛» en `/carta/` y `/legal.html`.
 
 ## Tareas en progreso
 - [ ] Indexación automática de `/`, `/carta/` y nuevo favicon en Google Search Console tras el reenvío de `sitemap.xml`.
