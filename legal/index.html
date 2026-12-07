@@ -3,8 +3,10 @@
 
 <head>
     <meta charset="utf-8" />
-    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
-    <title>Aviso Legal y Políticas | Bar Luna Llena - Palma</title>
+    <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport" />
+    <meta name="theme-color" content="#0B0F19" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <title>Aviso Legal | Bar Luna Llena</title>
     <meta name="description"
         content="Información legal, términos y condiciones, política de privacidad y cookies de Bar Luna Llena en Santa Catalina, Palma de Mallorca." />
     <meta name="robots" content="noindex, follow" />
@@ -29,7 +31,7 @@
             href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&amp;family=Work+Sans:wght@400;500;600;700&amp;family=Young+Serif&amp;display=swap"
             rel="stylesheet" />
         <link
-            href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0&icon_names=arrow_back,cookie,description,gavel,shield&display=block"
+            href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0&amp;icon_names=arrow_back,cookie,description,gavel,shield&amp;display=block"
             rel="stylesheet" />
     </noscript>
     <link rel="stylesheet" href="/assets/tailwind.min.css" />
@@ -42,9 +44,14 @@
             -webkit-font-smoothing: antialiased;
         }
 
-        .font-serif-title {
+        .font-serif-title,
+        .font-title-md {
             font-family: 'Young Serif', Georgia, serif;
             font-weight: 400;
+        }
+
+        .font-body-md {
+            font-family: 'Work Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
         }
 
         .material-symbols-outlined {
@@ -58,16 +65,27 @@
             flex-shrink: 0;
         }
 
-        /* Pestañas limpias y elegantes */
-        .tab-btn {
-            transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+        /* Botón volver en header: borde oro + flecha roja */
+        .header-back-btn {
+            border: 1.5px solid #C5A059;
+            background-color: rgba(197, 160, 89, 0.06);
+            color: rgba(255, 255, 255, 0.88);
+            transition: background-color 0.25s cubic-bezier(0.16, 1, 0.3, 1),
+                        border-color 0.25s cubic-bezier(0.16, 1, 0.3, 1),
+                        color 0.25s cubic-bezier(0.16, 1, 0.3, 1),
+                        transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
         }
 
-        .tab-btn.active {
-            background-color: #C5A059;
-            color: #0B0F19;
-            border-color: #C5A059;
-            box-shadow: 0 4px 16px rgba(197, 160, 89, 0.28);
+        .header-back-btn:hover {
+            background-color: rgba(197, 160, 89, 0.16);
+            border-color: #E5C98D;
+            color: #FFFFFF;
+            box-shadow: 0 0 14px rgba(197, 160, 89, 0.28);
+            transform: translateY(-1px);
+        }
+
+        .header-back-arrow {
+            color: #EF4444;
         }
 
         /* Contenido legal limpio, espaciado y tipografía nítida */
@@ -262,7 +280,7 @@
     <!-- Cabecera Superior Fija Minimalista -->
     <header class="sticky top-0 z-50 bg-[#0B0F19]/95 backdrop-blur-md border-b border-white/5 py-3.5 px-5 md:px-12 transition-all">
         <div class="max-w-5xl mx-auto flex items-center justify-between">
-            <a href="index.html" class="flex items-center gap-3 group">
+            <a href="/index.html" class="flex items-center gap-3 group">
                 <img src="/assets/NEWLOGO.webp" alt="Logo Bar Luna Llena" width="40" height="40" decoding="async" class="w-9 h-9 md:w-10 md:h-10 rounded-full border border-[#C5A059]/40 object-cover shadow-sm group-hover:scale-105 transition-transform" />
                 <div class="flex flex-col">
                     <span class="font-serif-title font-bold text-base md:text-lg tracking-wider text-white group-hover:text-[#C5A059] transition-colors leading-tight">Bar Luna Llena</span>
@@ -271,87 +289,49 @@
             </a>
 
             <div class="flex items-center gap-2.5 sm:gap-4">
-                <!-- Selector de Idioma -->
-                <div class="flex items-center gap-1 bg-white/5 border border-white/10 rounded-full p-0.5 text-xs">
-                    <button onclick="setLanguage('es')" id="lang-btn-es" class="px-2.5 py-1 rounded-full font-bold bg-[#C5A059] text-[#0B0F19] transition-all cursor-pointer">ES</button>
-                    <button onclick="setLanguage('en')" id="lang-btn-en" class="px-2.5 py-1 rounded-full text-white/60 hover:text-white transition-all cursor-pointer">EN</button>
-                </div>
-
-                <!-- Enlace sutil para volver a la página principal -->
-                <a href="index.html" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-white/10 hover:border-[#C5A059]/50 text-white/70 hover:text-[#C5A059] transition-all text-xs font-medium tracking-wider uppercase">
-                    <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_back</span>
+                <!-- Botón volver con flecha roja y borde oro -->
+                <a href="/index.html" onclick="return goBackClean(event)" class="header-back-btn inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full border-[1.5px] border-[#C5A059] text-xs font-medium tracking-wider uppercase no-underline">
+                    <span class="material-symbols-outlined header-back-arrow text-[#EF4444] text-[16px]" aria-hidden="true">arrow_back</span>
                     <span class="sr-only sm:not-sr-only" id="header-back-text">Inicio</span>
                 </a>
             </div>
         </div>
     </header>
 
-    <!-- Contenido Principal: Fluido, Limpio y Sin Cajas -->
+    <!-- Contenido Principal: Fluido, Limpio y Directo al Documento Legal -->
     <main class="flex-1 max-w-4xl w-full mx-auto px-5 sm:px-8 py-10 md:py-16">
-
-        <!-- Encabezado de la página -->
-        <div class="text-center mb-10 md:mb-12">
-            <span class="text-xs uppercase tracking-[0.28em] text-[#C5A059] font-medium block mb-3" id="hero-eyebrow">Transparencia & Cumplimiento Legal</span>
-            <h1 class="font-serif-title text-3xl sm:text-4xl md:text-5xl font-semibold text-white tracking-tight mb-4" id="page-title">
-                Información Legal y Políticas
-            </h1>
-            <p class="text-white/65 text-sm md:text-base max-w-2xl mx-auto font-light leading-relaxed" id="page-subtitle">
-                Consulta los términos oficiales, aviso normativo, política de privacidad y cookies que rigen en Bar-Cafetería Luna Llena.
-            </p>
-            <div class="w-12 h-[2px] bg-[#C5A059]/60 mx-auto mt-6"></div>
-        </div>
-
-        <!-- Selector de Pestañas Horizontal y Minimalista (Envuelve limpiamente en móvil sin recorte horizontal) -->
-        <nav class="flex flex-wrap items-center justify-center gap-2 py-2 pb-4 mb-10 border-b border-white/10" id="tabs-container" role="tablist" aria-label="Secciones legales">
-            <button onclick="switchTab('aviso')" id="tab-btn-aviso" role="tab" aria-selected="true"
-                class="tab-btn active shrink-0 px-3.5 sm:px-4 py-2 rounded-full border border-transparent text-xs sm:text-sm font-semibold tracking-wider uppercase cursor-pointer">
-                Aviso Legal
-            </button>
-            <button onclick="switchTab('terminos')" id="tab-btn-terminos" role="tab" aria-selected="false"
-                class="tab-btn shrink-0 px-3.5 sm:px-4 py-2 rounded-full border border-white/10 text-white/70 text-xs sm:text-sm font-medium tracking-wider uppercase cursor-pointer hover:border-[#C5A059]/40 hover:text-white">
-                Términos y Condiciones
-            </button>
-            <button onclick="switchTab('privacidad')" id="tab-btn-privacidad" role="tab" aria-selected="false"
-                class="tab-btn shrink-0 px-3.5 sm:px-4 py-2 rounded-full border border-white/10 text-white/70 text-xs sm:text-sm font-medium tracking-wider uppercase cursor-pointer hover:border-[#C5A059]/40 hover:text-white">
-                Privacidad
-            </button>
-            <button onclick="switchTab('cookies')" id="tab-btn-cookies" role="tab" aria-selected="false"
-                class="tab-btn shrink-0 px-3.5 sm:px-4 py-2 rounded-full border border-white/10 text-white/70 text-xs sm:text-sm font-medium tracking-wider uppercase cursor-pointer hover:border-[#C5A059]/40 hover:text-white">
-                Cookies
-            </button>
-        </nav>
 
         <!-- Bloque de Lectura Editorial: Sin cajas oscuras ni marcos artificiales -->
         <article class="w-full">
             <div class="flex items-center gap-3 pb-6 mb-8 border-b border-white/10">
                 <span class="material-symbols-outlined text-[#C5A059] text-2xl md:text-3xl" id="content-icon" aria-hidden="true">gavel</span>
-                <h2 class="font-serif-title text-2xl sm:text-3xl text-white font-medium tracking-tight" id="content-title">Aviso Legal</h2>
+                <h1 class="font-serif-title text-2xl sm:text-3xl md:text-4xl text-white font-medium tracking-tight" id="content-title">Aviso Legal</h1>
             </div>
 
             <!-- Cuerpo del texto legal pre-renderizado para CLS = 0.000 -->
             <div id="content-body" class="legal-content-body">
                 <section class="legal-section-block">
-                    <h3 class="legal-section-title"><span class="section-num">1.</span><span>Identificación del Titular (LSSI-CE)</span></h3>
+                    <h2 class="legal-section-title"><span class="section-num">1.</span><span>Identificación del Titular (LSSI-CE)</span></h2>
                     <div><p>En cumplimiento del artículo 10 de la <strong>Ley 34/2002, de 11 de julio</strong>, de Servicios de la Sociedad de la Información y de Comercio Electrónico (LSSI-CE), se facilitan los datos identificativos del titular de este sitio web:</p><ul><li><strong>Titular:</strong> Anwar Miah</li><li><strong>NIF / NIE:</strong> Y4286544W</li><li><strong>Nombre comercial:</strong> Bar Luna Llena (Bar-Cafetería Luna Llena 16)</li><li><strong>Domicilio fiscal y del local:</strong> Carrer de Cotoner, 16, 07013 Palma, Illes Balears, España</li><li><strong>Actividad:</strong> Bar-cafetería y restauración</li><li><strong>Correo electrónico:</strong> <a href="mailto:barlunallena16@gmail.com">barlunallena16@gmail.com</a></li><li><strong>Teléfono:</strong> +34 631 122 757</li></ul></div>
                 </section>
                 <section class="legal-section-block">
-                    <h3 class="legal-section-title"><span class="section-num">2.</span><span>Objeto del Sitio Web</span></h3>
+                    <h2 class="legal-section-title"><span class="section-num">2.</span><span>Objeto del Sitio Web</span></h2>
                     <div><p>El presente portal web tiene por finalidad poner a disposición del público información general sobre la carta gastronómica, bebidas, ubicación, horarios de apertura y facilitar un canal de comunicación directo para solicitudes de reservas y pedidos en el establecimiento.</p></div>
                 </section>
                 <section class="legal-section-block">
-                    <h3 class="legal-section-title"><span class="section-num">3.</span><span>Propiedad Intelectual e Industrial</span></h3>
+                    <h2 class="legal-section-title"><span class="section-num">3.</span><span>Propiedad Intelectual e Industrial</span></h2>
                     <div><p>Todos los elementos de este sitio web —incluyendo diseño gráfico, código fuente, logotipos, textos, combinaciones cromáticas, fotografías de platos e instalaciones y estructura de navegación— son titularidad exclusiva de <strong>Bar Luna Llena</strong> o de sus legítimos licenciantes, estando amparados por la legislación española e internacional sobre derechos de autor y propiedad industrial.</p><p>Queda expresamente prohibida su reproducción, distribución o comunicación pública sin consentimiento previo y por escrito.</p></div>
                 </section>
                 <section class="legal-section-block">
-                    <h3 class="legal-section-title"><span class="section-num">4.</span><span>Exclusión de Responsabilidad</span></h3>
+                    <h2 class="legal-section-title"><span class="section-num">4.</span><span>Exclusión de Responsabilidad</span></h2>
                     <div><p>Bar Luna Llena no se hace responsable de fallos puntuales de conexión, interrupciones temporales del sitio web ni del funcionamiento o contenido de plataformas externas enlazadas desde la página, como <strong>Bavoli</strong> para las reservas de mesa o <strong>Google Maps</strong> para consultar la ubicación y reseñas.</p></div>
                 </section>
                 <section class="legal-section-block">
-                    <h3 class="legal-section-title"><span class="section-num">5.</span><span>Respaldo Tecnológico</span></h3>
+                    <h2 class="legal-section-title"><span class="section-num">5.</span><span>Respaldo Tecnológico</span></h2>
                     <div><p>El desarrollo, mantenimiento técnico continuo y optimización de rendimiento de este sitio web están gestionados y respaldados tecnológicamente por <strong>MYNEXT</strong> (<a href="https://mynextbymusa.com" target="_blank" rel="noopener noreferrer">https://mynextbymusa.com</a>).</p></div>
                 </section>
                 <section class="legal-section-block">
-                    <h3 class="legal-section-title"><span class="section-num">6.</span><span>Legislación y Fuero</span></h3>
+                    <h2 class="legal-section-title"><span class="section-num">6.</span><span>Legislación y Fuero</span></h2>
                     <div><p>Para la resolución de cualquier controversia o conflicto derivado de la utilización de este sitio web, regirá la legislación española vigente, con sumisión a los Juzgados y Tribunales de Palma de Mallorca.</p></div>
                 </section>
             </div>
@@ -359,152 +339,331 @@
 
     </main>
 
-    <!-- Nuevo Footer Organizado Oficial de Luna Llena -->
-    <footer class="bg-[#070A10] full-width py-14 border-t border-white/5 relative mt-16">
-        <div class="max-w-5xl mx-auto px-5 sm:px-8">
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-12 text-center md:text-left items-start">
-                
-                <!-- Columna 1: Identidad y Redes Sociales -->
-                <div class="flex flex-col items-center md:items-start gap-4">
-                    <a href="index.html#inicio" class="block transition-transform duration-300 hover:scale-105" aria-label="Ir al inicio de Bar Luna Llena">
-                        <img src="/assets/NEWLOGO.webp" alt="Logo Bar Luna Llena"
-                            class="w-20 h-20 md:w-24 md:h-24 rounded-full border border-[#C5A059]/30 object-cover shadow-lg"
-                            loading="lazy" decoding="async" width="96" height="96">
-                    </a>
+    <!-- Footer Editorial Compacto (Azul Marino Oscuro) -->
+    <footer class="ll-footer full-width relative mt-12">
+        <style>
+            .ll-footer {
+                background: linear-gradient(180deg, #081024 0%, #060C1C 100%);
+                border-top: 1px solid rgba(197, 160, 89, 0.22);
+                padding: 2.5rem 0 1.75rem;
+            }
+
+            .ll-footer-inner {
+                max-width: 1280px;
+                margin: 0 auto;
+                padding: 0 1.25rem;
+            }
+
+            .ll-footer-top {
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                gap: 1.15rem;
+                padding-bottom: 1.75rem;
+                border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+            }
+
+            .ll-footer-brand {
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                gap: 0.7rem;
+                text-align: center;
+            }
+
+            .ll-footer-logo {
+                width: 72px;
+                height: 72px;
+                border-radius: 9999px;
+                border: 1.5px solid rgba(197, 160, 89, 0.45);
+                object-fit: cover;
+                box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+                flex-shrink: 0;
+            }
+
+            .ll-footer-brand-title {
+                font-size: 1.1rem;
+                font-weight: 600;
+                color: #ffffff;
+                letter-spacing: 0.04em;
+                line-height: 1.2;
+            }
+
+            .ll-footer-brand-slogan {
+                font-size: 10px;
+                color: rgba(197, 160, 89, 0.85);
+                letter-spacing: 0.24em;
+                text-transform: uppercase;
+                margin-top: 4px;
+                font-weight: 500;
+            }
+
+            .ll-footer .wrapper {
+                width: auto;
+                padding: 0;
+                margin: 0;
+                justify-content: center;
+            }
+
+            .ll-footer .wrapper .icon {
+                width: 38px;
+                height: 38px;
+                margin: 5px;
+                font-size: 15px;
+                box-shadow: 0 6px 12px rgba(0, 0, 0, 0.28);
+            }
+
+            .ll-footer .wrapper .icon:hover .tooltip {
+                top: -38px;
+                font-size: 10px;
+                padding: 4px 8px;
+            }
+
+            .ll-footer-nav {
+                display: flex;
+                flex-wrap: wrap;
+                align-items: center;
+                justify-content: center;
+                gap: 10px 28px;
+                padding: 1.5rem 0;
+                border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+            }
+
+            .ll-footer-nav a {
+                font-size: 11px;
+                text-transform: uppercase;
+                letter-spacing: 0.16em;
+                color: rgba(255, 255, 255, 0.74);
+                text-decoration: none;
+                padding: 5px 4px;
+                transition: color 0.25s ease;
+            }
+
+            .ll-footer-nav a:hover {
+                color: #C5A059;
+            }
+
+            .ll-footer-nav a.ll-footer-nav-cta {
+                color: #C5A059;
+                font-weight: 600;
+            }
+
+            .ll-footer-nav a.ll-footer-nav-cta:hover {
+                color: #E5C98D;
+            }
+
+            .ll-footer-meta {
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                gap: 1.25rem;
+                padding: 1.5rem 0;
+            }
+
+            .ll-footer-legal {
+                display: flex;
+                flex-wrap: wrap;
+                align-items: center;
+                justify-content: center;
+                gap: 10px 24px;
+            }
+
+            .ll-footer-legal a {
+                font-size: 10.5px;
+                text-transform: uppercase;
+                letter-spacing: 0.14em;
+                color: rgba(255, 255, 255, 0.58);
+                text-decoration: none;
+                padding: 4px 2px;
+                transition: color 0.25s ease;
+            }
+
+            .ll-footer-legal a:hover {
+                color: #C5A059;
+            }
+
+            .ll-footer-cards {
+                display: inline-flex;
+                align-items: center;
+                gap: 8px;
+                opacity: 0.9;
+            }
+
+            .ll-footer-cards-text {
+                font-size: 9.5px;
+                letter-spacing: 0.16em;
+                color: rgba(255, 255, 255, 0.55);
+                text-transform: uppercase;
+            }
+
+            .ll-footer-bottom {
+                padding-top: 1.25rem;
+                border-top: 1px solid rgba(255, 255, 255, 0.07);
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                justify-content: center;
+                gap: 6px;
+                text-align: center;
+            }
+
+            .ll-footer-copy {
+                font-size: 10px;
+                letter-spacing: 0.15em;
+                text-transform: uppercase;
+                color: rgba(255, 255, 255, 0.52);
+                font-weight: 300;
+            }
+
+            @media (min-width: 768px) {
+                .ll-footer {
+                    padding: 3rem 0 2rem;
+                }
+
+                .ll-footer-inner {
+                    padding: 0 2.5rem;
+                }
+
+                .ll-footer-logo {
+                    width: 80px;
+                    height: 80px;
+                }
+
+                .ll-footer-nav {
+                    gap: 12px 36px;
+                }
+
+                .ll-footer-legal {
+                    gap: 10px 30px;
+                }
+
+                .ll-footer-meta {
+                    flex-direction: row;
+                    justify-content: space-between;
+                    align-items: center;
+                }
+
+                .ll-footer-bottom {
+                    flex-direction: row;
+                    justify-content: space-between;
+                    text-align: left;
+                }
+            }
+        </style>
+
+        <div class="ll-footer-inner">
+            <!-- 1. Logo Centrado Arriba + Título + Redes Sociales -->
+            <div class="ll-footer-top">
+                <a href="/index.html#inicio"
+                    class="logo-home-trigger ll-footer-brand transition-transform duration-300 hover:scale-[1.02] no-underline">
+                    <img src="/assets/NEWLOGO.webp" alt="Logo Bar Luna Llena" class="ll-footer-logo" loading="lazy"
+                        decoding="async" width="80" height="80">
                     <div>
-                        <h3 class="font-serif-title text-lg text-white font-semibold tracking-wide">Bar Luna Llena</h3>
-                        <p class="text-xs text-[#C5A059]/80 tracking-[0.24em] uppercase mt-1 font-medium font-body-md" id="footer-slogan">
-                            El bar del barrio
-                        </p>
+                        <h3 class="font-title-md ll-footer-brand-title">Bar Luna Llena</h3>
+                        <p id="footer-slogan" class="font-body-md ll-footer-brand-slogan">El bar del barrio</p>
                     </div>
+                </a>
 
-                    <!-- Redes Sociales Oficiales con Tooltips Interactivos -->
-                    <div class="mt-1">
-                        <ul class="wrapper flex flex-wrap justify-center md:justify-start">
-                            <li class="icon google-maps !m-1.5 md:!ml-0 md:!mr-2">
-                                <a href="https://maps.app.goo.gl/Wvg1TphkJxpHRdtUA?g_st=ic" target="_blank"
-                                    rel="noopener noreferrer"
-                                    class="w-full h-full flex items-center justify-center text-inherit no-underline"
-                                    aria-label="Reseñas en Google Maps">
-                                    <span class="tooltip" id="footer-tooltip-maps">Reseñas</span>
-                                    <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                                        stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                        <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
-                                        <circle cx="12" cy="10" r="3"></circle>
-                                    </svg>
-                                </a>
-                            </li>
-                            <li class="icon instagram !m-1.5 md:!mx-2">
-                                <a href="#" onclick="return false;"
-                                    class="w-full h-full flex items-center justify-center text-inherit no-underline"
-                                    aria-label="Instagram">
-                                    <span class="tooltip" id="footer-tooltip-ig">En mantenimiento</span>
-                                    <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                                        stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                        <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
-                                        <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
-                                        <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
-                                    </svg>
-                                </a>
-                            </li>
-                            <li class="icon facebook !m-1.5 md:!ml-2 md:!mr-0">
-                                <a href="#" onclick="return false;"
-                                    class="w-full h-full flex items-center justify-center text-inherit no-underline"
-                                    aria-label="Facebook">
-                                    <span class="tooltip" id="footer-tooltip-fb">En mantenimiento</span>
-                                    <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                                        stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                        <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path>
-                                    </svg>
-                                </a>
-                            </li>
-                        </ul>
-                    </div>
-                </div>
-
-                <!-- Columna 2: Navegación Rápida a la Web Principal -->
-                <div class="flex flex-col items-center md:items-start">
-                    <h4 class="font-serif-title text-xs uppercase tracking-[0.24em] font-semibold text-[#C5A059] mb-5" id="footer-col-nav">
-                        Navegación
-                    </h4>
-                    <nav class="flex flex-col gap-2.5 items-center md:items-start w-full">
-                        <a href="index.html#inicio" id="nav-item-inicio"
-                            class="text-sm text-white/70 hover:text-[#C5A059] uppercase tracking-[0.14em] transition-colors py-1 flex items-center min-h-[32px]">Inicio</a>
-                        <a href="index.html#origen" id="nav-item-historia"
-                            class="text-sm text-white/70 hover:text-[#C5A059] uppercase tracking-[0.14em] transition-colors py-1 flex items-center min-h-[32px]">Historia</a>
-                        <a href="index.html#carta" id="nav-item-carta"
-                            class="text-sm text-white/70 hover:text-[#C5A059] uppercase tracking-[0.14em] transition-colors py-1 flex items-center min-h-[32px]">Carta</a>
-                        <a href="index.html#ubicacion" id="nav-item-ubicacion"
-                            class="text-sm text-white/70 hover:text-[#C5A059] uppercase tracking-[0.14em] transition-colors py-1 flex items-center min-h-[32px]">Dónde estamos</a>
-                        <a href="index.html#ubicacion" id="nav-item-reservar"
-                            class="text-sm text-[#C5A059] hover:text-[#C5A059]/80 uppercase tracking-[0.14em] transition-colors py-1 flex items-center min-h-[32px] font-semibold">Reservar Mesa</a>
-                    </nav>
-                </div>
-
-                <!-- Columna 3: Legal & Pagos -->
-                <div class="flex flex-col items-center md:items-start">
-                    <h4 class="font-serif-title text-xs uppercase tracking-[0.24em] font-semibold text-[#C5A059] mb-5" id="footer-col-legal">
-                        Legal & Pagos
-                    </h4>
-
-                    <div class="flex flex-col gap-2 items-center md:items-start w-full mb-6">
-                        <button onclick="switchTabAndScroll('aviso')" id="footer-link-aviso"
-                            class="text-xs text-white/60 hover:text-[#C5A059] uppercase tracking-[0.16em] transition-colors py-1 flex items-center min-h-[28px] cursor-pointer">
-                            Aviso Legal
-                        </button>
-                        <button onclick="switchTabAndScroll('terminos')" id="footer-link-terminos"
-                            class="text-xs text-white/60 hover:text-[#C5A059] uppercase tracking-[0.16em] transition-colors py-1 flex items-center min-h-[28px] cursor-pointer">
-                            Términos y Condiciones
-                        </button>
-                        <button onclick="switchTabAndScroll('privacidad')" id="footer-link-privacidad"
-                            class="text-xs text-white/60 hover:text-[#C5A059] uppercase tracking-[0.16em] transition-colors py-1 flex items-center min-h-[28px] cursor-pointer">
-                            Privacidad
-                        </button>
-                        <button onclick="switchTabAndScroll('cookies')" id="footer-link-cookies"
-                            class="text-xs text-white/60 hover:text-[#C5A059] uppercase tracking-[0.16em] transition-colors py-1 flex items-center min-h-[28px] cursor-pointer">
-                            Cookies
-                        </button>
-                    </div>
-
-                    <!-- Trust Badges (Tarjetas Aceptadas) -->
-                    <div class="flex items-center gap-3 transition-opacity duration-300 hover:opacity-100 opacity-90">
-                        <!-- Visa Logo -->
-                        <svg width="38" height="24" viewBox="0 0 38 24" fill="none" aria-label="Visa"
-                            class="shadow-md rounded-[4px] overflow-hidden shrink-0">
-                            <rect width="38" height="24" rx="4" fill="#1434CB" />
-                            <text x="19" y="17" text-anchor="middle" font-family="'Outfit', sans-serif" font-size="10"
-                                font-weight="800" fill="#F7B600" letter-spacing="1">VISA</text>
-                        </svg>
-                        <!-- Mastercard Logo -->
-                        <svg width="38" height="24" viewBox="0 0 38 24" fill="none" aria-label="Mastercard"
-                            class="shadow-md rounded-[4px] overflow-hidden shrink-0">
-                            <rect width="38" height="24" rx="4" fill="#FFFFFF" />
-                            <circle cx="15" cy="12" r="7" fill="#EB001B" />
-                            <circle cx="23" cy="12" r="7" fill="#F79E1B" fill-opacity="0.85" />
-                        </svg>
-                        <span class="text-[10px] tracking-[0.18em] text-white/60 uppercase" id="footer-cards-text">
-                            Aceptamos tarjetas
-                        </span>
-                    </div>
-                </div>
-
+                <ul class="wrapper !w-auto !p-0 !m-0 flex flex-wrap !justify-center">
+                    <li class="icon google-maps">
+                        <a href="https://maps.app.goo.gl/Wvg1TphkJxpHRdtUA?g_st=ic" target="_blank"
+                            rel="noopener noreferrer"
+                            style="color:inherit;text-decoration:none;display:flex;align-items:center;justify-content:center;width:100%;height:100%;"
+                            aria-label="Reseñas en Google Maps">
+                            <span id="footer-tooltip-maps" class="tooltip">Reseñas</span>
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                                <circle cx="12" cy="10" r="3"></circle>
+                            </svg>
+                        </a>
+                    </li>
+                    <li class="icon instagram">
+                        <a href="#" onclick="return false;"
+                            style="color:inherit;text-decoration:none;display:flex;align-items:center;justify-content:center;width:100%;height:100%;"
+                            aria-label="Instagram">
+                            <span id="footer-tooltip-ig" class="tooltip">En mantenimiento</span>
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                                <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+                            </svg>
+                        </a>
+                    </li>
+                    <li class="icon facebook">
+                        <a href="#" onclick="return false;"
+                            style="color:inherit;text-decoration:none;display:flex;align-items:center;justify-content:center;width:100%;height:100%;"
+                            aria-label="Facebook">
+                            <span id="footer-tooltip-fb" class="tooltip">En mantenimiento</span>
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path>
+                            </svg>
+                        </a>
+                    </li>
+                </ul>
             </div>
 
-            <!-- Fila Inferior: Copyright & MYNEXT -->
-            <div class="mt-12 pt-8 border-t border-white/5 flex flex-col md:flex-row justify-between items-center gap-4 text-center md:text-left">
-                <span class="text-[11px] tracking-[0.18em] uppercase font-light text-white/60" id="footer-copyright">
-                    © 2026 Bar Luna Llena. Todos los derechos reservados.
-                </span>
-                <span class="text-[11px] tracking-[0.18em] uppercase font-light text-white/60">
-                    <span id="footer-made-by">Desarrollado por</span> 
+            <!-- 2. Navegación Horizontal con Espaciado Generoso -->
+            <nav class="ll-footer-nav" aria-label="Navegación pie de página">
+                <a href="/index.html#inicio" id="nav-item-inicio" class="font-body-md">Inicio</a>
+                <a href="/index.html#origen" id="nav-item-historia" class="font-body-md">Historia</a>
+                <a href="/carta/" id="nav-item-carta" class="font-body-md">Carta</a>
+                <a href="/index.html#ubicacion" id="nav-item-ubicacion" class="font-body-md">Dónde estamos</a>
+                <a href="/index.html#ubicacion" id="nav-item-reservar" class="font-body-md ll-footer-nav-cta">Reservar Mesa</a>
+            </nav>
+
+            <!-- 3. Legal & Métodos de Pago -->
+            <div class="ll-footer-meta">
+                <div class="ll-footer-legal">
+                    <a href="#aviso" id="footer-link-aviso" onclick="switchTabAndScroll('aviso'); return false;"
+                        class="font-body-md">Aviso Legal</a>
+                    <a href="#terminos" id="footer-link-terminos" onclick="switchTabAndScroll('terminos'); return false;"
+                        class="font-body-md">Términos y Condiciones</a>
+                    <a href="#privacidad" id="footer-link-privacidad" onclick="switchTabAndScroll('privacidad'); return false;"
+                        class="font-body-md">Privacidad</a>
+                    <a href="#cookies" id="footer-link-cookies" onclick="switchTabAndScroll('cookies'); return false;"
+                        class="font-body-md">Cookies</a>
+                </div>
+
+                <div class="ll-footer-cards">
+                    <svg width="32" height="20" viewBox="0 0 38 24" fill="none" aria-label="Visa"
+                        class="shadow-md rounded-[4px] overflow-hidden shrink-0">
+                        <rect width="38" height="24" rx="4" fill="#1434CB" />
+                        <text x="19" y="17" text-anchor="middle" font-family="'Outfit', sans-serif" font-size="10"
+                            font-weight="800" fill="#F7B600" letter-spacing="1">VISA</text>
+                    </svg>
+                    <svg width="32" height="20" viewBox="0 0 38 24" fill="none" aria-label="Mastercard"
+                        class="shadow-md rounded-[4px] overflow-hidden shrink-0">
+                        <rect width="38" height="24" rx="4" fill="#FFFFFF" />
+                        <circle cx="15" cy="12" r="7" fill="#EB001B" />
+                        <circle cx="23" cy="12" r="7" fill="#F79E1B" fill-opacity="0.85" />
+                    </svg>
+                    <span id="footer-cards-text" class="font-body-md ll-footer-cards-text">Aceptamos tarjetas</span>
+                </div>
+            </div>
+
+            <!-- 4. Copyright & Créditos -->
+            <div class="ll-footer-bottom">
+                <span id="footer-copyright" class="font-body-md ll-footer-copy">© 2026 Bar Luna Llena. Todos los
+                    derechos reservados.</span>
+                <span class="font-body-md ll-footer-copy">
+                    <span id="footer-made-by">Desarrollado por</span>
                     <a href="https://mynextbymusa.com" target="_blank" rel="noopener noreferrer"
-                        class="text-[#C5A059] font-medium tracking-[0.24em] hover:opacity-100 opacity-90 transition-opacity">
-                        MYNEXT
-                    </a>
+                        class="text-[#C5A059] font-medium tracking-[0.22em] hover:opacity-100 opacity-90 transition-opacity no-underline">MYNEXT</a>
                 </span>
             </div>
         </div>
     </footer>
+
+    <!-- Halftone Wordmark Interactive Animation (Bar Luna Llena) -->
+    <div id="halftone-wordmark-wrapper" class="w-full relative overflow-hidden select-none cursor-crosshair"
+        style="height: clamp(112px, 21vw, 260px); touch-action: pan-y; background: #060C1C;"
+        title="Interactúa con el cursor o toca para crear ondas">
+        <canvas id="halftone-wordmark-canvas" class="absolute inset-0 w-full h-full block"
+            aria-label="Luna llena 🌛"></canvas>
+    </div>
 
     <!-- Textos Legales Estructurados y Script de Control -->
     <script>
@@ -849,22 +1008,17 @@
 
         const uiStrings = {
             'es': {
-                'hero_eyebrow': 'Transparencia & Cumplimiento Legal',
-                'page_title': 'Información Legal y Políticas',
-                'page_subtitle': 'Consulta los términos oficiales, aviso normativo, política de privacidad y cookies que rigen en Bar-Cafetería Luna Llena.',
                 'header_back': 'Inicio',
                 'tab_aviso': 'Aviso Legal',
                 'tab_terminos': 'Términos y Condiciones',
                 'tab_privacidad': 'Privacidad',
                 'tab_cookies': 'Cookies',
                 'footer_slogan': 'El bar del barrio',
-                'footer_col_nav': 'Navegación',
                 'nav_inicio': 'Inicio',
                 'nav_historia': 'Historia',
                 'nav_carta': 'Carta',
                 'nav_ubicacion': 'Dónde estamos',
                 'nav_reservar': 'Reservar Mesa',
-                'footer_col_legal': 'Legal & Pagos',
                 'footer_cards': 'Aceptamos tarjetas',
                 'footer_copyright': '© 2026 Bar Luna Llena. Todos los derechos reservados.',
                 'footer_made_by': 'Desarrollado por',
@@ -873,22 +1027,17 @@
                 'tooltip_fb': 'En mantenimiento'
             },
             'en': {
-                'hero_eyebrow': 'Transparency & Compliance',
-                'page_title': 'Legal Information & Policies',
-                'page_subtitle': 'Read the official terms, regulatory notices, privacy and cookies policy governing Bar-Cafetería Luna Llena.',
                 'header_back': 'Home',
                 'tab_aviso': 'Legal Notice',
                 'tab_terminos': 'Terms & Conditions',
                 'tab_privacidad': 'Privacy',
                 'tab_cookies': 'Cookies',
                 'footer_slogan': 'The neighborhood bar',
-                'footer_col_nav': 'Navigation',
                 'nav_inicio': 'Home',
                 'nav_historia': 'Story',
                 'nav_carta': 'Menu',
                 'nav_ubicacion': 'Find us',
                 'nav_reservar': 'Book a Table',
-                'footer_col_legal': 'Legal & Payments',
                 'footer_cards': 'Cards accepted',
                 'footer_copyright': '© 2026 Bar Luna Llena. All rights reserved.',
                 'footer_made_by': 'Developed by',
@@ -898,17 +1047,52 @@
             }
         };
 
-        let currentLang = localStorage.getItem('bar_luna_lang') || 'es';
+        const VALID_TABS = ['aviso', 'terminos', 'privacidad', 'cookies'];
+
+        function resolveLang(rawLang) {
+            if (rawLang && legalTexts[rawLang]) return rawLang;
+            if (rawLang === 'de') return 'en';
+            return 'es';
+        }
+
+        function setText(id, text) {
+            const el = document.getElementById(id);
+            if (el && typeof text === 'string') {
+                el.textContent = text;
+            }
+        }
+
+        function goBackClean(e) {
+            try {
+                if (document.referrer) {
+                    const refUrl = new URL(document.referrer);
+                    if (refUrl.origin === window.location.origin && window.history.length > 1) {
+                        e.preventDefault();
+                        window.history.back();
+                        return false;
+                    }
+                }
+            } catch (err) { }
+            return true;
+        }
+
+        let storedLang = 'es';
+        try {
+            storedLang = localStorage.getItem('bar_luna_lang') || 'es';
+        } catch (e) { }
+        let currentLang = resolveLang(storedLang);
         let currentTab = 'aviso';
 
         function renderContent() {
-            const data = legalTexts[currentLang][currentTab];
+            const langPack = legalTexts[currentLang] || legalTexts['es'];
+            const data = langPack[currentTab] || langPack['aviso'];
             const titleEl = document.getElementById('content-title');
             const iconEl = document.getElementById('content-icon');
             const bodyEl = document.getElementById('content-body');
 
             if (data && titleEl && bodyEl) {
                 titleEl.textContent = data.title;
+                document.title = `${data.title} | Bar Luna Llena`;
                 if (iconEl) iconEl.textContent = data.icon || 'gavel';
 
                 let html = '';
@@ -916,10 +1100,10 @@
                     data.sections.forEach(sec => {
                         html += `
                             <section class="legal-section-block">
-                                <h3 class="legal-section-title">
+                                <h2 class="legal-section-title">
                                     <span class="section-num">${sec.num}.</span>
                                     <span>${sec.title}</span>
-                                </h3>
+                                </h2>
                                 <div>${sec.content}</div>
                             </section>
                         `;
@@ -929,100 +1113,94 @@
             }
         }
 
-        function switchTab(tabId) {
-            const validTabs = ['aviso', 'terminos', 'privacidad', 'cookies'];
-            currentTab = validTabs.includes(tabId) ? tabId : 'aviso';
-
-            // Actualizar estado visual de los botones de pestañas
-            validTabs.forEach(t => {
-                const btn = document.getElementById('tab-btn-' + t);
-                if (btn) {
-                    if (t === currentTab) {
-                        btn.className = 'tab-btn active shrink-0 px-3.5 sm:px-4 py-2 rounded-full border border-[#C5A059] bg-[#C5A059] text-[#0B0F19] text-xs sm:text-sm font-semibold tracking-wider uppercase cursor-pointer shadow-[0_4px_16px_rgba(197,160,89,0.28)]';
-                        btn.setAttribute('aria-selected', 'true');
-                    } else {
-                        btn.className = 'tab-btn shrink-0 px-3.5 sm:px-4 py-2 rounded-full border border-white/10 text-white/70 text-xs sm:text-sm font-medium tracking-wider uppercase cursor-pointer hover:border-[#C5A059]/40 hover:text-white';
-                        btn.setAttribute('aria-selected', 'false');
-                    }
-                }
-            });
-
+        function switchTab(tabId, updateHash) {
+            currentTab = VALID_TABS.includes(tabId) ? tabId : 'aviso';
             renderContent();
 
-            // Sincronizar hash en la URL sin recargar
-            if (history.replaceState) {
+            if (updateHash && history.replaceState) {
                 history.replaceState(null, '', '#' + currentTab);
             }
         }
 
         function switchTabAndScroll(tabId) {
-            switchTab(tabId);
-            const target = document.getElementById('tabs-container');
-            if (target) {
-                target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-            }
+            switchTab(tabId, true);
+            window.scrollTo({ top: 0, behavior: 'smooth' });
         }
 
         function setLanguage(lang) {
-            currentLang = lang;
-            try {
-                localStorage.setItem('bar_luna_lang', lang);
-            } catch (e) { }
-            document.documentElement.lang = lang;
-
-            const btnEs = document.getElementById('lang-btn-es');
-            const btnEn = document.getElementById('lang-btn-en');
-            if (btnEs && btnEn) {
-                if (lang === 'es') {
-                    btnEs.className = 'px-2.5 py-1 rounded-full font-bold bg-[#C5A059] text-[#0B0F19] transition-all cursor-pointer';
-                    btnEn.className = 'px-2.5 py-1 rounded-full text-white/60 hover:text-white transition-all cursor-pointer';
-                } else {
-                    btnEn.className = 'px-2.5 py-1 rounded-full font-bold bg-[#C5A059] text-[#0B0F19] transition-all cursor-pointer';
-                    btnEs.className = 'px-2.5 py-1 rounded-full text-white/60 hover:text-white transition-all cursor-pointer';
-                }
-            }
-
-            // Actualizar todos los textos de la interfaz
-            const ui = uiStrings[lang];
-            if (ui) {
-                document.getElementById('hero-eyebrow').textContent = ui.hero_eyebrow;
-                document.getElementById('page-title').textContent = ui.page_title;
-                document.getElementById('page-subtitle').textContent = ui.page_subtitle;
-                document.getElementById('header-back-text').textContent = ui.header_back;
-                document.getElementById('tab-btn-aviso').textContent = ui.tab_aviso;
-                document.getElementById('tab-btn-terminos').textContent = ui.tab_terminos;
-                document.getElementById('tab-btn-privacidad').textContent = ui.tab_privacidad;
-                document.getElementById('tab-btn-cookies').textContent = ui.tab_cookies;
-                document.getElementById('footer-slogan').textContent = ui.footer_slogan;
-                document.getElementById('footer-col-nav').textContent = ui.footer_col_nav;
-                document.getElementById('nav-item-inicio').textContent = ui.nav_inicio;
-                document.getElementById('nav-item-historia').textContent = ui.nav_historia;
-                document.getElementById('nav-item-carta').textContent = ui.nav_carta;
-                document.getElementById('nav-item-ubicacion').textContent = ui.nav_ubicacion;
-                document.getElementById('nav-item-reservar').textContent = ui.nav_reservar;
-                document.getElementById('footer-col-legal').textContent = ui.footer_col_legal;
-                document.getElementById('footer-link-aviso').textContent = ui.tab_aviso;
-                document.getElementById('footer-link-terminos').textContent = ui.tab_terminos;
-                document.getElementById('footer-link-privacidad').textContent = ui.tab_privacidad;
-                document.getElementById('footer-link-cookies').textContent = ui.tab_cookies;
-                document.getElementById('footer-cards-text').textContent = ui.footer_cards;
-                document.getElementById('footer-copyright').textContent = ui.footer_copyright;
-                document.getElementById('footer-made-by').textContent = ui.footer_made_by;
-                document.getElementById('footer-tooltip-maps').textContent = ui.tooltip_maps;
-                document.getElementById('footer-tooltip-ig').textContent = ui.tooltip_ig;
-                document.getElementById('footer-tooltip-fb').textContent = ui.tooltip_fb;
-            }
-
-            switchTab(currentTab);
+            applyLanguage(lang);
         }
 
-        // Inicializar pestaña de forma síncrona (evita CLS al pintar por primera vez)
+        function applyLanguage(lang) {
+            currentLang = resolveLang(lang);
+            document.documentElement.lang = currentLang;
+
+            const ui = uiStrings[currentLang] || uiStrings['es'];
+            setText('header-back-text', ui.header_back);
+            setText('footer-slogan', ui.footer_slogan);
+            setText('nav-item-inicio', ui.nav_inicio);
+            setText('nav-item-historia', ui.nav_historia);
+            setText('nav-item-carta', ui.nav_carta);
+            setText('nav-item-ubicacion', ui.nav_ubicacion);
+            setText('nav-item-reservar', ui.nav_reservar);
+            setText('footer-link-aviso', ui.tab_aviso);
+            setText('footer-link-terminos', ui.tab_terminos);
+            setText('footer-link-privacidad', ui.tab_privacidad);
+            setText('footer-link-cookies', ui.tab_cookies);
+            setText('footer-cards-text', ui.footer_cards);
+            setText('footer-copyright', ui.footer_copyright);
+            setText('footer-made-by', ui.footer_made_by);
+            setText('footer-tooltip-maps', ui.tooltip_maps);
+            setText('footer-tooltip-ig', ui.tooltip_ig);
+            setText('footer-tooltip-fb', ui.tooltip_fb);
+
+            switchTab(currentTab, false);
+        }
+
+        window.addEventListener('hashchange', function () {
+            const hash = window.location.hash.replace('#', '').toLowerCase();
+            if (VALID_TABS.includes(hash)) {
+                switchTab(hash, false);
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+        });
+
+        // Inicializar documento legal de forma síncrona (evita CLS al pintar por primera vez)
         (function initLegalPage() {
             const hash = window.location.hash.replace('#', '').toLowerCase();
-            const valid = ['aviso', 'terminos', 'privacidad', 'cookies'];
-            currentTab = valid.includes(hash) ? hash : 'aviso';
-            setLanguage(currentLang);
+            currentTab = VALID_TABS.includes(hash) ? hash : 'aviso';
+            applyLanguage(currentLang);
         })();
+    </script>
+    <script src="/assets/halftone-footer.js" defer></script>
+    <script>
+        window.addEventListener('DOMContentLoaded', function () {
+            if (typeof window.createHalftoneInstance === 'function') {
+                window.footerHalftoneInstance = window.createHalftoneInstance('halftone-wordmark-wrapper', 'halftone-wordmark-canvas', {
+                    dotGap: 6,
+                    mobileDotGap: 4,
+                    radius: 95,
+                    crop: 0.14,
+                    centerVertically: true,
+                    verticalStretch: 1.18,
+                    moonEye: true,
+                    colors: {
+                        background: '#060C1C',
+                        ink: '#F3EFE6',
+                        moon: '#FFCD2D',
+                        warm: '#FF851B'
+                    }
+                });
+                if (document.fonts && document.fonts.ready) {
+                    document.fonts.ready.then(function () {
+                        if (window.footerHalftoneInstance && window.footerHalftoneInstance.root.offsetParent !== null) {
+                            window.footerHalftoneInstance.layout();
+                            window.footerHalftoneInstance.wake();
+                        }
+                    });
+                }
+            }
+        });
     </script>
 </body>
 
