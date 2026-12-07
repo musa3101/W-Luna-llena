@@ -4,7 +4,9 @@
 
 <head>
     <meta charset="utf-8" />
-    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport" />
+    <meta name="theme-color" content="#0F1B38" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
     <title>Bar Luna Llena 16 | Bar Cafetería en Santa Catalina, Palma de Mallorca</title>
     <!-- Preconexión de Fuentes y CDN para optimizar Core Web Vitals (FCP / LCP) -->
     <link rel="preconnect" href="https://api.fontshare.com" crossorigin />
@@ -354,17 +356,18 @@
                 y = l.getElementsByTagName(r)[0]; y.parentNode.insertBefore(t, y);
             })(window, document, "clarity", "script", "ys1wwfwulk");
         }
-        // Si el usuario ya aceptó previamente, cargar Clarity
+        // Si el usuario ya aceptó previamente (localStorage o cookie persistente), cargar Clarity
         try {
-            if (localStorage.getItem('cookies_consent') === 'accepted' || sessionStorage.getItem('cookies_accepted') === 'true') {
+            const hasCookieAccepted = document.cookie.split(';').some(c => c.trim().startsWith('bar_luna_cookies=accepted'));
+            if (localStorage.getItem('cookies_consent') === 'accepted' || hasCookieAccepted) {
                 loadClarity();
             }
         } catch (e) { }
     </script>
     <link rel="stylesheet" href="./assets/tailwind.min.css" />
-    <!-- Tipografía Open Foundry Suite (Opción C): Young Serif + EB Garamond + Work Sans -->
+    <!-- Tipografía Open Foundry Suite (Opción C): Young Serif + EB Garamond + Work Sans + Plus Jakarta Sans -->
     <link rel="preload" as="style"
-        href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&amp;family=Work+Sans:wght@400;500;600;700&amp;family=Young+Serif&amp;display=swap"
+        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,500;1,600&amp;family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&amp;family=Plus+Jakarta+Sans:wght@400;500;600&amp;family=Work+Sans:wght@400;500;600;700&amp;family=Young+Serif&amp;display=swap"
         onload="this.onload=null;this.rel='stylesheet'" />
     <link rel="preload" as="style"
         href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0&amp;icon_names=arrow_back,arrow_forward,calendar_month,call,cookie,description,expand_more,gavel,location_on,lunch_dining,restaurant,schedule,shield,tapas,volume_off,volume_up&amp;display=block"
@@ -373,7 +376,7 @@
         onload="this.onload=null;this.rel='stylesheet'" />
     <noscript>
         <link rel="stylesheet"
-            href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&amp;family=Work+Sans:wght@400;500;600;700&amp;family=Young+Serif&amp;display=swap" />
+            href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,500;1,600&amp;family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&amp;family=Work+Sans:wght@400;500;600;700&amp;family=Young+Serif&amp;display=swap" />
         <link rel="stylesheet"
             href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0&amp;icon_names=arrow_back,arrow_forward,calendar_month,call,cookie,description,expand_more,gavel,location_on,lunch_dining,restaurant,schedule,shield,tapas,volume_off,volume_up&amp;display=block" />
         <link rel="stylesheet" href="./assets/swiper-bundle.min.css" />
@@ -383,6 +386,7 @@
         html {
             scroll-behavior: smooth;
             scroll-padding-top: 100px;
+            background-color: #081024;
         }
 
         body {
@@ -417,19 +421,87 @@
             flex-shrink: 0;
         }
 
-        /* Animación fluida de apertura/cierre de menú pantalla completa */
+        /* Immersive Full-Screen Mobile Nav (hyperiux / 21st.dev — clip-path derecha a izquierda) */
         #mobile-menu {
-            display: none;
-            transform: translateX(100%);
-            transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
-            will-change: transform;
+            clip-path: polygon(100% 0%, 100% 0%, 100% 100%, 100% 100%);
+            -webkit-clip-path: polygon(100% 0%, 100% 0%, 100% 100%, 100% 100%);
             overscroll-behavior: contain;
+            will-change: clip-path;
         }
 
         #mobile-menu.menu-active {
-            display: flex;
-            transform: translateX(0);
             pointer-events: auto;
+        }
+
+        /* Icono Hamburguesa 3 barras -> X animado de la plantilla */
+        .hpx-burger-bar {
+            display: block;
+            width: 24px;
+            height: 2px;
+            border-radius: 9999px;
+            background-color: #C5A059;
+            transition: transform 0.55s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.35s ease, background-color 0.3s ease;
+            transform-origin: center;
+        }
+
+        #mobile-menu-btn[aria-expanded="true"] .hpx-burger-bar--1 {
+            transform: translateY(7px) rotate(45deg);
+            background-color: #FFFFFF;
+        }
+
+        #mobile-menu-btn[aria-expanded="true"] .hpx-burger-bar--2 {
+            transform: scaleX(0);
+            opacity: 0;
+        }
+
+        #mobile-menu-btn[aria-expanded="true"] .hpx-burger-bar--3 {
+            transform: translateY(-7px) rotate(-45deg);
+            background-color: #FFFFFF;
+        }
+
+        .hpx-nav-link {
+            display: inline-block;
+            font-family: 'Young Serif', Georgia, serif;
+            font-size: clamp(2rem, 9.5vw, 3rem);
+            line-height: 1.18;
+            letter-spacing: -0.02em;
+            color: rgba(255, 255, 255, 0.94);
+            text-decoration: none;
+            transition: color 0.25s ease, transform 0.25s ease;
+        }
+
+        .hpx-nav-link:hover,
+        .hpx-nav-link:active {
+            color: #C5A059;
+            transform: translateX(6px);
+        }
+
+        /* TextEffect (21st.dev motion-primitives — Blur + Slide por palabra, 1 vez por carga) */
+        .ll-te-word {
+            display: inline-block;
+            white-space: pre;
+            opacity: 0;
+            filter: blur(10px);
+            transform: translateY(18px);
+            transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1),
+                        transform 0.85s cubic-bezier(0.22, 1, 0.36, 1),
+                        filter 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+            will-change: opacity, transform, filter;
+        }
+
+        .ll-text-effect.is-revealed .ll-te-word {
+            opacity: 1;
+            filter: blur(0px);
+            transform: translateY(0);
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .ll-te-word {
+                opacity: 1 !important;
+                filter: none !important;
+                transform: none !important;
+                transition: none !important;
+            }
         }
 
         /* Banner Ticker Marquee Autoplay Continuo */
@@ -943,13 +1015,15 @@
         }
 
         #inicio {
-            min-height: 100svh;
-            padding-bottom: 54px;
+            min-height: 100vh;
+            min-height: calc(100lvh + 56px);
+            padding-bottom: calc(108px + env(safe-area-inset-bottom, 0px));
         }
 
         @media (min-width: 768px) {
             #inicio {
-                padding-bottom: 62px;
+                min-height: 100dvh;
+                padding-bottom: 56px;
             }
         }
 
@@ -1163,13 +1237,13 @@
             transform: translateY(0);
         }
 
-        /* Separadores de Página - Bandera de Bangladesh (Verde - Sol Rojo - Verde) */
+        /* Separadores de Página - Línea Continua Homenaje Bandera de Bangladesh (Verde - Núcleo Rojo - Verde) */
         .bd-divider-wrapper {
             width: 100%;
             display: flex;
             align-items: center;
             justify-content: center;
-            padding: 3rem 1.5rem;
+            padding: 2.25rem 1.5rem;
             position: relative;
             z-index: 10;
         }
@@ -1179,49 +1253,62 @@
             align-items: center;
             justify-content: center;
             width: 100%;
-            max-width: 580px;
+            max-width: 560px;
+            height: 3px;
+            border-radius: 9999px;
+            overflow: visible;
+            gap: 0;
         }
 
         .bd-divider-green-left {
             flex: 1;
             height: 2.5px;
-            background: linear-gradient(90deg, transparent 0%, rgba(0, 106, 78, 0.3) 25%, #006a4e 100%);
-            border-radius: 9999px;
-            box-shadow: 0 0 10px rgba(0, 106, 78, 0.5);
+            background: linear-gradient(90deg, transparent 0%, rgba(0, 106, 78, 0.35) 28%, #006a4e 88%, #007d5c 100%);
+            border-radius: 9999px 0 0 9999px;
+            box-shadow: 0 0 10px rgba(0, 106, 78, 0.45);
         }
 
         .bd-divider-red-sun {
-            width: 14px;
-            height: 14px;
-            margin: 0 14px;
-            border-radius: 50%;
-            background: #f42a41;
-            box-shadow: 0 0 14px rgba(244, 42, 65, 0.95), 0 0 24px rgba(244, 42, 65, 0.5);
+            width: clamp(46px, 14vw, 84px);
+            height: 3px;
+            margin: 0;
+            border-radius: 9999px;
+            background: linear-gradient(90deg, #007d5c 0%, #f42a41 22%, #ff3d54 50%, #f42a41 78%, #007d5c 100%);
+            box-shadow: 0 0 12px rgba(244, 42, 65, 0.8), 0 0 22px rgba(244, 42, 65, 0.35);
             flex-shrink: 0;
-            border: 1.5px solid rgba(255, 255, 255, 0.3);
-            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            border: none;
+            transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.35s ease;
         }
 
         .bd-divider-wrapper:hover .bd-divider-red-sun {
-            transform: scale(1.2);
-            box-shadow: 0 0 18px rgba(244, 42, 65, 1), 0 0 32px rgba(244, 42, 65, 0.7);
+            transform: scaleX(1.12);
+            box-shadow: 0 0 16px rgba(244, 42, 65, 0.95), 0 0 28px rgba(244, 42, 65, 0.55);
         }
 
         .bd-divider-green-right {
             flex: 1;
             height: 2.5px;
-            background: linear-gradient(90deg, #006a4e 0%, rgba(0, 106, 78, 0.3) 75%, transparent 100%);
-            border-radius: 9999px;
-            box-shadow: 0 0 10px rgba(0, 106, 78, 0.5);
+            background: linear-gradient(90deg, #007d5c 0%, #006a4e 12%, rgba(0, 106, 78, 0.35) 72%, transparent 100%);
+            border-radius: 0 9999px 9999px 0;
+            box-shadow: 0 0 10px rgba(0, 106, 78, 0.45);
         }
 
-        /* Desplazamiento suave con compensación para header fijo */
+        /* Desplazamiento suave con compensación exacta para header fijo y separadores */
         html {
-            scroll-padding-top: 5rem;
+            scroll-padding-top: 4.25rem;
         }
 
         section[id] {
-            scroll-margin-top: 5rem;
+            scroll-margin-top: 4.25rem;
+        }
+
+        @media (min-width: 1024px) {
+            html {
+                scroll-padding-top: 5rem;
+            }
+            section[id] {
+                scroll-margin-top: 5rem;
+            }
         }
 
         /* Highlighted Images */
@@ -1722,7 +1809,7 @@
     </div>
 
     <!-- TopAppBar -->
-    <header id="main-header" class="fixed top-0 w-full z-50 header-hidden overflow-hidden">
+    <header id="main-header" class="fixed top-0 w-full z-50 header-hidden overflow-hidden" style="z-index: 100001;">
         <div
             class="header-bar-inner flex justify-between items-center px-5 lg:px-10 xl:px-12 w-full max-w-[1400px] mx-auto">
             <a href="#inicio"
@@ -1759,139 +1846,98 @@
                 </div>
             </div>
             <button id="mobile-menu-btn"
-                class="lg:hidden flex justify-center items-center w-[46px] h-[46px] focus:outline-none z-[60] relative shrink-0 cursor-pointer active:scale-95 transition-transform"
+                class="lg:hidden flex flex-col justify-center items-center w-[46px] h-[46px] focus:outline-none relative shrink-0 cursor-pointer active:scale-95 transition-transform"
+                style="z-index: 100002; gap: 5px;"
                 aria-label="Abrir menú" aria-expanded="false" aria-controls="mobile-menu">
-                <svg id="mobile-menu-icon-open" class="menu-toggle-svg" viewBox="0 0 32 32" fill="none"
-                    stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"
-                    aria-hidden="true">
-                    <path class="menu-toggle-path"
-                        d="M27 10 13 10C10.8 10 9 8.2 9 6 9 3.5 10.8 2 13 2 15.2 2 17 3.8 17 6L17 26C17 28.2 18.8 30 21 30 23.2 30 25 28.2 25 26 25 23.8 23.2 22 21 22L7 22">
-                    </path>
-                    <path d="M7 16 27 16"></path>
-                </svg>
+                <span class="hpx-burger-bar hpx-burger-bar--1"></span>
+                <span class="hpx-burger-bar hpx-burger-bar--2"></span>
+                <span class="hpx-burger-bar hpx-burger-bar--3"></span>
             </button>
         </div>
     </header>
 
-    <!-- Mobile Full-Screen Menu (Dark Luxury para Bar Luna Llena) -->
-    <div id="mobile-menu" inert role="dialog" aria-modal="true" aria-label="Menú de navegación"
-        class="fixed inset-0 z-[99999] w-full h-[100dvh] bg-[#070A14] flex flex-col justify-between overflow-y-auto overscroll-contain pointer-events-none shadow-2xl">
+    <!-- Immersive Full-Screen Mobile Menu (hyperiux / 21st.dev — clip-path derecha a izquierda) -->
+    <nav id="mobile-menu" inert role="dialog" aria-modal="true" aria-label="Menú de navegación"
+        class="fixed inset-0 w-full h-[100dvh] bg-[#070A14] flex flex-col justify-between overflow-y-auto overscroll-contain pointer-events-none text-white"
+        style="z-index: 100000; padding: 84px 28px max(28px, env(safe-area-inset-bottom)) 28px;">
 
-        <!-- 1. Cabecera del Menú: Azul marino igual que el header + Icono animado MenuToggleIcon en oro -->
-        <div
-            class="header-bar-inner mobile-menu-header flex items-center justify-between px-5 shrink-0 sticky top-0 z-10 w-full">
-            <a href="#inicio" onclick="closeMobileMenu()" class="flex items-center gap-3">
-                <img src="./assets/logo-luna-llena.webp" width="136" height="36" loading="lazy" decoding="async"
-                    alt="Bar Luna Llena Logo" class="header-logo-img w-auto object-contain">
-            </a>
-            <!-- Botón Cerrar con el mismo icono animado 21st.dev en oro -->
-            <button id="mobile-menu-close-btn" onclick="closeMobileMenu()"
-                class="flex justify-center items-center w-[46px] h-[46px] focus:outline-none cursor-pointer active:scale-95 transition-transform"
-                aria-label="Cerrar menú">
-                <svg id="mobile-menu-icon-close" class="menu-toggle-svg" viewBox="0 0 32 32" fill="none"
-                    stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"
-                    aria-hidden="true">
-                    <path class="menu-toggle-path"
-                        d="M27 10 13 10C10.8 10 9 8.2 9 6 9 3.5 10.8 2 13 2 15.2 2 17 3.8 17 6L17 26C17 28.2 18.8 30 21 30 23.2 30 25 28.2 25 26 25 23.8 23.2 22 21 22L7 22">
-                    </path>
-                    <path d="M7 16 27 16"></path>
+        <!-- 1. Enlaces Principales (Tipografía Editorial Grande con Stagger) -->
+        <div id="mobile-menu-links-wrap" class="flex flex-col gap-2 my-auto py-6">
+            <div class="hpx-anim-link">
+                <a onclick="closeMobileMenu()" href="#inicio" data-i18n="nav_inicio" class="hpx-nav-link">Inicio</a>
+            </div>
+            <div class="hpx-anim-link">
+                <a onclick="closeMobileMenu()" href="#origen" data-i18n="nav_historia" class="hpx-nav-link">Historia</a>
+            </div>
+            <div class="hpx-anim-link">
+                <a onclick="closeMobileMenu()" href="#carta" data-i18n="nav_carta" class="hpx-nav-link">Carta</a>
+            </div>
+            <div class="hpx-anim-link">
+                <a onclick="closeMobileMenu()" href="#ubicacion" data-i18n="nav_ubicacion" class="hpx-nav-link">Ubicación</a>
+            </div>
+        </div>
+
+        <!-- 3. Bloque de Acción: Idioma ES / EN + Botón Reservar Mesa -->
+        <div class="hpx-anim-actions flex flex-col items-start gap-5 pb-6 border-b border-white/10">
+            <div class="flex items-center gap-3 text-[13px] tracking-[0.25em] uppercase font-semibold">
+                <button onclick="setLanguage('es')" id="lang-pill-es-mobile"
+                    class="cursor-pointer transition-all px-1.5 py-1 border-b-2 border-[#C5A059] text-[#C5A059]">
+                    ES
+                </button>
+                <span class="text-white/25 select-none">/</span>
+                <button onclick="setLanguage('en')" id="lang-pill-en-mobile"
+                    class="cursor-pointer transition-all px-1.5 py-1 border-b-2 border-transparent text-white/60 hover:text-white/95">
+                    EN
+                </button>
+            </div>
+
+            <button onclick="scrollToReservationSection()" class="flow-btn flow-btn--slim">
+                <svg class="flow-btn-arr-left" aria-hidden="true" viewBox="0 0 24 24" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M5 12h14"></path>
+                    <path d="m12 5 7 7-7 7"></path>
+                </svg>
+                <span data-i18n="btn_reservar_mesa" class="flow-btn-text">Reservar Mesa</span>
+                <span class="flow-btn-circle"></span>
+                <svg class="flow-btn-arr-right" aria-hidden="true" viewBox="0 0 24 24" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M5 12h14"></path>
+                    <path d="m12 5 7 7-7 7"></path>
                 </svg>
             </button>
         </div>
 
-        <!-- 2. Cuerpo Central: Enlaces numerados (1-4 en rojo editorial) + Idiomas + Botón Reservar con aire -->
-        <div class="px-7 flex-1 flex flex-col justify-between items-center w-full max-w-sm mx-auto"
-            style="padding-top: 44px; padding-bottom: 36px;">
-            <nav class="flex flex-col w-full">
-                <!-- 1. Inicio -->
-                <a onclick="closeMobileMenu()" class="mobile-nav-item font-title-md" href="#inicio">
-                    <span class="mobile-nav-num" aria-hidden="true">1</span>
-                    <span data-i18n="nav_inicio" class="mobile-nav-label">Inicio</span>
+        <!-- 4. Pie Inferior: Redes Sociales (Izquierda) + Santa Catalina, Palma (Derecha) -->
+        <div class="flex items-center justify-between pt-4">
+            <div class="flex items-center gap-5">
+                <a href="https://maps.app.goo.gl/Wvg1TphkJxpHRdtUA?g_st=ic" target="_blank" rel="noopener noreferrer"
+                    aria-label="Google Maps" class="hpx-anim-social text-white/75 hover:text-[#C5A059] transition-colors">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                        <circle cx="12" cy="10" r="3"></circle>
+                    </svg>
                 </a>
-                <!-- 2. Historia -->
-                <a onclick="closeMobileMenu()" class="mobile-nav-item font-title-md" href="#origen">
-                    <span class="mobile-nav-num" aria-hidden="true">2</span>
-                    <span data-i18n="nav_historia" class="mobile-nav-label">Historia</span>
+                <a href="#" onclick="return false;" aria-label="Instagram"
+                    class="hpx-anim-social text-white/75 hover:text-[#C5A059] transition-colors">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                        <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                        <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+                    </svg>
                 </a>
-                <!-- 3. Carta -->
-                <a onclick="closeMobileMenu()" class="mobile-nav-item font-title-md" href="#carta">
-                    <span class="mobile-nav-num" aria-hidden="true">3</span>
-                    <span data-i18n="nav_carta" class="mobile-nav-label">Carta</span>
+                <a href="#" onclick="return false;" aria-label="Facebook"
+                    class="hpx-anim-social text-white/75 hover:text-[#C5A059] transition-colors">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path>
+                    </svg>
                 </a>
-                <!-- 4. Ubicación -->
-                <a onclick="closeMobileMenu()" class="mobile-nav-item font-title-md" href="#ubicacion">
-                    <span class="mobile-nav-num" aria-hidden="true">4</span>
-                    <span data-i18n="nav_ubicacion" class="mobile-nav-label">Ubicación</span>
-                </a>
-            </nav>
-
-            <!-- Bloque inferior: Idiomas + Botón Reservar Mesa más abajo con buen espaciado -->
-            <div class="w-full flex flex-col items-center" style="margin-top: 44px;">
-                <div class="flex items-center justify-center gap-3 text-[13px] tracking-[0.25em] uppercase font-semibold"
-                    style="margin-bottom: 28px;">
-                    <button onclick="setLanguage('es')" id="lang-pill-es-mobile"
-                        class="cursor-pointer transition-all px-2 py-1.5 border-b-2 border-[#C5A059] text-[#C5A059]">
-                        ES
-                    </button>
-                    <span class="text-white/20 select-none">/</span>
-                    <button onclick="setLanguage('en')" id="lang-pill-en-mobile"
-                        class="cursor-pointer transition-all px-2 py-1.5 border-b-2 border-transparent text-white/60 hover:text-white/90">
-                        EN
-                    </button>
-                </div>
-
-                <!-- Botón de Reserva (FlowButton interactivo) -->
-                <div class="w-full flex justify-center">
-                    <button onclick="scrollToReservationSection()" class="flow-btn flow-btn--slim">
-                        <!-- Flecha izquierda que entra (arr-2) -->
-                        <svg class="flow-btn-arr-left" aria-hidden="true" viewBox="0 0 24 24" stroke-width="2"
-                            stroke-linecap="round" stroke-linejoin="round">
-                            <path d="M5 12h14"></path>
-                            <path d="m12 5 7 7-7 7"></path>
-                        </svg>
-
-                        <!-- Texto -->
-                        <span data-i18n="btn_reservar_mesa" class="flow-btn-text">
-                            Reservar Mesa
-                        </span>
-
-                        <!-- Círculo expansivo de fondo -->
-                        <span class="flow-btn-circle"></span>
-
-                        <!-- Flecha derecha que sale (arr-1) -->
-                        <svg class="flow-btn-arr-right" aria-hidden="true" viewBox="0 0 24 24" stroke-width="2"
-                            stroke-linecap="round" stroke-linejoin="round">
-                            <path d="M5 12h14"></path>
-                            <path d="m12 5 7 7-7 7"></path>
-                        </svg>
-                    </button>
-                </div>
             </div>
+            <span class="hpx-anim-location text-xs tracking-wide text-white/55">Santa Catalina, Palma</span>
         </div>
-
-        <!-- 3. Footer: Ticker Marquee a pie de pantalla (Rojo claro vibrante) -->
-        <div class="relative overflow-hidden py-2.5 border-t border-white/20 shrink-0 w-full"
-            style="background: linear-gradient(90deg, #C82333 0%, #E03540 50%, #C82333 100%);">
-            <div
-                class="menu-ticker-track text-white text-[11px] sm:text-xs font-sans font-semibold tracking-[0.2em] uppercase whitespace-nowrap">
-                <span data-i18n="menu_ticker_text" class="inline-block px-4">Palma de Mallorca &nbsp;·&nbsp; Santa Catalina &nbsp;<span
-                        style="color: #FFE08A;">✦</span>&nbsp; Tapas Caseras &nbsp;<span
-                        style="color: #FFE08A;">✦</span>&nbsp; Hamburguesas 100% Vacuno &nbsp;<span
-                        style="color: #FFE08A;">✦</span>&nbsp; Bocadillos Rústicos &nbsp;<span
-                        style="color: #FFE08A;">✦</span>&nbsp; Bar Luna Llena &nbsp;<span
-                        style="color: #FFE08A;">✦</span>&nbsp;</span>
-                <span data-i18n="menu_ticker_text" class="inline-block px-4" aria-hidden="true">Palma de Mallorca &nbsp;·&nbsp; Santa Catalina &nbsp;<span
-                        style="color: #FFE08A;">✦</span>&nbsp; Tapas Caseras &nbsp;<span
-                        style="color: #FFE08A;">✦</span>&nbsp; Hamburguesas 100% Vacuno &nbsp;<span
-                        style="color: #FFE08A;">✦</span>&nbsp; Bocadillos Rústicos &nbsp;<span
-                        style="color: #FFE08A;">✦</span>&nbsp; Bar Luna Llena &nbsp;<span
-                        style="color: #FFE08A;">✦</span>&nbsp;</span>
-            </div>
-        </div>
-    </div>
+    </nav>
     <!-- Hero Section -->
     <section id="inicio"
-        class="relative min-h-[calc(100svh-3.5rem)] sm:min-h-[calc(100svh-4rem)] lg:min-h-[calc(100svh-5rem)] flex flex-col items-center justify-end pb-12 md:pb-16 overflow-hidden">
+        class="relative flex flex-col items-center justify-end overflow-hidden">
 
         <!-- Carrusel Autoplay de 4 Imágenes con Crossfade + Ken Burns -->
         <div class="hero-slides absolute inset-0 z-0" aria-hidden="true">
@@ -1922,9 +1968,9 @@
             </picture>
         </div>
 
-        <!-- Dark overlay cinematográfico: foto viva arriba y velo oscuro firme detrás de los textos -->
+        <!-- Dark overlay cinematográfico: foto más limpia arriba y velo oscuro suave en la base -->
         <div class="absolute inset-0 z-0 pointer-events-none"
-            style="background: linear-gradient(to bottom, rgba(5,8,18,0.14) 0%, rgba(5,8,18,0.20) 38%, rgba(6,10,22,0.68) 60%, rgba(6,10,22,0.90) 78%, rgba(6,10,22,0.97) 100%);">
+            style="background: linear-gradient(to bottom, rgba(5,8,18,0.10) 0%, rgba(5,8,18,0.14) 48%, rgba(6,10,22,0.58) 68%, rgba(6,10,22,0.88) 84%, rgba(6,10,22,0.97) 100%);">
         </div>
         <!-- Sutil resplandor ámbar central de calidez de bar -->
         <div class="absolute inset-0 z-0 pointer-events-none"
@@ -1947,8 +1993,8 @@
 
             <!-- CTA buttons gemelos (FlowButton afinados) -->
             <div class="w-full flex flex-col items-center justify-center" style="gap: 10px;">
-                <!-- Botón 1: Ver Carta (FlowButton) -->
-                <a href="#carta" class="flow-btn flow-btn--slim bg-[#0B0F19]/40 backdrop-blur-xs">
+                <!-- Botón 1: Ver Carta (FlowButton - Dirige al botón Ver Carta Completa) -->
+                <a href="#target-carta-btn" onclick="scrollToCartaButton(); return false;" class="flow-btn flow-btn--slim bg-[#0B0F19]/40 backdrop-blur-xs">
                     <!-- Flecha izquierda que entra (arr-2) -->
                     <svg class="flow-btn-arr-left" aria-hidden="true" viewBox="0 0 24 24" stroke-width="2"
                         stroke-linecap="round" stroke-linejoin="round">
@@ -2000,20 +2046,25 @@
             </div>
         </div>
 
-        <!-- Subtle scroll indicator -->
-        <div class="absolute left-1/2 -translate-x-1/2 z-10 flex flex-col items-center gap-1 opacity-40"
-            style="bottom: 12px;" aria-hidden="true">
-            <span class="material-symbols-outlined text-white text-lg gentle-bob" aria-hidden="true">expand_more</span>
-        </div>
-
     </section>
 
-    <!-- Separador de Página - Bandera de Bangladesh -->
-    <div class="bd-divider-wrapper" aria-hidden="true">
-        <div class="bd-divider-track">
-            <div class="bd-divider-green-left"></div>
-            <div class="bd-divider-red-sun"></div>
-            <div class="bd-divider-green-right"></div>
+    <!-- Banner Ticker Marquee (entre Inicio y Sobre Nosotros) -->
+    <div class="relative overflow-hidden py-2.5 border-y border-white/15 w-full"
+        style="background: linear-gradient(90deg, #C82333 0%, #E03540 50%, #C82333 100%);">
+        <div
+            class="menu-ticker-track text-white text-[11px] sm:text-xs font-sans font-semibold tracking-[0.2em] uppercase whitespace-nowrap">
+            <span data-i18n="menu_ticker_text" class="inline-block px-4">Palma de Mallorca &nbsp;·&nbsp; Santa Catalina &nbsp;<span
+                    style="color: #FFE08A;">✦</span>&nbsp; Tapas Caseras &nbsp;<span
+                    style="color: #FFE08A;">✦</span>&nbsp; Hamburguesas 100% Vacuno &nbsp;<span
+                    style="color: #FFE08A;">✦</span>&nbsp; Bocadillos Rústicos &nbsp;<span
+                    style="color: #FFE08A;">✦</span>&nbsp; Bar Luna Llena &nbsp;<span
+                    style="color: #FFE08A;">✦</span>&nbsp;</span>
+            <span data-i18n="menu_ticker_text" class="inline-block px-4" aria-hidden="true">Palma de Mallorca &nbsp;·&nbsp; Santa Catalina &nbsp;<span
+                    style="color: #FFE08A;">✦</span>&nbsp; Tapas Caseras &nbsp;<span
+                    style="color: #FFE08A;">✦</span>&nbsp; Hamburguesas 100% Vacuno &nbsp;<span
+                    style="color: #FFE08A;">✦</span>&nbsp; Bocadillos Rústicos &nbsp;<span
+                    style="color: #FFE08A;">✦</span>&nbsp; Bar Luna Llena &nbsp;<span
+                    style="color: #FFE08A;">✦</span>&nbsp;</span>
         </div>
     </div>
 
@@ -2023,7 +2074,7 @@
             <div class="text-center mb-14 md:mb-20">
                 <span data-i18n="story_eyebrow" class="eyebrow block mb-3 text-[#C5A059]">Sobre Nosotros</span>
                 <h2 data-i18n="story_title"
-                    class="font-title-md text-3xl sm:text-4xl md:text-5xl text-white mb-4 font-semibold tracking-tight text-balance">
+                    class="ll-text-effect font-title-md text-3xl sm:text-4xl md:text-5xl text-white mb-4 font-semibold tracking-tight text-balance">
                     Nuestra Historia</h2>
                 <div class="w-14 h-[2px] bg-gradient-to-r from-transparent via-[#C5A059] to-transparent mx-auto mt-3">
                 </div>
@@ -2031,27 +2082,25 @@
             <div class="grid md:grid-cols-2 gap-12 items-center">
                 <div class="space-y-8">
                     <div class="relative">
-                        <span
-                            class="absolute -top-8 -left-6 text-8xl text-[#C5A059]/15 font-boska leading-none select-none">"</span>
                         <p data-i18n="story_quote"
                             class="font-boska text-xl sm:text-2xl md:text-[25px] text-white/95 leading-relaxed relative z-10 font-normal max-w-[55ch] text-balance">
                             En el corazón de Santa Catalina, Bar Luna Llena lleva más de una década siendo un punto de
-                            encuentro para vecinos, visitantes y amantes de la buena gastronomía.
+                            encuentro para vecinos y visitantes.
                         </p>
                     </div>
                     <div
                         class="space-y-5 font-jakarta text-[16px] md:text-[17px] text-[#F4F4F0] leading-[1.8] font-normal max-w-[65ch] mt-6 tracking-[0.01em]">
                         <p data-i18n="story_p1" class="text-pretty">
-                            Nuestra esencia siempre ha sido la misma: ofrecer un ambiente cercano, buena comida y un
-                            lugar donde disfrutar sin prisas.
+                            Durante estos años hemos compartido desayunos, comidas, cenas y muchos buenos momentos
+                            alrededor de la mesa.
                         </p>
                         <p data-i18n="story_p2" class="text-pretty">
-                            Y si hay un rincón especial, es nuestra terraza. Un espacio al aire libre donde empezar el
-                            día con un café, compartir unas tapas o disfrutar de una cena mientras se vive el ambiente
-                            único de Santa Catalina.
+                            Y si hay algo que nos caracteriza, es nuestra terraza. Un lugar para desayunar
+                            tranquilamente, disfrutar de unas tapas o compartir una comida con amigos.
                         </p>
-                        <p data-i18n="story_p3" class="text-pretty">
-                            Más que un restaurante, queremos ser ese lugar al que siempre apetece volver.
+                        <p class="italic text-[23px] sm:text-[26px] leading-relaxed pt-1 tracking-[0.015em] text-pretty"
+                            style="font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 500; color: #D16066;">
+                            “<span data-i18n="story_p3">Un lugar para disfrutar, compartir y volver.</span>”
                         </p>
                     </div>
 
@@ -2489,7 +2538,7 @@
             <div class="text-center mb-14 md:mb-20">
                 <span data-i18n="menu_eyebrow" class="eyebrow block mb-3">Gastronomía</span>
                 <h2 data-i18n="menu_title"
-                    class="font-title-md text-3xl sm:text-4xl md:text-5xl text-white mb-4 font-semibold tracking-tight text-balance">
+                    class="ll-text-effect font-title-md text-3xl sm:text-4xl md:text-5xl text-white mb-4 font-semibold tracking-tight text-balance">
                     Carta Digital</h2>
                 <div class="w-14 h-[2px] bg-gradient-to-r from-transparent via-[#C5A059] to-transparent mx-auto mt-3">
                 </div>
@@ -2500,7 +2549,7 @@
                 <div class="border-b border-white/10 pb-4 mb-8">
                     <h3 data-i18n="menu_subtitle"
                         class="font-title-md text-2xl md:text-3xl text-secondary tracking-tight font-normal text-balance">
-                        Favoritos de la Casa</h3>
+                        Nuestros Platos</h3>
                 </div>
 
                 <!-- CSS Específico para Carrusel Cúbico y Efecto 3D Flip -->
@@ -2510,18 +2559,20 @@
                     }
 
                     .carta-cta-wrap {
-                        margin-top: 4.5rem;
-                        margin-bottom: 0.5rem;
+                        margin-top: 4rem;
+                        margin-bottom: 0.75rem;
                     }
 
                     @media (min-width: 640px) {
                         .carta-cta-wrap {
-                            margin-top: 5.5rem;
+                            margin-top: 5rem;
                         }
                     }
 
                     .dish-swiper-container {
-                        padding: 0 34px;
+                        max-width: 356px;
+                        margin: 0 auto;
+                        padding: 0 44px;
                     }
 
                     .dish-swiper .swiper-slide {
@@ -2531,6 +2582,7 @@
 
                     @media (min-width: 640px) {
                         .dish-swiper-container {
+                            max-width: none;
                             padding: 0 54px;
                         }
                     }
@@ -2540,24 +2592,26 @@
                         top: 50%;
                         transform: translateY(-50%);
                         z-index: 20;
-                        width: 30px;
-                        height: 30px;
+                        width: 34px;
+                        height: 34px;
                         border-radius: 9999px;
                         display: flex;
                         align-items: center;
                         justify-content: center;
-                        background: rgba(11, 16, 30, 0.55);
-                        border: 1px solid rgba(197, 160, 89, 0.35);
-                        color: #C5A059;
+                        background: rgba(11, 16, 30, 0.72);
+                        border: 1.5px solid #C5A059;
+                        color: #EF4444;
                         cursor: pointer;
-                        transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.25s ease, border-color 0.25s ease, color 0.25s ease;
+                        transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.25s ease, border-color 0.25s ease, color 0.25s ease, box-shadow 0.25s ease;
+                        box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
                     }
 
                     .dish-swiper-nav:hover {
-                        background: rgba(197, 160, 89, 0.92);
-                        border-color: #C5A059;
-                        color: #070A14;
+                        background: rgba(197, 160, 89, 0.16);
+                        border-color: #E5C98D;
+                        color: #FF5555;
                         transform: translateY(-50%) scale(1.08);
+                        box-shadow: 0 0 14px rgba(197, 160, 89, 0.35);
                     }
 
                     .dish-swiper-nav:active {
@@ -2578,6 +2632,77 @@
                             height: 40px;
                         }
                     }
+
+                    /* FrameButton (21st.dev) para Ver Carta Completa */
+                    .ll-frame-btn {
+                        position: relative;
+                        display: inline-flex;
+                        overflow: visible;
+                        align-items: center;
+                        justify-content: center;
+                        padding: 0.95rem 2.1rem;
+                        border: 1.5px solid rgba(197, 160, 89, 0.55);
+                        background: #F5F2EB;
+                        color: #0B0F19;
+                        text-transform: uppercase;
+                        letter-spacing: 0.2em;
+                        font-family: 'Work Sans', sans-serif;
+                        font-size: 0.78rem;
+                        font-weight: 600;
+                        text-decoration: none;
+                        cursor: pointer;
+                        user-select: none;
+                        transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease, transform 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+                    }
+
+                    .ll-frame-btn:hover {
+                        background: #FFFFFF;
+                        border-color: #E5C98D;
+                    }
+
+                    .ll-frame-btn:active {
+                        transform: scale(0.985);
+                    }
+
+                    .ll-frame-btn-glow {
+                        position: absolute;
+                        inset: 0;
+                        z-index: -1;
+                        background: rgba(245, 242, 235, 0.9);
+                        filter: blur(22px);
+                        opacity: 0;
+                        transform: scale(0.95);
+                        transition: opacity 0.35s ease, transform 0.35s ease;
+                        pointer-events: none;
+                    }
+
+                    .ll-frame-btn:hover .ll-frame-btn-glow {
+                        opacity: 0.32;
+                        transform: scale(1.1);
+                    }
+
+                    .ll-frame-marker {
+                        position: absolute;
+                        width: 22px;
+                        height: 22px;
+                        color: #C5A059;
+                        pointer-events: none;
+                        transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), color 0.3s ease;
+                    }
+
+                    .ll-frame-btn:hover .ll-frame-marker {
+                        color: #F5F2EB;
+                    }
+
+                    .ll-frame-marker--tl { top: -10px; left: -10px; }
+                    .ll-frame-marker--tr { top: -10px; right: -10px; }
+                    .ll-frame-marker--br { bottom: -10px; right: -10px; }
+                    .ll-frame-marker--bl { bottom: -10px; left: -10px; }
+
+                    .ll-frame-btn:hover .ll-frame-marker--tl { transform: translate(-6px, -6px); }
+                    .ll-frame-btn:hover .ll-frame-marker--tr { transform: translate(6px, -6px); }
+                    .ll-frame-btn:hover .ll-frame-marker--br { transform: translate(6px, 6px); }
+                    .ll-frame-btn:hover .ll-frame-marker--bl { transform: translate(-6px, 6px); }
 
                     .dish-detail-gradient {
                         position: absolute;
@@ -2672,9 +2797,9 @@
                                         <!-- Frente: Foto 100% limpia sin textos + Píldora abajo a la izquierda -->
                                         <div
                                             class="flip-front absolute inset-0 w-full h-full rounded-[28px] lg:rounded-[32px] overflow-hidden border border-white/12 bg-[#121216] transition-transform duration-300 group-hover:scale-[1.015]">
-                                            <img src="./assets/burger.webp?v=20261103c"
+                                            <img src="./assets/burger.webp?v=20261207"
                                                 alt="Hamburguesa casera en Santa Catalina - Bar Luna Llena"
-                                                class="absolute inset-0 w-full h-full object-cover object-[center_12%] transition-transform duration-700 group-hover:scale-105"
+                                                class="absolute inset-0 w-full h-full object-cover object-center transition-transform duration-700 group-hover:scale-105"
                                                 loading="lazy" decoding="async" width="400" height="400">
                                             <!-- Sombra sutil inferior para resaltar la píldora -->
                                             <div class="dish-detail-gradient"></div>
@@ -2696,8 +2821,8 @@
                                                     Burger Luna Llena</h4>
                                                 <p data-i18n="dish_burger_desc"
                                                     class="font-body-md text-white/80 text-xs sm:text-[13px] font-normal leading-relaxed max-w-[34ch]">
-                                                    Jugosa carne doble seleccionada 100% vacuno con queso fundido,
-                                                    lechuga y tomate en pan artesanal. Acompañada de patatas fritas.</p>
+                                                    Jugosa carne de ternera con queso fundido, lechuga y tomate en pan
+                                                    clásico de hamburguesa. Acompañada de patatas fritas y bebida.</p>
                                             </div>
                                             <span data-i18n="dish_hint_back"
                                                 class="text-[#C5A059] text-[9px] font-bold uppercase tracking-[0.24em] mt-auto">Girar
@@ -2718,7 +2843,7 @@
                                         <!-- Frente: Foto limpia + Píldora abajo a la izquierda -->
                                         <div
                                             class="flip-front absolute inset-0 w-full h-full rounded-[28px] lg:rounded-[32px] overflow-hidden border border-white/12 bg-[#121216] transition-transform duration-300 group-hover:scale-[1.015]">
-                                            <img src="./assets/tapas.webp?v=20261103c"
+                                            <img src="./assets/tapas.webp?v=20261207"
                                                 alt="Tapas en Palma de Mallorca - Patatas Bravas de Bar Luna Llena"
                                                 class="absolute inset-0 w-full h-full object-cover object-center transition-transform duration-700 group-hover:scale-105"
                                                 loading="lazy" decoding="async" width="400" height="400">
@@ -2740,9 +2865,8 @@
                                                     Bravas Caseras</h4>
                                                 <p data-i18n="dish_bravas_desc"
                                                     class="font-body-md text-white/80 text-xs sm:text-[13px] font-normal leading-relaxed max-w-[34ch]">
-                                                    Auténticas patatas cortadas a mano, fritas al momento y bañadas en
-                                                    nuestra salsa brava casera secreta con un toque suave de alioli
-                                                    premium.</p>
+                                                    Patatas cortadas a mano y fritas al momento, acompañadas con nuestra
+                                                    salsa brava aparte.</p>
                                             </div>
                                             <span data-i18n="dish_hint_back"
                                                 class="text-[#C5A059] text-[9px] font-bold uppercase tracking-[0.24em] mt-auto">Girar
@@ -2763,7 +2887,7 @@
                                         <!-- Frente: Foto limpia + Píldora abajo a la izquierda -->
                                         <div
                                             class="flip-front absolute inset-0 w-full h-full rounded-[28px] lg:rounded-[32px] overflow-hidden border border-white/12 bg-[#121216] transition-transform duration-300 group-hover:scale-[1.015]">
-                                            <img src="./assets/pepito.webp?v=20261103c"
+                                            <img src="./assets/pepito.webp?v=20261207"
                                                 alt="Pepito de lomo en Palma de Mallorca - Bar Luna Llena"
                                                 class="absolute inset-0 w-full h-full object-cover object-center transition-transform duration-700 group-hover:scale-105"
                                                 loading="lazy" decoding="async" width="400" height="400">
@@ -2785,9 +2909,8 @@
                                                     Pepito Clásico</h4>
                                                 <p data-i18n="dish_pepito_desc"
                                                     class="font-body-md text-white/80 text-xs sm:text-[13px] font-normal leading-relaxed max-w-[34ch]">
-                                                    Lomo tierno a la plancha con pimientos asados seleccionados y queso
-                                                    fundido, servido en pan rústico crujiente recién horneado. El
-                                                    clásico de siempre.</p>
+                                                    Lomo tierno a la plancha servido en pan rústico crujiente. El clásico
+                                                    de siempre.</p>
                                             </div>
                                             <span data-i18n="dish_hint_back"
                                                 class="text-[#C5A059] text-[9px] font-bold uppercase tracking-[0.24em] mt-auto">Girar
@@ -2807,9 +2930,9 @@
                                         class="flip-card-inner absolute inset-0 w-full h-full rounded-[28px] lg:rounded-[32px] shadow-2xl">
                                         <div
                                             class="flip-front absolute inset-0 w-full h-full rounded-[28px] lg:rounded-[32px] overflow-hidden border border-white/12 bg-[#121216] transition-transform duration-300 group-hover:scale-[1.015]">
-                                            <img src="./assets/burger.webp?v=20261103c"
+                                            <img src="./assets/burger.webp?v=20261207"
                                                 alt="Hamburguesa casera en Santa Catalina - Bar Luna Llena"
-                                                class="absolute inset-0 w-full h-full object-cover object-[center_12%] transition-transform duration-700 group-hover:scale-105"
+                                                class="absolute inset-0 w-full h-full object-cover object-center transition-transform duration-700 group-hover:scale-105"
                                                 loading="lazy" decoding="async" width="400" height="400">
                                             <div class="dish-detail-gradient"></div>
                                             <div class="dish-detail-pill-wrap">
@@ -2828,8 +2951,8 @@
                                                     Burger Luna Llena</h4>
                                                 <p data-i18n="dish_burger_desc"
                                                     class="font-body-md text-white/80 text-xs sm:text-[13px] font-normal leading-relaxed max-w-[34ch]">
-                                                    Jugosa carne doble seleccionada 100% vacuno con queso fundido,
-                                                    lechuga y tomate en pan artesanal. Acompañada de patatas fritas.</p>
+                                                    Jugosa carne de ternera con queso fundido, lechuga y tomate en pan
+                                                    clásico de hamburguesa. Acompañada de patatas fritas y bebida.</p>
                                             </div>
                                             <span data-i18n="dish_hint_back"
                                                 class="text-[#C5A059] text-[9px] font-bold uppercase tracking-[0.24em] mt-auto">Girar
@@ -2849,7 +2972,7 @@
                                         class="flip-card-inner absolute inset-0 w-full h-full rounded-[28px] lg:rounded-[32px] shadow-2xl">
                                         <div
                                             class="flip-front absolute inset-0 w-full h-full rounded-[28px] lg:rounded-[32px] overflow-hidden border border-white/12 bg-[#121216] transition-transform duration-300 group-hover:scale-[1.015]">
-                                            <img src="./assets/tapas.webp?v=20261103c"
+                                            <img src="./assets/tapas.webp?v=20261207"
                                                 alt="Tapas en Palma de Mallorca - Patatas Bravas de Bar Luna Llena"
                                                 class="absolute inset-0 w-full h-full object-cover object-center transition-transform duration-700 group-hover:scale-105"
                                                 loading="lazy" decoding="async" width="400" height="400">
@@ -2870,9 +2993,8 @@
                                                     Bravas Caseras</h4>
                                                 <p data-i18n="dish_bravas_desc"
                                                     class="font-body-md text-white/80 text-xs sm:text-[13px] font-normal leading-relaxed max-w-[34ch]">
-                                                    Auténticas patatas cortadas a mano, fritas al momento y bañadas en
-                                                    nuestra salsa brava casera secreta con un toque suave de alioli
-                                                    premium.</p>
+                                                    Patatas cortadas a mano y fritas al momento, acompañadas con nuestra
+                                                    salsa brava aparte.</p>
                                             </div>
                                             <span data-i18n="dish_hint_back"
                                                 class="text-[#C5A059] text-[9px] font-bold uppercase tracking-[0.24em] mt-auto">Girar
@@ -2892,7 +3014,7 @@
                                         class="flip-card-inner absolute inset-0 w-full h-full rounded-[28px] lg:rounded-[32px] shadow-2xl">
                                         <div
                                             class="flip-front absolute inset-0 w-full h-full rounded-[28px] lg:rounded-[32px] overflow-hidden border border-white/12 bg-[#121216] transition-transform duration-300 group-hover:scale-[1.015]">
-                                            <img src="./assets/pepito.webp?v=20261103c"
+                                            <img src="./assets/pepito.webp?v=20261207"
                                                 alt="Pepito de lomo en Palma de Mallorca - Bar Luna Llena"
                                                 class="absolute inset-0 w-full h-full object-cover object-center transition-transform duration-700 group-hover:scale-105"
                                                 loading="lazy" decoding="async" width="400" height="400">
@@ -2913,9 +3035,8 @@
                                                     Pepito Clásico</h4>
                                                 <p data-i18n="dish_pepito_desc"
                                                     class="font-body-md text-white/80 text-xs sm:text-[13px] font-normal leading-relaxed max-w-[34ch]">
-                                                    Lomo tierno a la plancha con pimientos asados seleccionados y queso
-                                                    fundido, servido en pan rústico crujiente recién horneado. El
-                                                    clásico de siempre.</p>
+                                                    Lomo tierno a la plancha servido en pan rústico crujiente. El clásico
+                                                    de siempre.</p>
                                             </div>
                                             <span data-i18n="dish_hint_back"
                                                 class="text-[#C5A059] text-[9px] font-bold uppercase tracking-[0.24em] mt-auto">Girar
@@ -2942,20 +3063,15 @@
                     </button>
                 </div>
                 <div class="carta-cta-wrap text-center pt-2 flex items-center justify-center">
-                    <!-- Botón Principal: Carta Editorial HTML Oficial -->
-                    <div class="relative inline-flex items-center justify-center">
-                        <a href="./carta/" class="liquid-glass-btn pdf-link group">
-                            <!-- Capa de distorsión líquida de fondo -->
-                            <div class="absolute inset-0 -z-10 rounded-full overflow-hidden pointer-events-none"
-                                style="backdrop-filter: url(#container-glass) blur(8px); -webkit-backdrop-filter: blur(8px);">
-                            </div>
-
-                            <!-- Texto del botón -->
-                            <span data-i18n="menu_pdf_btn"
-                                class="pointer-events-none font-bold text-xs sm:text-[13px] tracking-[0.2em] uppercase text-white group-hover:text-white transition-colors duration-300">VER
-                                CARTA COMPLETA</span>
-                        </a>
-                    </div>
+                    <!-- Botón Principal: Carta Editorial HTML Oficial (FrameButton 21st.dev) -->
+                    <a id="target-carta-btn" href="./carta/" class="ll-frame-btn pdf-link group scroll-mt-28">
+                        <span class="ll-frame-btn-glow" aria-hidden="true"></span>
+                        <span data-i18n="menu_pdf_btn" class="pointer-events-none">VER CARTA COMPLETA</span>
+                        <svg class="ll-frame-marker ll-frame-marker--tl" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 16v-8h8" /></svg>
+                        <svg class="ll-frame-marker ll-frame-marker--tr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 16v-8h-8" /></svg>
+                        <svg class="ll-frame-marker ll-frame-marker--br" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 8v8h-8" /></svg>
+                        <svg class="ll-frame-marker ll-frame-marker--bl" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 8v8h8" /></svg>
+                    </a>
                 </div>
 
             </div>
@@ -2975,6 +3091,55 @@
          ========================================================================== -->
     <section class="py-20 md:py-28 px-margin-mobile md:px-margin-desktop bg-[#070A14] relative overflow-hidden"
         id="opiniones">
+        <style>
+            #opiniones .reviews-swiper figure {
+                background: linear-gradient(175deg, #EAE3D5 0%, #DFD7C6 100%) !important;
+                border: 1px solid rgba(197, 160, 89, 0.5) !important;
+                box-shadow: 0 20px 42px -16px rgba(0, 0, 0, 0.55) !important;
+            }
+            #opiniones .reviews-swiper figure:hover {
+                border-color: #C5A059 !important;
+            }
+            #opiniones .reviews-swiper figure blockquote p {
+                color: #231F1B !important;
+            }
+            #opiniones .reviews-swiper figure blockquote svg {
+                color: rgba(158, 115, 34, 0.55) !important;
+            }
+            #opiniones .reviews-swiper figure cite {
+                color: #1A1714 !important;
+            }
+            #opiniones .reviews-swiper figure figcaption {
+                border-top-color: rgba(35, 31, 27, 0.12) !important;
+            }
+            #opiniones .reviews-swiper figure figcaption p,
+            #opiniones .reviews-swiper figure > div:first-of-type > span:not([class*="rounded-full"]) {
+                color: #5C5349 !important;
+            }
+            #opiniones .reviews-swiper figure > div.flex-wrap {
+                background: transparent !important;
+                border: none !important;
+                padding: 2px 0 !important;
+                color: #4A423A !important;
+            }
+            #opiniones .reviews-swiper figure > div.flex-wrap strong {
+                color: #8C6218 !important;
+            }
+            #opiniones .reviews-swiper figure > div.flex-wrap span.text-white\/20 {
+                color: rgba(35, 31, 27, 0.28) !important;
+            }
+            #opiniones .reviews-swiper figure > div:first-of-type > div:first-child {
+                color: #A8791E !important;
+            }
+            #opiniones .reviews-swiper figure span[class*="rounded-full"] {
+                background: rgba(197, 160, 89, 0.18) !important;
+                border-color: rgba(166, 124, 46, 0.35) !important;
+                color: #7A5410 !important;
+            }
+            #opiniones .reviews-swiper figure figcaption > div:first-child {
+                --tw-ring-offset-color: #E3DBCA !important;
+            }
+        </style>
         <!-- Resplandor ambiental de fondo -->
         <div
             class="absolute top-1/4 left-1/2 -translate-x-1/2 w-[600px] h-[300px] bg-[#C5A059]/5 blur-[120px] rounded-full pointer-events-none">
@@ -3006,7 +3171,7 @@
                 </div>
 
                 <h2 data-i18n="reviews_title"
-                    class="font-title-md text-3xl sm:text-4xl md:text-5xl text-white mb-4 font-semibold tracking-tight text-balance">
+                    class="ll-text-effect font-title-md text-3xl sm:text-4xl md:text-5xl text-white mb-4 font-semibold tracking-tight text-balance">
                     ¿Y qué opinan sobre nosotros?</h2>
                 <div class="w-14 h-[2px] bg-gradient-to-r from-transparent via-[#C5A059] to-transparent mx-auto mt-3">
                 </div>
@@ -3606,8 +3771,13 @@
         <style>
             .ll-contact-list {
                 width: 100%;
-                max-width: 420px;
+                max-width: 440px;
                 margin: 0 auto;
+                background: linear-gradient(155deg, #131C32 0%, #0E1526 100%);
+                border: 1px solid rgba(197, 160, 89, 0.24);
+                border-radius: 22px;
+                padding: 8px 22px;
+                box-shadow: 0 20px 44px -16px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.04);
             }
 
             .ll-contact-row {
@@ -3615,7 +3785,11 @@
                 align-items: flex-start;
                 gap: 16px;
                 padding: 18px 0;
-                border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+                border-bottom: 1px solid rgba(197, 160, 89, 0.12);
+            }
+
+            .ll-contact-row .eyebrow {
+                display: block;
             }
 
             .ll-contact-row:last-child {
@@ -3623,33 +3797,37 @@
             }
 
             .ll-contact-icon {
-                width: 40px;
-                height: 40px;
+                width: 42px;
+                height: 42px;
                 border-radius: 9999px;
-                border: 1px solid rgba(197, 160, 89, 0.4);
-                background: rgba(197, 160, 89, 0.1);
+                border: 1.5px solid rgba(197, 160, 89, 0.5);
+                background: rgba(239, 68, 68, 0.09);
                 display: flex;
                 align-items: center;
                 justify-content: center;
                 flex-shrink: 0;
-                transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.3s ease;
+                transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.3s ease, background-color 0.3s ease;
             }
 
             .ll-contact-row:hover .ll-contact-icon {
                 transform: scale(1.05);
-                border-color: #C5A059;
+                border-color: #E5C98D;
+                background: rgba(239, 68, 68, 0.16);
             }
 
             .ll-contact-icon .material-symbols-outlined {
-                color: #C5A059;
+                color: #EF4444;
                 font-size: 20px;
             }
 
             .ll-contact-value {
-                color: rgba(255, 255, 255, 0.9);
-                font-size: 14px;
-                line-height: 1.6;
-                font-weight: 300;
+                font-family: 'EB Garamond', Georgia, serif;
+                font-variant-numeric: lining-nums tabular-nums;
+                color: #F5F2EB;
+                font-size: 17px;
+                line-height: 1.55;
+                font-weight: 400;
+                letter-spacing: 0.01em;
             }
 
             .ll-contact-sep {
@@ -3773,7 +3951,7 @@
                 }
 
                 .ll-contact-value {
-                    font-size: 15.5px;
+                    font-size: 18px;
                 }
 
                 .ll-contact-sep {
@@ -3806,7 +3984,7 @@
                 <div class="text-center mb-12 md:mb-16">
                     <span data-i18n="contact_eyebrow" class="eyebrow block mb-3">Visítanos</span>
                     <h2 data-i18n="contact_title"
-                        class="font-title-md text-3xl sm:text-4xl md:text-5xl text-white mb-4 font-semibold tracking-tight text-balance">
+                        class="ll-text-effect font-title-md text-3xl sm:text-4xl md:text-5xl text-white mb-4 font-semibold tracking-tight text-balance">
                         Contacto</h2>
                     <div
                         class="w-14 h-[2px] bg-gradient-to-r from-transparent via-[#C5A059] to-transparent mx-auto mt-3">
@@ -3864,7 +4042,7 @@
             <div id="reserva-seccion" class="scroll-mt-28 ll-contact-block">
                 <span data-i18n="reserve_eyebrow" class="eyebrow block mb-3">Reservas</span>
                 <h3 data-i18n="reserve_title"
-                    class="font-title-md text-2xl sm:text-3xl text-white font-semibold tracking-tight text-balance">
+                    class="ll-text-effect font-title-md text-2xl sm:text-3xl text-white font-semibold tracking-tight text-balance">
                     Reserva una mesa en Luna Llena</h3>
                 <p data-i18n="reserve_desc" class="font-body-md text-white/65 text-sm leading-relaxed ll-reserve-desc">
                     Confirmación inmediata y cancelación gratuita.</p>
@@ -3882,7 +4060,7 @@
             <div class="ll-contact-block">
                 <span data-i18n="location_eyebrow" class="eyebrow block mb-3">Ubicación</span>
                 <h3 data-i18n="location_title"
-                    class="font-title-md text-2xl sm:text-3xl text-white font-semibold tracking-tight text-balance">
+                    class="ll-text-effect font-title-md text-2xl sm:text-3xl text-white font-semibold tracking-tight text-balance">
                     Dónde estamos</h3>
                 <p data-i18n="location_desc"
                     class="font-body-md text-white/65 text-sm leading-relaxed ll-location-desc">
@@ -4111,7 +4289,7 @@
                 <!-- Columna Izquierda: Intro Editorial -->
                 <div class="faq05-intro">
                     <span data-i18n="faq_eyebrow" class="faq05-eyebrow">FAQ</span>
-                    <h2 data-i18n="faq_title" class="faq05-heading">
+                    <h2 data-i18n="faq_title" class="ll-text-effect faq05-heading">
                         Todo sobre Bar Luna Llena
                     </h2>
                     <p data-i18n="faq_subtitle" class="faq05-desc">
@@ -4122,8 +4300,8 @@
                 <!-- Columna Derecha: Lista de Preguntas Acordeón -->
                 <div class="faq05-list">
                     <div id="faq-accordion-container" class="w-full">
-                        <!-- FAQ 1: Ubicación (abierta por defecto como en FAQ 05) -->
-                        <details open class="group" name="faq-accordion" itemscope itemprop="mainEntity"
+                        <!-- FAQ 1: Ubicación (cerrada por defecto) -->
+                        <details class="group" name="faq-accordion" itemscope itemprop="mainEntity"
                             itemtype="https://schema.org/Question">
                             <summary
                                 class="flex items-center justify-between gap-4 cursor-pointer list-none select-none">
@@ -4730,12 +4908,11 @@
         const isReturnFromLegal = sessionStorage.getItem('return_from_legal') === 'true';
         const isReturnToCarta = sessionStorage.getItem('return_to_carta') === 'true';
 
-        // Solo reiniciar scroll a 0 si es una carga nueva y no un regreso de carta o legal
-        if (!isDirectMenuRequest && !isReturnToCarta && !isReturnFromLegal) {
+        const incomingHash = window.location.hash;
+
+        // Solo reiniciar scroll a 0 si es una carga nueva sin ancla específica y no un regreso de carta o legal
+        if (!isDirectMenuRequest && !isReturnToCarta && !isReturnFromLegal && !incomingHash) {
             window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
-            if (window.location.hash) {
-                history.replaceState(null, null, window.location.pathname + window.location.search);
-            }
         }
 
         // 2. Lógica del Loader y apertura de Carta
@@ -4851,8 +5028,7 @@
                 return;
             }
 
-            // CASO D: Carga normal de la web -> Hero principal y desbloqueo inmediato
-            window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+            // CASO D: Carga normal de la web -> Hero principal o ancla entrante (#reserva-seccion, #carta, etc.)
             if (loader) {
                 loader.style.opacity = '0';
                 loader.style.visibility = 'hidden';
@@ -4860,6 +5036,20 @@
             }
             document.documentElement.classList.remove('scroll-locked');
             document.body.classList.remove('scroll-locked');
+            if (incomingHash === '#reserva-seccion' || incomingHash === '#target-reserva-btn') {
+                setTimeout(() => {
+                    if (typeof scrollToReservationSection === 'function') {
+                        scrollToReservationSection();
+                    }
+                }, 120);
+            } else if (incomingHash && document.querySelector(incomingHash)) {
+                setTimeout(() => {
+                    const targetEl = document.querySelector(incomingHash);
+                    if (targetEl) targetEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }, 120);
+            } else {
+                window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+            }
             if (header && window.scrollY < 80) {
                 header.classList.remove('header-hidden');
                 const logoWrap = header.querySelector('.header-logo-wrap');
@@ -5136,18 +5326,54 @@
             }
         });
 
-        // Cookie Logic — Cumplimiento estricto RGPD / AEPD
-        setTimeout(() => {
-            const hasConsented = localStorage.getItem('cookies_consent') || sessionStorage.getItem('cookies_accepted');
-            if (!hasConsented) {
-                document.getElementById('cookie-banner').classList.add('show');
-            }
-        }, 2000);
+        // Cookie Logic — Cumplimiento estricto RGPD / AEPD con memoria persistente (180 días) y aparición tras salir del Hero
+        const COOKIE_TTL_MS = 180 * 24 * 60 * 60 * 1000;
+
+        function getCookieConsentStatus() {
+            try {
+                const match = document.cookie.split(';').map(c => c.trim()).find(c => c.startsWith('bar_luna_cookies='));
+                if (match) {
+                    const val = match.split('=')[1];
+                    if (val === 'accepted' || val === 'rejected') return val;
+                }
+                const stored = localStorage.getItem('cookies_consent');
+                const storedTs = parseInt(localStorage.getItem('cookies_consent_ts') || '0', 10);
+                if (stored && (!storedTs || (Date.now() - storedTs) < COOKIE_TTL_MS)) {
+                    return stored;
+                }
+            } catch (e) { }
+            return null;
+        }
+
+        function saveCookieConsent(status) {
+            const maxAgeSec = 180 * 24 * 60 * 60;
+            try {
+                document.cookie = `bar_luna_cookies=${status}; max-age=${maxAgeSec}; path=/; SameSite=Lax`;
+                localStorage.setItem('cookies_consent', status);
+                localStorage.setItem('cookies_consent_ts', String(Date.now()));
+                sessionStorage.setItem('cookies_accepted', status === 'accepted' ? 'true' : 'false');
+            } catch (e) { }
+        }
+
+        if (!getCookieConsentStatus()) {
+            let cookieBannerShown = false;
+            const maybeShowCookieBanner = () => {
+                if (cookieBannerShown || getCookieConsentStatus()) return;
+                // Aparece solo cuando el usuario hace scroll hacia la 2.ª o 3.ª sección (nunca sobre el Hero inicial)
+                const threshold = Math.max(420, Math.round(window.innerHeight * 0.85));
+                if (window.scrollY >= threshold) {
+                    cookieBannerShown = true;
+                    const banner = document.getElementById('cookie-banner');
+                    if (banner) banner.classList.add('show');
+                    window.removeEventListener('scroll', maybeShowCookieBanner);
+                }
+            };
+            window.addEventListener('scroll', maybeShowCookieBanner, { passive: true });
+        }
 
         // Aceptar Cookies
         document.getElementById('accept-cookies').addEventListener('click', async () => {
-            localStorage.setItem('cookies_consent', 'accepted');
-            sessionStorage.setItem('cookies_accepted', 'true');
+            saveCookieConsent('accepted');
             document.getElementById('cookie-banner').classList.remove('show');
 
             // Activar herramientas de analítica tras consentimiento expreso
@@ -5179,8 +5405,7 @@
 
         // Rechazar Cookies
         document.getElementById('reject-cookies').addEventListener('click', async () => {
-            localStorage.setItem('cookies_consent', 'rejected');
-            sessionStorage.setItem('cookies_accepted', 'false');
+            saveCookieConsent('rejected');
             document.getElementById('cookie-banner').classList.remove('show');
 
             // Guardar registro de rechazo en Supabase (RGPD)
@@ -5220,31 +5445,32 @@
                 "hero_cap_3": "El cortado de media tarde",
                 "hero_cap_4": "A dos calles de los molinos de Es Jonquet",
                 "hero_btn": "Ver la carta",
+                "menu_tagline_mobile": "Tradición y ambiente en Santa Catalina.",
                 "menu_ticker_text": "Palma de Mallorca &nbsp;·&nbsp; Santa Catalina &nbsp;<span style=\"color: #FFE08A;\">✦</span>&nbsp; Tapas Caseras &nbsp;<span style=\"color: #FFE08A;\">✦</span>&nbsp; Hamburguesas 100% Vacuno &nbsp;<span style=\"color: #FFE08A;\">✦</span>&nbsp; Bocadillos Rústicos &nbsp;<span style=\"color: #FFE08A;\">✦</span>&nbsp; Bar Luna Llena &nbsp;<span style=\"color: #FFE08A;\">✦</span>&nbsp;",
                 "story_eyebrow": "Sobre Nosotros",
                 "story_title": "Nuestra Historia",
-                "story_quote": "En el corazón de Santa Catalina, Bar Luna Llena lleva más de una década siendo un punto de encuentro para vecinos, visitantes y amantes de la buena gastronomía.",
-                "story_p1": "Nuestra esencia siempre ha sido la misma: ofrecer un ambiente cercano, buena comida y un lugar donde disfrutar sin prisas.",
-                "story_p2": "Y si hay un rincón especial, es nuestra terraza. Un espacio al aire libre donde empezar el día con un café, compartir unas tapas o disfrutar de una cena mientras se vive el ambiente único de Santa Catalina.",
-                "story_p3": "Más que un restaurante, queremos ser ese lugar al que siempre apetece volver.",
+                "story_quote": "En el corazón de Santa Catalina, Bar Luna Llena lleva más de una década siendo un punto de encuentro para vecinos y visitantes.",
+                "story_p1": "Durante estos años hemos compartido desayunos, comidas, cenas y muchos buenos momentos alrededor de la mesa.",
+                "story_p2": "Y si hay algo que nos caracteriza, es nuestra terraza. Un lugar para desayunar tranquilamente, disfrutar de unas tapas o compartir una comida con amigos.",
+                "story_p3": "Un lugar para disfrutar, compartir y volver.",
                 "story_icon_coffee": "Café",
                 "story_icon_pet": "Pet Friendly",
                 "story_icon_tapas": "Pet Friendly",
                 "story_icon_terrace": "Terraza",
                 "menu_eyebrow": "Gastronomía",
                 "menu_title": "Carta Digital",
-                "menu_subtitle": "Favoritos de la Casa",
+                "menu_subtitle": "Nuestros Platos",
                 "dish_burger_cat": "Burger 100% Vacuno",
                 "dish_burger_title": "Burger Luna Llena",
                 "dish_hint_front": "Ver detalles",
                 "dish_hint_back": "Volver",
-                "dish_burger_desc": "Jugosa carne doble seleccionada 100% vacuno con queso fundido, lechuga y tomate en pan artesanal. Acompañada de patatas fritas.",
+                "dish_burger_desc": "Jugosa carne de ternera con queso fundido, lechuga y tomate en pan clásico de hamburguesa. Acompañada de patatas fritas y bebida.",
                 "dish_bravas_cat": "Tapas Caseras",
                 "dish_bravas_title": "Bravas Caseras",
-                "dish_bravas_desc": "Auténticas patatas cortadas a mano, fritas al momento y bañadas en nuestra salsa brava casera secreta con un toque suave de alioli premium.",
+                "dish_bravas_desc": "Patatas cortadas a mano y fritas al momento, acompañadas con nuestra salsa brava aparte.",
                 "dish_pepito_cat": "Especialidad Tradicional",
                 "dish_pepito_title": "Pepito Clásico",
-                "dish_pepito_desc": "Lomo tierno a la plancha con pimientos asados seleccionados y queso fundido, servido en pan rústico crujiente recién horneado. El clásico de siempre.",
+                "dish_pepito_desc": "Lomo tierno a la plancha servido en pan rústico crujiente. El clásico de siempre.",
                 "menu_pdf_btn": "VER CARTA COMPLETA",
                 "menu_close": "Cerrar",
                 "menu_back_to_web": "Volver a la Web",
@@ -5424,31 +5650,32 @@
                 "hero_cap_3": "Your mid-afternoon cortado",
                 "hero_cap_4": "Two streets from the Es Jonquet windmills",
                 "hero_btn": "View Menu",
+                "menu_tagline_mobile": "Tradition and atmosphere in Santa Catalina.",
                 "menu_ticker_text": "Palma de Mallorca &nbsp;·&nbsp; Santa Catalina &nbsp;<span style=\"color: #FFE08A;\">✦</span>&nbsp; Homemade Tapas &nbsp;<span style=\"color: #FFE08A;\">✦</span>&nbsp; 100% Beef Burgers &nbsp;<span style=\"color: #FFE08A;\">✦</span>&nbsp; Rustic Sandwiches &nbsp;<span style=\"color: #FFE08A;\">✦</span>&nbsp; Bar Luna Llena &nbsp;<span style=\"color: #FFE08A;\">✦</span>&nbsp;",
                 "story_eyebrow": "About Us",
                 "story_title": "Our Story",
-                "story_quote": "In the heart of Santa Catalina, Bar Luna Llena has been a meeting place for locals, visitors, and good food lovers for over a decade.",
-                "story_p1": "Our essence has always been the same: to offer a warm and welcoming atmosphere, delicious food, and a place to relax and enjoy without rushing.",
-                "story_p2": "And if there is a truly special spot, it’s our terrace: an outdoor space to start your day with fresh coffee, share tapas with friends, or enjoy dinner while taking in the vibrant atmosphere of Santa Catalina.",
-                "story_p3": "More than just a restaurant, we strive to be that place you always look forward to returning to.",
+                "story_quote": "In the heart of Santa Catalina, Bar Luna Llena has been a meeting place for locals and visitors for over a decade.",
+                "story_p1": "Over these years we have shared breakfasts, lunches, dinners, and countless great moments around the table.",
+                "story_p2": "And if there is one thing that defines us, it is our terrace — a place to enjoy a relaxed breakfast, share some tapas, or gather for a meal with friends.",
+                "story_p3": "A place to enjoy, share, and return to.",
                 "story_icon_coffee": "Coffee",
                 "story_icon_pet": "Pet Friendly",
                 "story_icon_tapas": "Homemade Tapas",
                 "story_icon_terrace": "Terrace",
                 "menu_eyebrow": "Gastronomy",
                 "menu_title": "Digital Menu",
-                "menu_subtitle": "House Favourites",
+                "menu_subtitle": "Our Dishes",
                 "dish_burger_cat": "100% Beef Burger",
                 "dish_burger_title": "Luna Llena Burger",
                 "dish_hint_front": "View details",
                 "dish_hint_back": "Flip back",
-                "dish_burger_desc": "Juicy double 100% prime beef patties with melted cheese, crisp lettuce and ripe tomato in an artisan brioche bun. Served with golden fries.",
+                "dish_burger_desc": "Juicy beef patty with melted cheese, lettuce, and tomato in a classic burger bun. Served with fries and a drink.",
                 "dish_bravas_cat": "Homemade Tapas",
                 "dish_bravas_title": "Homemade Patatas Bravas",
-                "dish_bravas_desc": "Authentic hand-cut potatoes, freshly fried to order and coated in our secret homemade brava sauce with a smooth hint of premium aioli.",
+                "dish_bravas_desc": "Hand-cut potatoes fried to order, served with our brava sauce on the side.",
                 "dish_pepito_cat": "Traditional Specialty",
                 "dish_pepito_title": "Classic Pepito",
-                "dish_pepito_desc": "Tender grilled pork loin with roasted peppers and melted cheese, served in warm, crispy freshly baked rustic bread. A timeless Spanish classic.",
+                "dish_pepito_desc": "Tender grilled pork loin served in crispy rustic bread. The timeless classic.",
                 "menu_pdf_btn": "VIEW FULL MENU",
                 "menu_close": "Close",
                 "menu_back_to_web": "Back to Website",
@@ -5628,31 +5855,32 @@
                 "hero_cap_3": "Der Cortado am Nachmittag",
                 "hero_cap_4": "Zwei Straßen von den Mühlen von Es Jonquet",
                 "hero_btn": "Speisekarte ansehen",
+                "menu_tagline_mobile": "Tradition und Atmosphäre in Santa Catalina.",
                 "menu_ticker_text": "Palma de Mallorca &nbsp;·&nbsp; Santa Catalina &nbsp;<span style=\"color: #FFE08A;\">✦</span>&nbsp; Hausgemachte Tapas &nbsp;<span style=\"color: #FFE08A;\">✦</span>&nbsp; 100% Rindfleisch-Burger &nbsp;<span style=\"color: #FFE08A;\">✦</span>&nbsp; Rustikale Baguettes &nbsp;<span style=\"color: #FFE08A;\">✦</span>&nbsp; Bar Luna Llena &nbsp;<span style=\"color: #FFE08A;\">✦</span>&nbsp;",
                 "story_eyebrow": "Über Uns",
                 "story_title": "Unsere Geschichte",
-                "story_quote": "Im Herzen von Santa Catalina ist die Bar Luna Llena seit über einem Jahrzehnt ein beliebter Treffpunkt für Nachbarn, Entdecker und Liebhaber authentischer Gastronomie.",
-                "story_p1": "Unsere Philosophie war schon immer dieselbe: herzliche Gastfreundschaft, ehrliches Essen und ein gemütlicher Ort zum Verweilen ohne Eile.",
-                "story_p2": "Unser ganz besonderer Ort ist die sonnige Terrasse: perfekt, um mit einem aromatischen Kaffee in den Tag zu starten, Tapas zu teilen oder das lebendige Treiben von Santa Catalina bei einem Abendessen zu genießen.",
-                "story_p3": "Mehr als nur eine Bar – wir möchten der Ort sein, an den man immer wieder gerne zurückkehrt.",
+                "story_quote": "Im Herzen von Santa Catalina ist die Bar Luna Llena seit über einem Jahrzehnt ein beliebter Treffpunkt für Nachbarn und Besucher.",
+                "story_p1": "In diesen Jahren haben wir Frühstück, Mittag- und Abendessen sowie viele schöne Momente rund um den Tisch geteilt.",
+                "story_p2": "Und wenn uns etwas besonders auszeichnet, dann ist es unsere Terrasse – ein Ort für ein entspanntes Frühstück, leckere Tapas oder ein gemeinsames Essen mit Freunden.",
+                "story_p3": "Ein Ort zum Genießen, Teilen und Wiederkommen.",
                 "story_icon_coffee": "Kaffee",
                 "story_icon_pet": "Hunde willkommen",
                 "story_icon_tapas": "Tapas & Snacks",
                 "story_icon_terrace": "Terrasse",
                 "menu_eyebrow": "Gastronomie",
                 "menu_title": "Digitale Speisekarte",
-                "menu_subtitle": "Favoriten des Hauses",
+                "menu_subtitle": "Unsere Gerichte",
                 "dish_burger_cat": "100% Rindfleisch",
                 "dish_burger_title": "Burger Luna Llena",
                 "dish_hint_front": "Details ansehen",
                 "dish_hint_back": "Zurück",
-                "dish_burger_desc": "Saftiges Doppel-Patty aus 100% Rindfleisch mit geschmolzenem Käse, frischem Salat und Tomate im handwerklichen Brötchen. Serviert mit knusprigen Pommes.",
+                "dish_burger_desc": "Saftiges Rindfleisch-Patty mit geschmolzenem Käse, Salat und Tomate im klassischen Burger-Brötchen. Serviert mit Pommes frites und Getränk.",
                 "dish_bravas_cat": "Hausgemachte Tapas",
                 "dish_bravas_title": "Hausgemachte Bravas",
-                "dish_bravas_desc": "Echte handgeschnittene Kartoffeln, frisch frittiert mit unserer geheimen hausgemachten Salsa Brava und samtigem Premium-Aioli.",
+                "dish_bravas_desc": "Handgeschnittene, frisch frittierte Kartoffeln, serviert mit unserer Brava-Sauce extra.",
                 "dish_pepito_cat": "Traditionelle Spezialität",
                 "dish_pepito_title": "Pepito Clásico",
-                "dish_pepito_desc": "Zartes Schweinefilet vom Grill mit gerösteter Paprika und geschmolzenem Käse im knusprigen Landbrot. Der mallorquinische Klassiker.",
+                "dish_pepito_desc": "Zarte gegrillte Schweinelende im knusprigen rustikalen Brot. Der zeitlose Klassiker.",
                 "menu_pdf_btn": "KOMPLETTE KARTE ANSEHEN",
                 "menu_close": "Schließen",
                 "menu_back_to_web": "Zurück zur Website",
@@ -5902,7 +6130,70 @@
             if (typeof window.updateHeroCaption === 'function') {
                 window.updateHeroCaption();
             }
+
+            // Re-aplicar segmentos TextEffect tras actualizar traducciones
+            if (typeof window.prepareTextEffects === 'function') {
+                window.prepareTextEffects();
+            }
         }
+
+        // TextEffect (Blur + Slide por palabra, activado 1 sola vez al hacer scroll)
+        (function initSectionTitleTextEffect() {
+            let teObserver = null;
+
+            function splitElementWords(el) {
+                const rawText = (el.getAttribute('aria-label') && el.querySelector('.ll-te-word'))
+                    ? el.textContent
+                    : el.textContent;
+                const clean = rawText.replace(/\s+/g, ' ').trim();
+                if (!clean) return;
+                el.setAttribute('aria-label', clean);
+                const words = clean.split(' ');
+                el.innerHTML = words.map((word, idx) => {
+                    const space = idx < words.length - 1 ? ' ' : '';
+                    return `<span class="ll-te-word" aria-hidden="true" style="transition-delay: ${idx * 85}ms;">${word}${space}</span>`;
+                }).join('');
+                if (el.dataset.teAnimated === 'true') {
+                    el.classList.add('is-revealed');
+                }
+            }
+
+            window.prepareTextEffects = function prepareTextEffects() {
+                const targets = document.querySelectorAll('.ll-text-effect');
+                if (!targets.length) return;
+
+                if (!teObserver && 'IntersectionObserver' in window) {
+                    teObserver = new IntersectionObserver((entries) => {
+                        entries.forEach(entry => {
+                            if (entry.isIntersecting) {
+                                const el = entry.target;
+                                el.dataset.teAnimated = 'true';
+                                el.classList.add('is-revealed');
+                                teObserver.unobserve(el);
+                            }
+                        });
+                    }, { threshold: 0.2, rootMargin: '0px 0px -6% 0px' });
+                }
+
+                targets.forEach(el => {
+                    splitElementWords(el);
+                    if (el.dataset.teAnimated !== 'true') {
+                        if (teObserver) {
+                            teObserver.observe(el);
+                        } else {
+                            el.dataset.teAnimated = 'true';
+                            el.classList.add('is-revealed');
+                        }
+                    }
+                });
+            };
+
+            if (document.readyState === 'loading') {
+                document.addEventListener('DOMContentLoaded', window.prepareTextEffects);
+            } else {
+                window.prepareTextEffects();
+            }
+        })();
 
         function openLegal(type) {
             const menuModal = document.getElementById('menu-viewer-modal');
@@ -5953,8 +6244,8 @@
 
                 if (!contentError && contentData) {
                     contentData.forEach(item => {
-                        // Proteger hero_btn de sobreescrituras no deseadas de la base de datos
-                        if (item.key === 'hero_btn') return;
+                        // Proteger claves de UI actualizadas de sobreescrituras antiguas de la base de datos
+                        if (['hero_btn', 'menu_subtitle', 'story_quote', 'story_p1', 'story_p2', 'story_p3'].includes(item.key)) return;
 
                         if (translations.es[item.key] !== undefined) {
                             translations.es[item.key] = item.value_es;
@@ -5981,6 +6272,7 @@
 
                         if (translations.es[titleKey] !== undefined) translations.es[titleKey] = dish.title_es;
                         if (translations.en[titleKey] !== undefined) translations.en[titleKey] = dish.title_en;
+                        if (['burger', 'bravas', 'pepito'].includes(dish.key)) return;
                         if (translations.es[descKey] !== undefined) translations.es[descKey] = dish.description_es;
                         if (translations.en[descKey] !== undefined) translations.en[descKey] = dish.description_en;
 
@@ -6032,6 +6324,7 @@
         }
     </script>
 
+    <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js"></script>
     <script defer src="./assets/swiper-bundle.min.js"></script>
     <script>
         let lastScrollY = window.scrollY;
@@ -6066,36 +6359,65 @@
 
         const mobileMenuBtn = document.getElementById('mobile-menu-btn');
         const mobileMenu = document.getElementById('mobile-menu');
-        const menuIconOpen = document.getElementById('mobile-menu-icon-open');
-        const menuIconClose = document.getElementById('mobile-menu-icon-close');
         let isMenuOpen = false;
         let savedMenuScrollY = 0;
+        let menuTimeline = null;
+
+        function openMobileMenu() {
+            if (!mobileMenu || isMenuOpen) return;
+            isMenuOpen = true;
+            savedMenuScrollY = window.scrollY;
+            mobileMenu.classList.add('menu-active');
+            mobileMenu.removeAttribute('inert');
+            if (mobileMenuBtn) {
+                mobileMenuBtn.setAttribute('aria-expanded', 'true');
+                mobileMenuBtn.setAttribute('aria-label', 'Cerrar menú');
+            }
+
+            document.documentElement.classList.add('scroll-locked', 'overflow-hidden');
+            document.body.classList.add('scroll-locked', 'overflow-hidden');
+            document.body.style.position = 'fixed';
+            document.body.style.top = `-${savedMenuScrollY}px`;
+            document.body.style.left = '0';
+            document.body.style.right = '0';
+            document.body.style.width = '100%';
+            document.body.style.touchAction = 'none';
+
+            const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            const links = mobileMenu.querySelectorAll('.hpx-anim-link');
+            const actions = mobileMenu.querySelector('.hpx-anim-actions');
+            const socials = mobileMenu.querySelectorAll('.hpx-anim-social');
+            const loc = mobileMenu.querySelector('.hpx-anim-location');
+
+            if (typeof gsap !== 'undefined' && !reduced) {
+                if (menuTimeline) menuTimeline.kill();
+                gsap.killTweensOf([mobileMenu, ...links, actions, ...socials, loc]);
+                gsap.set(mobileMenu, { clipPath: 'polygon(100% 0%, 100% 0%, 100% 100%, 100% 100%)' });
+                gsap.set(links, { y: 28, opacity: 0 });
+                gsap.set(actions, { y: 18, opacity: 0 });
+                gsap.set([...socials, loc], { y: 12, opacity: 0 });
+
+                menuTimeline = gsap.timeline();
+                menuTimeline
+                    .to(mobileMenu, {
+                        clipPath: 'polygon(0% 0%, 100% 0%, 100% 100%, 0% 100%)',
+                        duration: 0.58,
+                        ease: 'power4.inOut'
+                    })
+                    .to(links, { y: 0, opacity: 1, duration: 0.42, stagger: 0.055, ease: 'power3.out' }, '-=0.28')
+                    .to(actions, { y: 0, opacity: 1, duration: 0.35, ease: 'power2.out' }, '-=0.25')
+                    .to([...socials, loc], { y: 0, opacity: 1, duration: 0.32, stagger: 0.04, ease: 'power2.out' }, '-=0.24');
+            } else {
+                mobileMenu.style.clipPath = 'polygon(0% 0%, 100% 0%, 100% 100%, 0% 100%)';
+            }
+        }
 
         if (mobileMenuBtn) {
             mobileMenuBtn.addEventListener('click', () => {
-                isMenuOpen = !isMenuOpen;
                 if (isMenuOpen) {
-                    savedMenuScrollY = window.scrollY;
-                    mobileMenu.classList.add('menu-active');
-                    mobileMenu.removeAttribute('inert');
-                    mobileMenuBtn.setAttribute('aria-expanded', 'true');
-                    if (menuIconOpen) menuIconOpen.classList.add('is-open');
-                    if (menuIconClose) {
-                        menuIconClose.classList.remove('is-open');
-                        requestAnimationFrame(() => {
-                            requestAnimationFrame(() => menuIconClose.classList.add('is-open'));
-                        });
-                    }
-                    document.documentElement.classList.add('scroll-locked', 'overflow-hidden');
-                    document.body.classList.add('scroll-locked', 'overflow-hidden');
-                    document.body.style.position = 'fixed';
-                    document.body.style.top = `-${savedMenuScrollY}px`;
-                    document.body.style.left = '0';
-                    document.body.style.right = '0';
-                    document.body.style.width = '100%';
-                    document.body.style.touchAction = 'none';
-                } else {
                     closeMobileMenu();
+                } else {
+                    openMobileMenu();
                 }
             });
         }
@@ -6106,9 +6428,23 @@
             if (mobileMenu) {
                 mobileMenu.classList.remove('menu-active');
                 mobileMenu.setAttribute('inert', '');
-                if (mobileMenuBtn) mobileMenuBtn.setAttribute('aria-expanded', 'false');
-                if (menuIconOpen) menuIconOpen.classList.remove('is-open');
-                if (menuIconClose) menuIconClose.classList.remove('is-open');
+                if (mobileMenuBtn) {
+                    mobileMenuBtn.setAttribute('aria-expanded', 'false');
+                    mobileMenuBtn.setAttribute('aria-label', 'Abrir menú');
+                }
+
+                const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+                if (typeof gsap !== 'undefined' && !reduced && wasOpen) {
+                    if (menuTimeline) menuTimeline.kill();
+                    gsap.to(mobileMenu, {
+                        clipPath: 'polygon(100% 0%, 100% 0%, 100% 100%, 100% 100%)',
+                        duration: 0.55,
+                        ease: 'power4.inOut'
+                    });
+                } else {
+                    mobileMenu.style.clipPath = 'polygon(100% 0%, 100% 0%, 100% 100%, 100% 100%)';
+                }
+
                 document.documentElement.classList.remove('scroll-locked', 'overflow-hidden');
                 document.body.classList.remove('scroll-locked', 'overflow-hidden');
                 document.body.style.position = '';
@@ -6151,9 +6487,11 @@
                         closeMobileMenu();
                     }
 
-                    const headerHeight = window.innerWidth >= 768 ? 80 : 64;
-                    const targetPos = target.getBoundingClientRect().top + window.pageYOffset;
-                    const finalPos = href === '#inicio' ? 0 : Math.max(0, targetPos - headerHeight + 5);
+                    const headerHeight = window.innerWidth >= 1024 ? 80 : (window.innerWidth >= 640 ? 64 : 56);
+                    const prevEl = target.previousElementSibling;
+                    const anchorTarget = (href !== '#inicio' && prevEl && prevEl.classList.contains('bd-divider-wrapper')) ? prevEl : target;
+                    const targetPos = anchorTarget.getBoundingClientRect().top + window.pageYOffset;
+                    const finalPos = href === '#inicio' ? 0 : Math.max(0, targetPos - headerHeight);
 
                     setTimeout(() => {
                         window.scrollTo({
@@ -6164,6 +6502,23 @@
                 }
             });
         });
+
+        // Dirige suavemente el botón Ver la carta del Hero al botón Ver Carta Completa
+        function scrollToCartaButton() {
+            if (typeof closeMobileMenu === 'function') {
+                closeMobileMenu();
+            }
+            const target = document.getElementById('target-carta-btn') || document.getElementById('carta');
+            if (target) {
+                target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                target.classList.remove('pulse-highlight');
+                void target.offsetWidth;
+                target.classList.add('pulse-highlight');
+                setTimeout(() => {
+                    target.classList.remove('pulse-highlight');
+                }, 1800);
+            }
+        }
 
         // Dirige suavemente todos los botones de Reserva al botón de Bavoli en la sección Dónde estamos
         function scrollToReservationSection() {
@@ -6362,8 +6717,8 @@
             // Inicialización del Carrusel Swiper Infinito de Platos Destacados
             if (document.querySelector('.dish-swiper')) {
                 const dishSwiper = new Swiper('.dish-swiper', {
-                    slidesPerView: 2,
-                    spaceBetween: 12,
+                    slidesPerView: 1,
+                    spaceBetween: 16,
                     loop: true,
                     grabCursor: true,
                     speed: 650,
