@@ -148,3 +148,6 @@ mcp_config.json
 .env.*
 !.env.example
 test-results/
+
+# Originales pesados de carta impresa (>25 MiB, límite Cloudflare Pages)
+media-original/carta-pdf/*.pdf
