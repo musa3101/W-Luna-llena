@@ -1,45 +1,61 @@
-# Última Sesión - Bar Luna Llena 16 (7 dic 2026)
+# Última Sesión - Bar Luna Llena 16 (13 dic 2026)
 
-## Qué se ha hecho hoy (noche)
+## Qué se ha hecho hoy
 
-### 1. Subida de cambios pendientes a `dev`
-- Subidos a `origin/dev` (`c900038`) los 13 archivos pendientes de la sesión anterior (`carta/menu-nuevo.md`, `fotos de hero/`, `logos/`, `scripts/` y `docs/`).
+### 1. Organización limpia del repositorio (sin pérdidas ni roturas)
+- Agrupados los originales de medios en `media-original/` (`fotos de hero/` → `media-original/hero/`, `logos/` → `media-original/logos/`).
+- Centralizados los scripts en `scripts/` (`server.py` y `setup.sh`, con rutas internas actualizadas).
+- Movido el borrador `carta/menu-nuevo.md` a `docs/menu-nuevo.md`.
+- Agrupadas las utilidades antiguas (`setup-musa/`, `skills/`, `.gitlab-ci.yml`) en `_tools/`.
 
-### 2. Pulido Integral en iPhone / Safari y Desktop (`index.html`, `carta/index.html`, `legal.html`, `legal/index.html`)
-- **Hero & Móvil (`index.html`):** eliminada la flecha inferior (`expand_more`), ajustada la altura (`calc(100lvh + 56px)` en móvil) para que el primer separador no asome detrás de Safari, subidos los botones por encima de la barra flotante y configurado `viewport-fit=cover` + `theme-color` (`#0F1B38`). El botón **«Ver la carta»** del Hero ahora centra el botón **«VER CARTA COMPLETA»**.
-- **Menú Móvil Nuevo (21st.dev *Immersive Full Screen Navigation*):** apertura `clip-path` de derecha a izquierda con **GSAP**, nuevo icono de 3 barras → `✕`, 4 secciones en `Young Serif`, selector `ES / EN` + **«Reservar Mesa»**, redes a la izquierda y *«Santa Catalina, Palma»* a la derecha (sin fotos ni banner ticker dentro).
-- **Banner Rojo Ticker & Separadores BD:** el banner rojo ticker se movió entre **Inicio** y **Sobre Nosotros**; los separadores de las demás secciones pasaron a ser una **línea continua** homenaje a la bandera de Bangladesh (verde + núcleo rojo integrado).
-- **Sobre Nosotros (`#origen`):** nuevo texto real en `ES / EN / DE` (blindado frente a Supabase), quitadas las comillas grandes superiores y añadido el eslogan *«Un lugar para disfrutar, compartir y volver.»* en **Cormorant Garamond Italic** rojo apagado (`#D16066`).
-- **Animación de Títulos (`TextEffect` 21st.dev):** efecto *Blur + Slide* por palabra (`0.85s`, `85ms` entre palabras) en los **7 títulos de sección**, activándose **1 sola vez por carga** al hacer scroll.
-- **Carta Digital (`#carta`):** subtítulo **«Nuestros Platos»**, **1 sola foto** en móvil, flechas en rojo con borde oro, botón **`FrameButton`** (21st.dev), descripciones reales (sin ingredientes inventados) y **3 nuevas fotos WebP** (`burger.webp`, `tapas.webp`, `pepito.webp`).
-- **Reseñas (`#opiniones`):** tarjetas en **crema/arena apagado** (`#EAE3D5 → #DFD7C6`) con texto oscuro y sin píldora en `Comida | Servicio | Ambiente`.
-- **Contacto (`#ubicacion`) & FAQ (`#faq`):** teléfono debajo de `TELÉFONO`, textos en `EB Garamond`, iconos rojo/oro, tarjeta azul Prusia (`#131C32 → #0E1526`) y todas las **FAQ cerradas por defecto**.
-- **Cookies:** aparecen solo al hacer **scroll** hacia la 2.ª/3.ª sección y guardan memoria real de **180 días** (`bar_luna_cookies` + `localStorage`).
-- **Carta Completa (`carta/index.html`):** guía de alérgenos 100% informativa (sin *«Mostrar todos»* ni filtros), mini-sección separada de **Reservar Mesa** con enlace directo a Contacto, añadido el wordmark punteado **«Luna llena 🌛»** (`assets/halftone-footer.js`) y eliminada la franja blanca inferior en Safari iOS.
-- **Páginas Legales (`legal.html` y `legal/index.html`):** eliminado `ES | EN` del header, botón atrás rojo/oro, sin textos de relleno ni píldoras de filtro, y actualizado al **footer oficial completo con «Luna llena 🌛»**.
+### 2. Nuevo Visor Full-Responsive de la Carta Impresa 2026 (`/carta-pdf/`)
+- Conservados los 2 PDFs originales de 32 MB en local dentro de `media-original/carta-pdf/` (ignorados en `.gitignore` para respetar el límite de 25 MiB de Cloudflare Pages).
+- Renderizadas las **3 páginas A4** en `ES` y `EN` a WebP Retina (`1680×2378 px`, ~1 MB/página) en `assets/carta-pdf/carta-{es|en}-{1|2|3}.webp`.
+- Creada la página dedicada `carta-pdf/index.html` (`noindex, follow`): header fijo con logo + «Bar Luna Llena» y selector `ES / EN`, scroll vertical continuo de las 3 páginas con *pinch-to-zoom* nativo, botón **«Volver a la web»** y footer oficial completo con wordmark interactivo **«Luna llena 🌛»**.
+- **Portada (`index.html`):** el botón **«Ver la carta»** del Hero abre `./carta-pdf/` en nueva pestaña (sincronizado con el idioma activo); **Nuestros Platos** (`VER CARTA COMPLETA` → `/carta/`) queda 100 % limpio.
+- **Carta HTML (`carta/index.html`):** añadido mini-botón discreto **`Ver carta en PDF ↗`** debajo del aviso de alérgenos (traducido en `ES / EN / DE`).
+- **Limpieza legacy:** eliminados `assets/carta-es.pdf`, `assets/menu-{es|en}-{1|2}.webp`, el modal oculto `#menu-viewer-modal` de `index.html` y la redirección obsoleta `/assets/carta-es.pdf` en `_redirects` y `scripts/server.py`.
+
+### 3. Efecto de Nieve Estacional en el Footer («Luna llena 🌛»)
+- Integrados copos de nieve hexagonales cayendo y acumulación de nieve (`snowDrift`) sobre el mismo `<canvas>` del halftone en `assets/halftone-footer.js` y en el motor inline de `index.html` (sin tocar el wordmark, la luna ni la física actual).
+- **Activación automática por temporada:** activo del **1 de noviembre al último día de febrero** (`nov–feb`), y desactivado automáticamente de marzo a octubre (`0` consumo extra). Soporta `?snow=1` / `?snow=0` en URL para pruebas. Respeta `prefers-reduced-motion` e `IntersectionObserver`.
+
+### 4. Pulido del Menú Móvil (`index.html`)
+- Botón **`Reservar Mesa`** centrado encima de la línea divisoria inferior (`pb-6`).
+- Reemplazados los iconos de redes sociales del pie del menú móvil por el selector **`ES / EN`** en tonos suaves de bandera (`#D4B45A` / `#C85A5E` para ES; `#6B8FC7` / `#C85A5E` para EN) con rayita dorada activa, junto a *Santa Catalina, Palma* a la derecha.
+- Icono **`✕`** de cierre en rojo (`#E03E44`) y línea blanca fina bajo el header cuando el menú móvil está abierto.
 
 ---
 
 ## Mini-merges a Producción (`main` / Cloudflare Pages)
-- `2026-12-07T21:22:27 | feat: mobile UX polish, immersive nav, menu & legal updates | index.html carta/index.html legal.html legal/index.html assets/halftone-footer.js assets/burger.webp assets/pepito.webp assets/tapas.webp | push=1` (`1af3b2f` en `main`, `56fb3c1` en `dev`).
+- `2026-12-13T20:42:27 | merge: dev -> main (2026 PDF menu viewer, seasonal footer snow, repo cleanup) | all | push=1` (`ee8f683` en `main`, `bf1730f` en `dev`).
+- `2026-12-13T21:19:37 | style: polish mobile menu footer, muted flag langs, red close icon and header divider | index.html | push=1` (`ed9bdb1` en `main`, `0a7ff0e` en `dev`).
+
+---
+
+## Archivos modificados
+- **Nuevos:** `carta-pdf/index.html`, `assets/carta-pdf/carta-{es|en}-{1|2|3}.webp`
+- **Modificados:** `index.html`, `carta/index.html`, `assets/halftone-footer.js`, `_redirects`, `.gitignore`, `scripts/server.py`, `scripts/setup.sh`
+- **Eliminados:** `assets/carta-es.pdf`, `assets/menu-{es|en}-{1|2}.webp`
+- **Reorganizados:** `media-original/`, `scripts/`, `docs/menu-nuevo.md`, `_tools/`
 
 ---
 
 ## Problemas solucionados
-1. **Sobreescrituras antiguas desde Supabase:** blindadas las claves `menu_subtitle`, `story_quote`, `story_p1..p3` y las descripciones de los 3 platos en `loadSupabaseContent()`.
-2. **Enlace «Reservar mesa» desde `/carta/`:** corregido el borrado del `#hash` en `index.html` al cargar para que aterrice centrado en el botón de Contacto.
-3. **Franja blanca inferior en `/carta/` (iPhone Safari):** movido `--paper` al contenedor `.carta-page` y fijado `html, body` en `#050608`.
-4. **Limpieza:** eliminada la carpeta temporal de referencias `refe/`.
+1. **Límite de 25 MiB de Cloudflare Pages:** los PDFs originales de 32 MB se conservaron en local (`media-original/carta-pdf/`, ignorados por Git) y se sirvieron páginas Retina WebP de ~1 MB para carga instantánea y compatibilidad total en iPhone/Safari.
+2. **Wordmark halftone en `/carta-pdf/`:** detectado en QA y corregida la inicialización `window.createHalftoneInstance(...)` para que «Luna llena 🌛» y la nieve se dibujen correctamente.
+3. **Espaciado del botón móvil:** sustituido `pb-5` (no presente en `tailwind.min.css`) por `pb-6` para mantener 24px limpios sobre la línea divisoria.
 
 ---
 
 ## Qué queda pendiente
 - Conectar `https://barlunallena.pages.dev/carta` en el **Perfil de Empresa de Google Maps** e imprimir los nuevos códigos QR físicos de mesa.
 - Valorar compra de **dominio propio** (`barlunallena.com` / `barlunallena.es`).
+- Comprobar indexación en **Google Search Console** y pasar **PageSpeed Insights** en producción.
 
 ---
 
 ## Qué se recomienda hacer en la próxima sesión
-1. Comprobar la web ya desplegada en producción (`https://barlunallena.pages.dev/`) desde el iPhone y en **PageSpeed Insights**.
-2. Revisar en **Google Search Console** la indexación de `/` y `/carta/`.
-3. Si se compra dominio propio, configurarlo en Cloudflare Pages con redirección `301` desde `pages.dev`.
+1. Verificar en producción (`https://barlunallena.pages.dev/`) desde el iPhone: el botón «Ver la carta» del Hero → `/carta-pdf/`, el nuevo menú móvil y la nieve en el footer.
+2. Pasar **PageSpeed Insights** sobre la URL de producción y revisar **Google Search Console**.
+3. Conectar `/carta` en Google Maps y, si decides comprar dominio propio, configurarlo en Cloudflare Pages con redirección `301`.
