@@ -433,6 +433,10 @@
             pointer-events: auto;
         }
 
+        #main-header.mobile-menu-open {
+            border-bottom: 1px solid rgba(255, 255, 255, 0.16) !important;
+        }
+
         /* Icono Hamburguesa 3 barras -> X animado de la plantilla */
         .hpx-burger-bar {
             display: block;
@@ -446,7 +450,7 @@
 
         #mobile-menu-btn[aria-expanded="true"] .hpx-burger-bar--1 {
             transform: translateY(7px) rotate(45deg);
-            background-color: #FFFFFF;
+            background-color: #E03E44;
         }
 
         #mobile-menu-btn[aria-expanded="true"] .hpx-burger-bar--2 {
@@ -456,7 +460,7 @@
 
         #mobile-menu-btn[aria-expanded="true"] .hpx-burger-bar--3 {
             transform: translateY(-7px) rotate(-45deg);
-            background-color: #FFFFFF;
+            background-color: #E03E44;
         }
 
         .hpx-nav-link {
@@ -1877,20 +1881,8 @@
             </div>
         </div>
 
-        <!-- 3. Bloque de Acción: Idioma ES / EN + Botón Reservar Mesa -->
-        <div class="hpx-anim-actions flex flex-col items-start gap-5 pb-6 border-b border-white/10">
-            <div class="flex items-center gap-3 text-[13px] tracking-[0.25em] uppercase font-semibold">
-                <button onclick="setLanguage('es')" id="lang-pill-es-mobile"
-                    class="cursor-pointer transition-all px-1.5 py-1 border-b-2 border-[#C5A059] text-[#C5A059]">
-                    ES
-                </button>
-                <span class="text-white/25 select-none">/</span>
-                <button onclick="setLanguage('en')" id="lang-pill-en-mobile"
-                    class="cursor-pointer transition-all px-1.5 py-1 border-b-2 border-transparent text-white/60 hover:text-white/95">
-                    EN
-                </button>
-            </div>
-
+        <!-- 3. Bloque de Acción: Botón Reservar Mesa centrado -->
+        <div class="hpx-anim-actions flex justify-center pb-6 border-b border-white/10">
             <button onclick="scrollToReservationSection()" class="flow-btn flow-btn--slim">
                 <svg class="flow-btn-arr-left" aria-hidden="true" viewBox="0 0 24 24" stroke-width="2"
                     stroke-linecap="round" stroke-linejoin="round">
@@ -1907,30 +1899,18 @@
             </button>
         </div>
 
-        <!-- 4. Pie Inferior: Redes Sociales (Izquierda) + Santa Catalina, Palma (Derecha) -->
-        <div class="flex items-center justify-between pt-4">
-            <div class="flex items-center gap-5">
-                <a href="https://maps.app.goo.gl/Wvg1TphkJxpHRdtUA?g_st=ic" target="_blank" rel="noopener noreferrer"
-                    aria-label="Google Maps" class="hpx-anim-social text-white/75 hover:text-[#C5A059] transition-colors">
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                        <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
-                        <circle cx="12" cy="10" r="3"></circle>
-                    </svg>
-                </a>
-                <a href="#" onclick="return false;" aria-label="Instagram"
-                    class="hpx-anim-social text-white/75 hover:text-[#C5A059] transition-colors">
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                        <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
-                        <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
-                        <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
-                    </svg>
-                </a>
-                <a href="#" onclick="return false;" aria-label="Facebook"
-                    class="hpx-anim-social text-white/75 hover:text-[#C5A059] transition-colors">
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                        <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path>
-                    </svg>
-                </a>
+        <!-- 4. Pie Inferior: Selector Idioma ES / EN (Izquierda) + Santa Catalina, Palma (Derecha) -->
+        <div class="flex items-center justify-between gap-4 pt-4">
+            <div class="hpx-anim-social flex items-center gap-2.5 text-[12px] tracking-[0.22em] uppercase font-semibold">
+                <button onclick="setLanguage('es')" id="lang-pill-es-mobile" aria-label="Español"
+                    class="cursor-pointer transition-all px-2 py-1.5 border-b-2 border-[#C5A059] font-bold opacity-85">
+                    <span style="color:#D4B45A;">E</span><span style="color:#C85A5E;">S</span>
+                </button>
+                <span class="text-white/25 select-none">/</span>
+                <button onclick="setLanguage('en')" id="lang-pill-en-mobile" aria-label="English"
+                    class="cursor-pointer transition-all px-2 py-1.5 border-b-2 border-transparent font-semibold opacity-45 hover:opacity-85">
+                    <span style="color:#6B8FC7;">E</span><span style="color:#C85A5E;">N</span>
+                </button>
             </div>
             <span class="hpx-anim-location text-xs tracking-wide text-white/55">Santa Catalina, Palma</span>
         </div>
@@ -5953,9 +5933,9 @@
                 const p = pills[l];
                 if (p) {
                     if (lang === l) {
-                        p.className = 'cursor-pointer transition-all px-2 py-1.5 border-b-2 border-[#C5A059] text-[#C5A059] font-bold';
+                        p.className = 'cursor-pointer transition-all px-2 py-1.5 border-b-2 border-[#C5A059] font-bold opacity-85';
                     } else {
-                        p.className = 'cursor-pointer transition-all px-2 py-1.5 border-b-2 border-transparent text-white/60 hover:text-white/90 font-semibold';
+                        p.className = 'cursor-pointer transition-all px-2 py-1.5 border-b-2 border-transparent font-semibold opacity-45 hover:opacity-85';
                     }
                 }
             });
@@ -6243,6 +6223,8 @@
             savedMenuScrollY = window.scrollY;
             mobileMenu.classList.add('menu-active');
             mobileMenu.removeAttribute('inert');
+            const mainHeaderEl = document.getElementById('main-header');
+            if (mainHeaderEl) mainHeaderEl.classList.add('mobile-menu-open');
             if (mobileMenuBtn) {
                 mobileMenuBtn.setAttribute('aria-expanded', 'true');
                 mobileMenuBtn.setAttribute('aria-label', 'Cerrar menú');
@@ -6302,6 +6284,8 @@
             if (mobileMenu) {
                 mobileMenu.classList.remove('menu-active');
                 mobileMenu.setAttribute('inert', '');
+                const mainHeaderEl = document.getElementById('main-header');
+                if (mainHeaderEl) mainHeaderEl.classList.remove('mobile-menu-open');
                 if (mobileMenuBtn) {
                     mobileMenuBtn.setAttribute('aria-expanded', 'false');
                     mobileMenuBtn.setAttribute('aria-label', 'Abrir menú');
