@@ -1993,8 +1993,8 @@
 
             <!-- CTA buttons gemelos (FlowButton afinados) -->
             <div class="w-full flex flex-col items-center justify-center" style="gap: 10px;">
-                <!-- Botón 1: Ver Carta (FlowButton - Dirige al botón Ver Carta Completa) -->
-                <a href="#target-carta-btn" onclick="scrollToCartaButton(); return false;" class="flow-btn flow-btn--slim bg-[#0B0F19]/40 backdrop-blur-xs">
+                <!-- Botón 1: Ver la carta (FlowButton - Abre el visor PDF 2026 en nueva pestaña) -->
+                <a id="hero-carta-pdf-btn" href="./carta-pdf/" target="_blank" rel="noopener" class="flow-btn flow-btn--slim bg-[#0B0F19]/40 backdrop-blur-xs">
                     <!-- Flecha izquierda que entra (arr-2) -->
                     <svg class="flow-btn-arr-left" aria-hidden="true" viewBox="0 0 24 24" stroke-width="2"
                         stroke-linecap="round" stroke-linejoin="round">
@@ -4752,101 +4752,6 @@
     </div>
 
     <!-- Modal Visor de Carta Responsive & Multi-idioma (Dark Luxury / Inmersivo y Limpio) -->
-    <div id="menu-viewer-modal"
-        class="fixed inset-0 z-[9999] hidden bg-[#050508]/98 backdrop-blur-2xl flex flex-col items-center overflow-y-auto overscroll-contain"
-        role="dialog" aria-modal="true" aria-label="Visor de Carta">
-
-        <!-- Barra de Control Superior Sticky con Auto-Hide Inteligente al Scroll -->
-        <div id="menu-viewer-header"
-            class="sticky top-0 z-50 w-full flex items-center justify-between px-3 sm:px-6 py-3 sm:py-3.5 bg-[#070A14]/92 backdrop-blur-md border-b border-[#C5A059]/20 shadow-[0_4px_25px_rgba(0,0,0,0.7)] transition-transform duration-300 ease-out will-change-transform">
-            <!-- Botón Cerrar (Izquierda) -->
-            <button onclick="closeMenuViewer()"
-                class="inline-flex items-center gap-1.5 sm:gap-2 px-3 sm:px-3.5 py-1.5 rounded-full border border-[#C5A059]/40 bg-white/[0.04] hover:bg-[#C5A059]/15 text-[#C5A059] text-[10px] sm:text-[11px] font-bold tracking-[0.16em] sm:tracking-[0.18em] uppercase transition-all duration-300 active:scale-95 cursor-pointer shadow-sm shrink-0">
-                <span class="text-xs leading-none" aria-hidden="true">✕</span>
-                <span data-i18n="menu_close">Cerrar</span>
-            </button>
-
-            <!-- Identificador de Marca Discreto (Centro) -->
-            <div class="flex items-center gap-2 shrink-0">
-                <img src="./assets/logo-luna-llena.webp" alt="Bar Luna Llena" width="106" height="28" loading="lazy"
-                    decoding="async" class="h-6 sm:h-7 w-auto object-contain">
-                <span
-                    class="font-title-md text-xs sm:text-sm tracking-[0.16em] text-white/90 uppercase font-light hidden sm:inline">Carta
-                    Digital</span>
-            </div>
-
-            <!-- Selector de Idioma Segmentado (Derecha) -->
-            <div
-                class="inline-flex items-center p-0.5 rounded-full bg-white/[0.05] border border-[#C5A059]/30 backdrop-blur-sm shadow-inner shrink-0">
-                <!-- Opción ES -->
-                <button onclick="switchMenuLang('es')" id="menu-lang-es"
-                    class="flex items-center gap-1 sm:gap-1.5 px-2.5 sm:px-3 py-1 rounded-full text-[10px] sm:text-[11px] font-bold tracking-wider transition-all duration-300 cursor-pointer bg-gradient-to-r from-[#C5A059] to-[#E5C98D] text-[#070A14] shadow-sm"
-                    aria-label="Carta en Español" title="Español">
-                    <span class="text-xs leading-none" aria-hidden="true">🇪🇸</span>
-                    <span>ES</span>
-                </button>
-                <!-- Opción EN -->
-                <button onclick="switchMenuLang('en')" id="menu-lang-en"
-                    class="flex items-center gap-1 sm:gap-1.5 px-2.5 sm:px-3 py-1 rounded-full text-[10px] sm:text-[11px] font-bold tracking-wider transition-all duration-300 cursor-pointer text-white/60 hover:text-white"
-                    aria-label="Menu in English" title="English">
-                    <span class="text-xs leading-none" aria-hidden="true">🇬🇧</span>
-                    <span>EN</span>
-                </button>
-            </div>
-        </div>
-
-        <!-- Contenedor Continuo de Páginas: Página 1 y Página 2 al deslizar, limpio y sin espacio sobrante en el footer -->
-        <div id="modal-menu-img-view"
-            class="w-full max-w-2xl mx-auto px-2 sm:px-4 pt-4 pb-0 flex flex-col items-center gap-3">
-            <!-- Página 1 -->
-            <div
-                class="w-full rounded-xl sm:rounded-2xl overflow-hidden shadow-[0_10px_35px_rgba(0,0,0,0.6)] border border-[#C5A059]/20 bg-[#0B0F19] transition-all duration-300">
-                <img id="menu-page-1" src="./assets/menu-es-1.webp" alt="Carta Bar Luna Llena Página 1"
-                    class="w-full h-auto block select-none" width="1532" height="1984" loading="lazy"
-                    decoding="async" />
-            </div>
-
-            <!-- Página 2 (Se visualiza deslizando abajo limpiamente) -->
-            <div
-                class="w-full rounded-xl sm:rounded-2xl overflow-hidden shadow-[0_10px_35px_rgba(0,0,0,0.6)] border border-[#C5A059]/20 bg-[#0B0F19] transition-all duration-300">
-                <img id="menu-page-2" src="./assets/menu-es-2.webp" alt="Carta Bar Luna Llena Página 2"
-                    class="w-full h-auto block select-none" width="1532" height="1984" loading="lazy"
-                    decoding="async" />
-            </div>
-
-            <!-- Aviso de Alérgenos: Sin iconos, tipografía limpia y discreta -->
-            <div class="w-full text-center px-4 pt-2 pb-0.5">
-                <p data-i18n="menu_allergens_notice"
-                    class="text-[11px] sm:text-xs text-white/60 font-light leading-relaxed tracking-wide max-w-lg mx-auto">
-                    Si presenta alguna alergia o intolerancia alimentaria, por favor consulte con nuestro personal antes
-                    de realizar su pedido.
-                </p>
-            </div>
-
-            <!-- Footer Compacto de la Carta: Términos, Aviso Legal y Privacidad en horizontal -->
-            <div
-                class="w-full mt-3 pt-3 border-t border-white/10 flex items-center justify-center gap-3 sm:gap-4 text-[10px] sm:text-[11px] uppercase tracking-[0.18em]">
-                <a href="#" onclick="openLegal('aviso'); return false;" data-i18n="menu_legal_aviso"
-                    class="text-white/60 hover:text-[#C5A059] transition-colors py-0.5">Aviso Legal</a>
-                <span class="text-white/20 select-none text-[9px]">·</span>
-                <a href="#" onclick="openLegal('terminos'); return false;" data-i18n="menu_legal_terminos"
-                    class="text-white/60 hover:text-[#C5A059] transition-colors py-0.5">Términos</a>
-                <span class="text-white/20 select-none text-[9px]">·</span>
-                <a href="#" onclick="openLegal('privacidad'); return false;" data-i18n="menu_legal_privacidad"
-                    class="text-white/60 hover:text-[#C5A059] transition-colors py-0.5">Privacidad</a>
-            </div>
-
-            <!-- Animación Halftone Compacta al pie de la Carta (Bar Luna Llena) -->
-            <div id="menu-halftone-wrapper"
-                class="w-full relative overflow-hidden select-none bg-[#070A14] rounded-t-xl rounded-b-none border-t border-x border-white/10 cursor-crosshair mt-1 mb-0 shadow-lg"
-                style="height: clamp(100px, 14vw, 135px); touch-action: pan-y;"
-                title="Interactúa con el cursor o toca para crear ondas">
-                <canvas id="menu-halftone-canvas" class="absolute inset-0 w-full h-full block"
-                    aria-label="Luna llena 🌛"></canvas>
-            </div>
-        </div>
-    </div>
-
     <!-- Cookies Banner -->
     <div id="cookie-banner" role="region" aria-label="Preferencias de cookies"
         class="[--shadow:rgba(60,64,67,0.3)_0_1px_2px_0,rgba(60,64,67,0.15)_0_2px_6px_2px] w-[calc(100%-24px)] md:w-auto rounded-2xl bg-surface-container/95 backdrop-blur-md border border-secondary/20 [box-shadow:var(--shadow)] max-w-[340px] md:max-w-[320px]">
@@ -5231,38 +5136,6 @@
                 }
                 lastMenuScrollPos = currentScroll <= 0 ? 0 : currentScroll;
             }, { passive: true });
-        }
-
-        function switchMenuLang(lang) {
-            menuViewerLang = lang;
-            const p1 = document.getElementById('menu-page-1');
-            const p2 = document.getElementById('menu-page-2');
-            const btnEs = document.getElementById('menu-lang-es');
-            const btnEn = document.getElementById('menu-lang-en');
-
-            if (lang === 'en') {
-                if (p1) p1.src = './assets/menu-en-1.webp';
-                if (p2) p2.src = './assets/menu-en-2.webp';
-                if (btnEn) {
-                    btnEn.className = 'flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-bold tracking-wider transition-all duration-300 cursor-pointer bg-gradient-to-r from-[#C5A059] to-[#E5C98D] text-[#070A14] shadow-sm';
-                }
-                if (btnEs) {
-                    btnEs.className = 'flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-bold tracking-wider transition-all duration-300 cursor-pointer text-white/60 hover:text-white';
-                }
-            } else {
-                if (p1) p1.src = './assets/menu-es-1.webp';
-                if (p2) p2.src = './assets/menu-es-2.webp';
-                if (btnEs) {
-                    btnEs.className = 'flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-bold tracking-wider transition-all duration-300 cursor-pointer bg-gradient-to-r from-[#C5A059] to-[#E5C98D] text-[#070A14] shadow-sm';
-                }
-                if (btnEn) {
-                    btnEn.className = 'flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-bold tracking-wider transition-all duration-300 cursor-pointer text-white/60 hover:text-white';
-                }
-            }
-
-            if (currentLang !== lang && typeof setLanguage === 'function') {
-                setLanguage(lang);
-            }
         }
 
         // Botones de Ver Carta guardan posición de scroll y navegan a la nueva Carta HTML
@@ -6113,17 +5986,18 @@
                 link.setAttribute('href', lang === 'es' ? './carta/' : `./carta/?lang=${encodeURIComponent(lang)}`);
             });
 
+            // Sincronizar botón "Ver la carta" del Hero con el visor PDF 2026
+            const heroPdfBtn = document.getElementById('hero-carta-pdf-btn');
+            if (heroPdfBtn) {
+                heroPdfBtn.setAttribute('href', lang === 'es' ? './carta-pdf/' : './carta-pdf/?lang=en');
+            }
+
             // Update HTML document language
             document.documentElement.setAttribute('lang', lang);
 
             // Update video sound button label
             if (typeof updateSoundButtons === 'function') {
                 updateSoundButtons();
-            }
-
-            // Sincronizar idioma del Visor de Carta
-            if (typeof switchMenuLang === 'function') {
-                switchMenuLang(lang);
             }
 
             // Actualizar subtítulo del carrusel Hero al idioma activo
@@ -6865,6 +6739,9 @@
                 }, customConfig);
 
                 const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+                const snowParam = new URLSearchParams(window.location.search).get('snow');
+                const currentMonth = new Date().getMonth(); // 0=Ene, 1=Feb, 10=Nov, 11=Dic
+                const snowSeason = snowParam === '1' ? true : snowParam === '0' ? false : (currentMonth >= 10 || currentMonth <= 1);
                 let w = 0, h = 0, dpr = 1;
                 let px = -1e5, py = -1e5;
                 let raf = 0;
@@ -6875,6 +6752,9 @@
                 let count = 0;
                 let grainTile = null;
                 let moonEyeAnchor = null;
+                let flakes = [];
+                let snowTop = 0;
+                let snowDrift = [];
                 const ink = hwfHex(config.colors.ink) || [243, 239, 230];
                 const moonColor = hwfHex(config.colors.moon) || [255, 205, 45];
                 const warm = hwfHex(config.colors.warm) || [255, 133, 27];
@@ -7011,6 +6891,37 @@
                     dots = new Float32Array(tmp);
                     count = tmp.length / 10;
 
+                    const wordmarkTopY = Math.max(0, Math.round(posY - cap));
+                    snowTop = Math.max(0, wordmarkTopY - 56);
+
+                    if (!reduced && snowSeason) {
+                        const flakeCount = w < 640 ? 22 : 38;
+                        const bandH = Math.max(80, h - snowTop);
+                        flakes = Array.from({ length: flakeCount }, () => ({
+                            x: Math.random() * w,
+                            y: snowTop + Math.random() * bandH,
+                            r: 4.5 + Math.random() * 4.8,
+                            vy: 0.3 + Math.random() * 0.42,
+                            phase: Math.random() * Math.PI * 2,
+                            angle: Math.random() * Math.PI * 2,
+                            spin: (Math.random() - 0.5) * 0.014,
+                            alpha: 0.42 + Math.random() * 0.46,
+                        }));
+
+                        const step = 6;
+                        snowDrift = [];
+                        for (let x = 0; x <= w + step; x += step) {
+                            const wave =
+                                Math.sin(x * 0.016) * 2.1 +
+                                Math.sin(x * 0.043 + 1.4) * 1.25 +
+                                Math.sin(x * 0.095 + 2.7) * 0.6;
+                            snowDrift.push([x, h - Math.max(4, 7 + wave)]);
+                        }
+                    } else {
+                        flakes = [];
+                        snowDrift = [];
+                    }
+
                     grainTile = document.createElement('canvas');
                     grainTile.width = 256;
                     grainTile.height = 256;
@@ -7114,6 +7025,81 @@
                         ctx.restore();
                     }
 
+                    if (flakes.length > 0) {
+                        const t = now * 0.001;
+                        ctx.save();
+                        ctx.lineCap = 'round';
+                        ctx.lineJoin = 'round';
+                        for (let i = 0; i < flakes.length; i++) {
+                            const f = flakes[i];
+                            f.y += f.vy;
+                            f.x += Math.sin(t + f.phase) * 0.24;
+                            f.angle += f.spin;
+                            if (f.y > h + f.r + 4) {
+                                f.y = snowTop;
+                                f.x = Math.random() * w;
+                            } else if (f.x < -f.r - 4) {
+                                f.x = w + f.r + 4;
+                            } else if (f.x > w + f.r + 4) {
+                                f.x = -f.r - 4;
+                            }
+                            const fadeIn = Math.min(1, Math.max(0, (f.y - snowTop) / 48));
+                            const fadeOut = Math.min(1, Math.max(0, (h - f.y) / 28));
+                            const a = (f.alpha * fadeIn * fadeOut).toFixed(3);
+                            const s = f.r;
+                            ctx.save();
+                            ctx.translate(f.x, f.y);
+                            ctx.rotate(f.angle);
+                            ctx.strokeStyle = `rgba(253, 253, 252, ${a})`;
+                            ctx.fillStyle = `rgba(253, 253, 252, ${a})`;
+                            ctx.lineWidth = Math.max(1, s * 0.17);
+                            ctx.beginPath();
+                            for (let k = 0; k < 6; k++) {
+                                const ang = (k * Math.PI) / 3;
+                                const ca = Math.cos(ang);
+                                const sa = Math.sin(ang);
+                                ctx.moveTo(ca * s * 0.28, sa * s * 0.28);
+                                ctx.lineTo(ca * s, sa * s);
+                                const bx = ca * s * 0.64;
+                                const by = sa * s * 0.64;
+                                const bLen = s * 0.28;
+                                ctx.moveTo(bx, by);
+                                ctx.lineTo(bx + Math.cos(ang - 0.65) * bLen, by + Math.sin(ang - 0.65) * bLen);
+                                ctx.moveTo(bx, by);
+                                ctx.lineTo(bx + Math.cos(ang + 0.65) * bLen, by + Math.sin(ang + 0.65) * bLen);
+                            }
+                            for (let k = 0; k < 6; k++) {
+                                const ang1 = (k * Math.PI) / 3;
+                                const ang2 = ((k + 1) * Math.PI) / 3;
+                                ctx.moveTo(Math.cos(ang1) * s * 0.34, Math.sin(ang1) * s * 0.34);
+                                ctx.lineTo(Math.cos(ang2) * s * 0.34, Math.sin(ang2) * s * 0.34);
+                            }
+                            ctx.stroke();
+                            ctx.beginPath();
+                            ctx.arc(0, 0, Math.max(0.8, s * 0.12), 0, 6.2832);
+                            ctx.fill();
+                            ctx.restore();
+                        }
+                        ctx.restore();
+                    }
+
+                    if (snowDrift.length > 1) {
+                        const grad = ctx.createLinearGradient(0, h - 11, 0, h);
+                        grad.addColorStop(0, 'rgba(238, 245, 255, 0.96)');
+                        grad.addColorStop(1, 'rgba(196, 216, 242, 0.92)');
+                        ctx.save();
+                        ctx.fillStyle = grad;
+                        ctx.beginPath();
+                        ctx.moveTo(0, h);
+                        for (let i = 0; i < snowDrift.length; i++) {
+                            ctx.lineTo(snowDrift[i][0], snowDrift[i][1]);
+                        }
+                        ctx.lineTo(w, h);
+                        ctx.closePath();
+                        ctx.fill();
+                        ctx.restore();
+                    }
+
                     if (grainTile && config.grain > 0) {
                         ctx.globalAlpha = Math.min(1, config.grain) * 0.09;
                         ctx.globalCompositeOperation = 'overlay';
@@ -7126,7 +7112,7 @@
                         ctx.globalCompositeOperation = 'source-over';
                     }
 
-                    awake = moving || ringAge < 900 || px > -1e4;
+                    awake = moving || ringAge < 900 || px > -1e4 || flakes.length > 0;
                 };
 
                 const loop = (now) => {

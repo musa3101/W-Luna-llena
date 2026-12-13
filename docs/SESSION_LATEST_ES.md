@@ -1,47 +1,45 @@
-# Última Sesión - Bar Luna Llena 16 (5 dic 2026)
+# Última Sesión - Bar Luna Llena 16 (7 dic 2026)
 
-## Qué se ha hecho en esta sesión
+## Qué se ha hecho hoy (noche)
 
-### 1. Nueva Carta HTML Editorial en `/nueva carta/`
-- **Diseño editorial en zig-zag sobre papel marfil (`#FAF8F4`)**: inspirada en carta física de restaurante, con títulos en `Fraunces` (`La Carta` y encabezados de sección en rojo hígado `#722024`), cuerpo en `Albert Sans`, numeración en rojo hígado y líneas divisorias finas entre platos.
-- **Header negro fijo con Smart Auto-Hide**: incluye botón `← Cerrar` y selector de idiomas desplegable hacia la izquierda (`ES` / `EN` / `DE`) con rayitas de bandera de alto contraste; se oculta suavemente al bajar y reaparece al subir.
-- **5 Ilustraciones 3D transparentes**: generadas y convertidas a PNG sin fondo (`desayunos.png`, `cafes.png`, `picar.png`, `menus.png`, `combinados.png`) con sombra 3D natural sobre el papel.
-- **Carta real actualizada (29 platos)**: volcado completo de `nueva carta/menu-nuevo.md` con sus precios actualizados en 6 bloques (*Desayunos, Cafés, Sándwiches y Bocadillos, Para Picar, Hamburguesa y Menús, Platos Combinados*) en español, inglés y alemán.
-- **8 Iconos oficiales de alérgenos + Guía inferior**: integrados los 8 PNG oficiales a color (`gluten`, `huevos`, `soja`, `leche`, `frutos`, `mostaza`, `sesamo`, `moluscos`) con etiqueta inline al tocar en móvil (sin tapar texto) y banda separada en piedra arena (`#EFEAE0`) para filtrar por alérgeno.
-- **Verificación responsive**: revisada en escritorio (`1440px`), tablet (`768px`) y móvil (`390px`) sin desbordamientos horizontales.
+### 1. Subida de cambios pendientes a `dev`
+- Subidos a `origin/dev` (`c900038`) los 13 archivos pendientes de la sesión anterior (`carta/menu-nuevo.md`, `fotos de hero/`, `logos/`, `scripts/` y `docs/`).
+
+### 2. Pulido Integral en iPhone / Safari y Desktop (`index.html`, `carta/index.html`, `legal.html`, `legal/index.html`)
+- **Hero & Móvil (`index.html`):** eliminada la flecha inferior (`expand_more`), ajustada la altura (`calc(100lvh + 56px)` en móvil) para que el primer separador no asome detrás de Safari, subidos los botones por encima de la barra flotante y configurado `viewport-fit=cover` + `theme-color` (`#0F1B38`). El botón **«Ver la carta»** del Hero ahora centra el botón **«VER CARTA COMPLETA»**.
+- **Menú Móvil Nuevo (21st.dev *Immersive Full Screen Navigation*):** apertura `clip-path` de derecha a izquierda con **GSAP**, nuevo icono de 3 barras → `✕`, 4 secciones en `Young Serif`, selector `ES / EN` + **«Reservar Mesa»**, redes a la izquierda y *«Santa Catalina, Palma»* a la derecha (sin fotos ni banner ticker dentro).
+- **Banner Rojo Ticker & Separadores BD:** el banner rojo ticker se movió entre **Inicio** y **Sobre Nosotros**; los separadores de las demás secciones pasaron a ser una **línea continua** homenaje a la bandera de Bangladesh (verde + núcleo rojo integrado).
+- **Sobre Nosotros (`#origen`):** nuevo texto real en `ES / EN / DE` (blindado frente a Supabase), quitadas las comillas grandes superiores y añadido el eslogan *«Un lugar para disfrutar, compartir y volver.»* en **Cormorant Garamond Italic** rojo apagado (`#D16066`).
+- **Animación de Títulos (`TextEffect` 21st.dev):** efecto *Blur + Slide* por palabra (`0.85s`, `85ms` entre palabras) en los **7 títulos de sección**, activándose **1 sola vez por carga** al hacer scroll.
+- **Carta Digital (`#carta`):** subtítulo **«Nuestros Platos»**, **1 sola foto** en móvil, flechas en rojo con borde oro, botón **`FrameButton`** (21st.dev), descripciones reales (sin ingredientes inventados) y **3 nuevas fotos WebP** (`burger.webp`, `tapas.webp`, `pepito.webp`).
+- **Reseñas (`#opiniones`):** tarjetas en **crema/arena apagado** (`#EAE3D5 → #DFD7C6`) con texto oscuro y sin píldora en `Comida | Servicio | Ambiente`.
+- **Contacto (`#ubicacion`) & FAQ (`#faq`):** teléfono debajo de `TELÉFONO`, textos en `EB Garamond`, iconos rojo/oro, tarjeta azul Prusia (`#131C32 → #0E1526`) y todas las **FAQ cerradas por defecto**.
+- **Cookies:** aparecen solo al hacer **scroll** hacia la 2.ª/3.ª sección y guardan memoria real de **180 días** (`bar_luna_cookies` + `localStorage`).
+- **Carta Completa (`carta/index.html`):** guía de alérgenos 100% informativa (sin *«Mostrar todos»* ni filtros), mini-sección separada de **Reservar Mesa** con enlace directo a Contacto, añadido el wordmark punteado **«Luna llena 🌛»** (`assets/halftone-footer.js`) y eliminada la franja blanca inferior en Safari iOS.
+- **Páginas Legales (`legal.html` y `legal/index.html`):** eliminado `ES | EN` del header, botón atrás rojo/oro, sin textos de relleno ni píldoras de filtro, y actualizado al **footer oficial completo con «Luna llena 🌛»**.
 
 ---
 
-## Mini-merges y Despliegues de la Sesión
-- `2026-12-05T21:41:31 | feat: añadir nueva carta HTML editorial en /nueva carta | nueva carta/index.html + 5 ilustraciones PNG + 8 iconos PNG de alérgenos | push=1`
-- **Enlace en producción (previa para el dueño)**: `https://barlunallena.pages.dev/nueva%20carta/` (web principal y QR actuales intactos).
-
----
-
-## Archivos modificados / añadidos a producción
-- `nueva carta/index.html` (Nueva carta HTML trilingüe completa, `noindex`).
-- `nueva carta/assets/illustrations/` (`picar.png`, `desayunos.png`, `cafes.png`, `menus.png`, `combinados.png`).
-- `nueva carta/assets/allergens/` (`gluten.png`, `huevos.png`, `soja.png`, `leche.png`, `frutos.png`, `mostaza.png`, `sesamo.png`, `moluscos.png`).
-- `docs/SESSION_LATEST_ES.md` y `docs/ROADMAP.md`.
+## Mini-merges a Producción (`main` / Cloudflare Pages)
+- `2026-12-07T21:22:27 | feat: mobile UX polish, immersive nav, menu & legal updates | index.html carta/index.html legal.html legal/index.html assets/halftone-footer.js assets/burger.webp assets/pepito.webp assets/tapas.webp | push=1` (`1af3b2f` en `main`, `56fb3c1` en `dev`).
 
 ---
 
 ## Problemas solucionados
-1. **Desbordamiento móvil en rejilla CSS**: corregido usando `minmax(0, 1fr)` y CSS explícito sin depender de clases ausentes en `tailwind.min.css`.
-2. **Recuadros en ilustraciones**: eliminados convirtiendo los JPG a PNG con fondo transparente y sombra 3D natural.
-3. **Tooltip de alérgenos tapando el texto en móvil**: reemplazado por etiqueta inline discreta al lado de los iconos al tocar.
-4. **Contraste de banderas y guía de alérgenos**: colores vivos sobre fondo negro y banda dedicada `#EFEAE0` con texto legible.
+1. **Sobreescrituras antiguas desde Supabase:** blindadas las claves `menu_subtitle`, `story_quote`, `story_p1..p3` y las descripciones de los 3 platos en `loadSupabaseContent()`.
+2. **Enlace «Reservar mesa» desde `/carta/`:** corregido el borrado del `#hash` en `index.html` al cargar para que aterrice centrado en el botón de Contacto.
+3. **Franja blanca inferior en `/carta/` (iPhone Safari):** movido `--paper` al contenedor `.carta-page` y fijado `html, body` en `#050608`.
+4. **Limpieza:** eliminada la carpeta temporal de referencias `refe/`.
 
 ---
 
 ## Qué queda pendiente
-- Aprobación final del dueño sobre `https://barlunallena.pages.dev/nueva%20carta/`.
-- Integración de la nueva carta HTML en el botón principal de `index.html` (reemplazando el visor PDF antiguo) y actualización de precios/platos en `index.html` / `carta.html` si aplica.
-- Seguimiento de Search Console y Cloudflare Web Analytics.
+- Conectar `https://barlunallena.pages.dev/carta` en el **Perfil de Empresa de Google Maps** e imprimir los nuevos códigos QR físicos de mesa.
+- Valorar compra de **dominio propio** (`barlunallena.com` / `barlunallena.es`).
 
 ---
 
 ## Qué se recomienda hacer en la próxima sesión
-1. Una vez recibido el OK del dueño, **conectar la nueva carta HTML al botón principal** de `index.html` (y actualizar `_redirects` para `/menu` y `/assets/carta-es.pdf` manteniendo la compatibilidad con los QR de mesa).
-2. Limpiar archivos temporales de trabajo local en `nueva carta/` (`.taste-skill/`, `.jpg` intermedios y `svg` no usados) antes del despliegue definitivo.
-3. Solicitar re-indexación en **Google Search Console** cuando la nueva carta sea oficial en la web principal.
+1. Comprobar la web ya desplegada en producción (`https://barlunallena.pages.dev/`) desde el iPhone y en **PageSpeed Insights**.
+2. Revisar en **Google Search Console** la indexación de `/` y `/carta/`.
+3. Si se compra dominio propio, configurarlo en Cloudflare Pages con redirección `301` desde `pages.dev`.

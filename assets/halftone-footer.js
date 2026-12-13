@@ -62,6 +62,9 @@
         }, customConfig);
 
         const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        const snowParam = new URLSearchParams(window.location.search).get('snow');
+        const currentMonth = new Date().getMonth(); // 0=Ene, 1=Feb, 10=Nov, 11=Dic
+        const snowSeason = snowParam === '1' ? true : snowParam === '0' ? false : (currentMonth >= 10 || currentMonth <= 1);
         let w = 0, h = 0, dpr = 1;
         let px = -1e5, py = -1e5;
         let raf = 0;
@@ -72,6 +75,9 @@
         let count = 0;
         let grainTile = null;
         let moonEyeAnchor = null;
+        let flakes = [];
+        let snowTop = 0;
+        let snowDrift = [];
         const ink = hwfHex(config.colors.ink) || [243, 239, 230];
         const moonColor = hwfHex(config.colors.moon) || [255, 205, 45];
         const warm = hwfHex(config.colors.warm) || [255, 133, 27];
@@ -208,6 +214,37 @@
             dots = new Float32Array(tmp);
             count = tmp.length / 10;
 
+            const wordmarkTopY = Math.max(0, Math.round(posY - cap));
+            snowTop = Math.max(0, wordmarkTopY - 56);
+
+            if (!reduced && snowSeason) {
+                const flakeCount = w < 640 ? 22 : 38;
+                const bandH = Math.max(80, h - snowTop);
+                flakes = Array.from({ length: flakeCount }, () => ({
+                    x: Math.random() * w,
+                    y: snowTop + Math.random() * bandH,
+                    r: 4.5 + Math.random() * 4.8,
+                    vy: 0.3 + Math.random() * 0.42,
+                    phase: Math.random() * Math.PI * 2,
+                    angle: Math.random() * Math.PI * 2,
+                    spin: (Math.random() - 0.5) * 0.014,
+                    alpha: 0.42 + Math.random() * 0.46,
+                }));
+
+                const step = 6;
+                snowDrift = [];
+                for (let x = 0; x <= w + step; x += step) {
+                    const wave =
+                        Math.sin(x * 0.016) * 2.1 +
+                        Math.sin(x * 0.043 + 1.4) * 1.25 +
+                        Math.sin(x * 0.095 + 2.7) * 0.6;
+                    snowDrift.push([x, h - Math.max(4, 7 + wave)]);
+                }
+            } else {
+                flakes = [];
+                snowDrift = [];
+            }
+
             grainTile = document.createElement('canvas');
             grainTile.width = 256;
             grainTile.height = 256;
@@ -310,6 +347,81 @@
                 ctx.restore();
             }
 
+            if (flakes.length > 0) {
+                const t = now * 0.001;
+                ctx.save();
+                ctx.lineCap = 'round';
+                ctx.lineJoin = 'round';
+                for (let i = 0; i < flakes.length; i++) {
+                    const f = flakes[i];
+                    f.y += f.vy;
+                    f.x += Math.sin(t + f.phase) * 0.24;
+                    f.angle += f.spin;
+                    if (f.y > h + f.r + 4) {
+                        f.y = snowTop;
+                        f.x = Math.random() * w;
+                    } else if (f.x < -f.r - 4) {
+                        f.x = w + f.r + 4;
+                    } else if (f.x > w + f.r + 4) {
+                        f.x = -f.r - 4;
+                    }
+                    const fadeIn = Math.min(1, Math.max(0, (f.y - snowTop) / 48));
+                    const fadeOut = Math.min(1, Math.max(0, (h - f.y) / 28));
+                    const a = (f.alpha * fadeIn * fadeOut).toFixed(3);
+                    const s = f.r;
+                    ctx.save();
+                    ctx.translate(f.x, f.y);
+                    ctx.rotate(f.angle);
+                    ctx.strokeStyle = `rgba(253, 253, 252, ${a})`;
+                    ctx.fillStyle = `rgba(253, 253, 252, ${a})`;
+                    ctx.lineWidth = Math.max(1, s * 0.17);
+                    ctx.beginPath();
+                    for (let k = 0; k < 6; k++) {
+                        const ang = (k * Math.PI) / 3;
+                        const ca = Math.cos(ang);
+                        const sa = Math.sin(ang);
+                        ctx.moveTo(ca * s * 0.28, sa * s * 0.28);
+                        ctx.lineTo(ca * s, sa * s);
+                        const bx = ca * s * 0.64;
+                        const by = sa * s * 0.64;
+                        const bLen = s * 0.28;
+                        ctx.moveTo(bx, by);
+                        ctx.lineTo(bx + Math.cos(ang - 0.65) * bLen, by + Math.sin(ang - 0.65) * bLen);
+                        ctx.moveTo(bx, by);
+                        ctx.lineTo(bx + Math.cos(ang + 0.65) * bLen, by + Math.sin(ang + 0.65) * bLen);
+                    }
+                    for (let k = 0; k < 6; k++) {
+                        const ang1 = (k * Math.PI) / 3;
+                        const ang2 = ((k + 1) * Math.PI) / 3;
+                        ctx.moveTo(Math.cos(ang1) * s * 0.34, Math.sin(ang1) * s * 0.34);
+                        ctx.lineTo(Math.cos(ang2) * s * 0.34, Math.sin(ang2) * s * 0.34);
+                    }
+                    ctx.stroke();
+                    ctx.beginPath();
+                    ctx.arc(0, 0, Math.max(0.8, s * 0.12), 0, 6.2832);
+                    ctx.fill();
+                    ctx.restore();
+                }
+                ctx.restore();
+            }
+
+            if (snowDrift.length > 1) {
+                const grad = ctx.createLinearGradient(0, h - 11, 0, h);
+                grad.addColorStop(0, 'rgba(238, 245, 255, 0.96)');
+                grad.addColorStop(1, 'rgba(196, 216, 242, 0.92)');
+                ctx.save();
+                ctx.fillStyle = grad;
+                ctx.beginPath();
+                ctx.moveTo(0, h);
+                for (let i = 0; i < snowDrift.length; i++) {
+                    ctx.lineTo(snowDrift[i][0], snowDrift[i][1]);
+                }
+                ctx.lineTo(w, h);
+                ctx.closePath();
+                ctx.fill();
+                ctx.restore();
+            }
+
             if (grainTile && config.grain > 0) {
                 ctx.globalAlpha = Math.min(1, config.grain) * 0.09;
                 ctx.globalCompositeOperation = 'overlay';
@@ -322,7 +434,7 @@
                 ctx.globalCompositeOperation = 'source-over';
             }
 
-            awake = moving || ringAge < 900 || px > -1e4;
+            awake = moving || ringAge < 900 || px > -1e4 || flakes.length > 0;
         };
 
         const loop = (now) => {

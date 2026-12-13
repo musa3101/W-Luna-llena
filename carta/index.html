@@ -684,6 +684,35 @@
             margin: 0;
             max-width: 34ch;
         }
+        /* Mini-botón discreto para abrir la carta en PDF (más sutil que Reservar mesa) */
+        .carta-pdf-mini-wrap {
+            margin-top: 1.25rem;
+            display: flex;
+            justify-content: flex-start;
+        }
+        .carta-pdf-mini-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.45rem;
+            padding: 0.45rem 0.95rem;
+            border-radius: 9999px;
+            border: 1px solid rgba(35, 31, 27, 0.28);
+            background: rgba(255, 255, 255, 0.45);
+            color: #3D352E;
+            font-size: 10.5px;
+            font-weight: 600;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            text-decoration: none;
+            transition: border-color 0.25s ease, color 0.25s ease, background 0.25s ease, transform 0.2s ease;
+        }
+        .carta-pdf-mini-btn:hover,
+        .carta-pdf-mini-btn:focus-visible {
+            border-color: #722024;
+            color: #722024;
+            background: rgba(114, 32, 36, 0.05);
+            transform: translateY(-1px);
+        }
         /* Botón minimalista Kinetic Skew-Wipe (21st.dev button-6 adaptado al papel cálido) */
         .carta-reserve-wrap {
             display: flex;
@@ -1068,6 +1097,16 @@
                     Si presenta alguna alergia o intolerancia alimentaria, consulte siempre con nuestro personal antes de realizar su pedido.
                 </p>
             </div>
+            <div class="carta-pdf-mini-wrap">
+                <a id="carta-pdf-mini-link" href="../carta-pdf/" target="_blank" rel="noopener" class="carta-pdf-mini-btn">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                        <polyline points="14 2 14 8 20 8"></polyline>
+                    </svg>
+                    <span data-i18n="view_pdf_menu">Ver carta en PDF</span>
+                    <span aria-hidden="true">↗</span>
+                </a>
+            </div>
         </div>
     </section>
 
@@ -1283,6 +1322,7 @@
                 legend_title: 'Guía de Alérgenos', legend_hint: 'Información sobre alérgenos presentes en nuestra carta (Reglamento UE 1169/2011).',
                 carta_reserve_prompt: '¿Reservamos una mesa para tu próxima visita?',
                 menu_allergens_notice: 'Si presenta alguna alergia o intolerancia alimentaria, consulte siempre con nuestro personal antes de realizar su pedido.',
+                view_pdf_menu: 'Ver carta en PDF',
                 footer_slogan: 'El bar del barrio', footer_tooltip_reviews: 'Reseñas', footer_tooltip_maintenance: 'En mantenimiento',
                 footer_col_nav: 'Navegación', footer_col_legal: 'Legal & Pagos', footer_legal_aviso: 'Aviso Legal', footer_legal_terminos: 'Términos y Condiciones', footer_legal_privacidad: 'Privacidad', footer_legal_cookies: 'Cookies',
                 footer_cards: 'Aceptamos tarjetas', footer_copyright: '© 2026 Bar Luna Llena 16. Todos los derechos reservados.', footer_made_by: 'Made by',
@@ -1330,6 +1370,7 @@
                 legend_title: 'Allergen Guide', legend_hint: 'Information on allergens present in our menu (EU Regulation 1169/2011).',
                 carta_reserve_prompt: 'Shall we book a table for your next visit?',
                 menu_allergens_notice: 'If you have any food allergy or intolerance, please always inform our staff before placing your order.',
+                view_pdf_menu: 'View PDF menu',
                 footer_slogan: 'Your neighbourhood bar', footer_tooltip_reviews: 'Reviews', footer_tooltip_maintenance: 'Coming soon',
                 footer_col_nav: 'Navigation', footer_col_legal: 'Legal & Payment', footer_legal_aviso: 'Legal Notice', footer_legal_terminos: 'Terms & Conditions', footer_legal_privacidad: 'Privacy Policy', footer_legal_cookies: 'Cookies Policy',
                 footer_cards: 'Card payments accepted', footer_copyright: '© 2026 Bar Luna Llena 16. All rights reserved.', footer_made_by: 'Made by',
@@ -1377,6 +1418,7 @@
                 legend_title: 'Allergenhinweise', legend_hint: 'Informationen zu Allergenen in unserer Speisekarte (EU-Verordnung 1169/2011).',
                 carta_reserve_prompt: 'Sollen wir einen Tisch für Ihren nächsten Besuch reservieren?',
                 menu_allergens_notice: 'Bei Lebensmittelallergien oder Unverträglichkeiten informieren Sie bitte vor Ihrer Bestellung unser Personal.',
+                view_pdf_menu: 'PDF-Karte ansehen',
                 footer_slogan: 'Die Bar des Viertels', footer_tooltip_reviews: 'Bewertungen', footer_tooltip_maintenance: 'Demnächst',
                 footer_col_nav: 'Navigation', footer_col_legal: 'Rechtliches & Zahlung', footer_legal_aviso: 'Impressum', footer_legal_terminos: 'AGB', footer_legal_privacidad: 'Datenschutz', footer_legal_cookies: 'Cookies',
                 footer_cards: 'Kartenzahlung akzeptiert', footer_copyright: '© 2026 Bar Luna Llena 16. Alle Rechte vorbehalten.', footer_made_by: 'Made by',
@@ -1614,6 +1656,10 @@
                 const key = el.getAttribute('data-i18n');
                 if (dict[key] !== undefined) el.textContent = dict[key];
             });
+            const pdfMiniLink = document.getElementById('carta-pdf-mini-link');
+            if (pdfMiniLink) {
+                pdfMiniLink.setAttribute('href', lang === 'es' ? '../carta-pdf/' : '../carta-pdf/?lang=en');
+            }
             renderLanguageSelector();
             renderAllergenLegend();
             renderMenu();
