@@ -132,6 +132,7 @@
     <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Work+Sans:wght@400;500;600;700&family=Young+Serif&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="../assets/tailwind.min.css">
 
+    <link rel="stylesheet" href="../assets/footer-official.css">
     <style>
         :root {
             --bg-dark: #070A14;
@@ -145,10 +146,10 @@
         }
 
         *, *::before, *::after { box-sizing: border-box; }
-        html, body { max-width: 100%; overflow-x: hidden; background-color: #050608; }
+        html, body { max-width: 100%; overflow-x: hidden; background-color: #060C1C; }
 
         body {
-            background-color: #050608;
+            background-color: #060C1C;
             color: var(--ink);
             font-family: 'Work Sans', -apple-system, BlinkMacSystemFont, sans-serif;
             font-size: 16px;
@@ -800,185 +801,6 @@
             align-items: center;
             gap: 8px;
         }
-
-        /* Nuevo Footer Editorial Compacto (Versión Negro Puro para contrastar con la carta clara) */
-        .ll-footer {
-            background: linear-gradient(180deg, #0A0B0F 0%, #050608 100%);
-            border-top: 1px solid rgba(197, 160, 89, 0.22);
-            padding: 2.5rem 0 1.75rem;
-            color: #ffffff;
-        }
-        .ll-footer-inner {
-            max-width: 1280px;
-            margin: 0 auto;
-            padding: 0 1.25rem;
-        }
-        .ll-footer-top {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 1.15rem;
-            padding-bottom: 1.75rem;
-            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-        }
-        .ll-footer-brand {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 0.7rem;
-            text-align: center;
-            text-decoration: none;
-        }
-        .ll-footer-logo {
-            width: 72px;
-            height: 72px;
-            border-radius: 9999px;
-            border: 1.5px solid rgba(197, 160, 89, 0.45);
-            object-fit: cover;
-            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45);
-            flex-shrink: 0;
-        }
-        .ll-footer-brand-title {
-            font-size: 1.1rem;
-            font-weight: 600;
-            color: #ffffff;
-            letter-spacing: 0.04em;
-            line-height: 1.2;
-            margin: 0;
-        }
-        .ll-footer-brand-slogan {
-            font-size: 10px;
-            color: rgba(197, 160, 89, 0.85);
-            letter-spacing: 0.24em;
-            text-transform: uppercase;
-            margin: 4px 0 0;
-            font-weight: 500;
-        }
-        .wrapper { display: inline-flex; list-style: none; padding: 0; margin: 0; }
-        .ll-footer .wrapper .icon {
-            position: relative;
-            background: rgba(255, 255, 255, 0.04);
-            border: 1px solid rgba(197, 160, 89, 0.3);
-            border-radius: 50%;
-            width: 38px;
-            height: 38px;
-            margin: 5px;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            cursor: pointer;
-            color: #F5F5F3;
-            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.3);
-            transition: all 0.25s cubic-bezier(0.68, -0.55, 0.265, 1.55);
-        }
-        .ll-footer .wrapper .tooltip {
-            position: absolute;
-            top: 0;
-            font-size: 10px;
-            font-weight: 600;
-            letter-spacing: 0.08em;
-            text-transform: uppercase;
-            background: #C5A059;
-            color: #050608;
-            padding: 4px 8px;
-            border-radius: 5px;
-            opacity: 0;
-            pointer-events: none;
-            white-space: nowrap;
-            transition: all 0.25s cubic-bezier(0.68, -0.55, 0.265, 1.55);
-        }
-        .ll-footer .wrapper .icon:hover .tooltip { top: -36px; opacity: 1; }
-        .ll-footer .wrapper .google-maps:hover,
-        .ll-footer .wrapper .google-maps:hover .tooltip { background: #4285F4; border-color: #4285F4; color: #fff; }
-        .ll-footer .wrapper .instagram:hover,
-        .ll-footer .wrapper .instagram:hover .tooltip { background: #e4405f; border-color: #e4405f; color: #fff; }
-        .ll-footer .wrapper .facebook:hover,
-        .ll-footer .wrapper .facebook:hover .tooltip { background: #1877f2; border-color: #1877f2; color: #fff; }
-
-        .ll-footer-nav {
-            display: flex;
-            flex-wrap: wrap;
-            align-items: center;
-            justify-content: center;
-            gap: 10px 28px;
-            padding: 1.5rem 0;
-            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-        }
-        .ll-footer-nav a {
-            font-size: 11px;
-            text-transform: uppercase;
-            letter-spacing: 0.16em;
-            color: rgba(255, 255, 255, 0.74);
-            text-decoration: none;
-            padding: 5px 4px;
-            transition: color 0.25s ease;
-        }
-        .ll-footer-nav a:hover { color: #C5A059; }
-        .ll-footer-nav a.ll-footer-nav-cta { color: #C5A059; font-weight: 600; }
-        .ll-footer-nav a.ll-footer-nav-cta:hover { color: #E5C98D; }
-
-        .ll-footer-meta {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 1.25rem;
-            padding: 1.5rem 0;
-        }
-        .ll-footer-legal {
-            display: flex;
-            flex-wrap: wrap;
-            align-items: center;
-            justify-content: center;
-            gap: 10px 24px;
-        }
-        .ll-footer-legal a {
-            font-size: 10.5px;
-            text-transform: uppercase;
-            letter-spacing: 0.14em;
-            color: rgba(255, 255, 255, 0.58);
-            text-decoration: none;
-            padding: 4px 2px;
-            transition: color 0.25s ease;
-        }
-        .ll-footer-legal a:hover { color: #C5A059; }
-        .ll-footer-cards {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            opacity: 0.9;
-        }
-        .ll-footer-cards-text {
-            font-size: 9.5px;
-            letter-spacing: 0.16em;
-            color: rgba(255, 255, 255, 0.55);
-            text-transform: uppercase;
-        }
-        .ll-footer-bottom {
-            padding-top: 1.25rem;
-            border-top: 1px solid rgba(255, 255, 255, 0.08);
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            gap: 6px;
-            text-align: center;
-        }
-        .ll-footer-copy {
-            font-size: 10px;
-            letter-spacing: 0.15em;
-            text-transform: uppercase;
-            color: rgba(255, 255, 255, 0.52);
-            font-weight: 300;
-        }
-        @media (min-width: 768px) {
-            .ll-footer { padding: 3rem 0 2rem; }
-            .ll-footer-inner { padding: 0 2.5rem; }
-            .ll-footer-logo { width: 80px; height: 80px; }
-            .ll-footer-nav { gap: 12px 36px; }
-            .ll-footer-legal { gap: 10px 30px; }
-            .ll-footer-meta { flex-direction: row; justify-content: space-between; align-items: center; }
-            .ll-footer-bottom { flex-direction: row; justify-content: space-between; text-align: left; }
-        }
     </style>
 </head>
 <body>
@@ -1179,8 +1001,8 @@
                 <a href="../index.html#inicio" data-i18n="nav_inicio" class="font-body-md">Inicio</a>
                 <a href="../index.html#origen" data-i18n="nav_historia" class="font-body-md">Historia</a>
                 <a href="#carta-digital" data-i18n="nav_carta" class="font-body-md">Carta</a>
-                <a href="../index.html#ubicacion" data-i18n="nav_ubicacion" class="font-body-md">Ubicación</a>
-                <a href="../index.html#reserva-seccion" data-i18n="btn_reservar_short" class="font-body-md ll-footer-nav-cta">Reservar</a>
+                <a href="../index.html#ubicacion" data-i18n="nav_ubicacion" class="font-body-md">Dónde estamos</a>
+                <a href="../index.html#reserva-seccion" data-i18n="btn_reservar_short" class="font-body-md ll-footer-nav-cta">Reservar Mesa</a>
             </nav>
 
             <div class="ll-footer-meta">
@@ -1205,17 +1027,17 @@
             </div>
 
             <div class="ll-footer-bottom">
-                <span data-i18n="footer_copyright" class="font-body-md ll-footer-copy">© 2026 Bar Luna Llena 16. Todos los derechos reservados.</span>
+                <span data-i18n="footer_copyright" class="font-body-md ll-footer-copy">© 2026 Bar Luna Llena. Todos los derechos reservados.</span>
                 <span class="font-body-md ll-footer-copy">
-                    <span data-i18n="footer_made_by">Made by</span>
+                    <span data-i18n="footer_made_by">Desarrollado por</span>
                     <a href="https://mynextbymusa.com" target="_blank" rel="noopener noreferrer"
-                        class="text-secondary font-medium tracking-[0.22em] hover:opacity-100 opacity-90 transition-opacity no-underline">MYNEXT</a>
+                        class="ll-footer-mynext">MYNEXT</a>
                 </span>
             </div>
         </div>
     </footer>
 
-    <div id="halftone-wordmark-wrapper" style="width:100%; position:relative; overflow:hidden; user-select:none; cursor:crosshair; height:clamp(112px, 21vw, 260px); padding-bottom:env(safe-area-inset-bottom, 0px); touch-action:pan-y; background:#050608;" title="Interactúa con el cursor o toca para crear ondas">
+    <div id="halftone-wordmark-wrapper" style="width:100%; position:relative; overflow:hidden; user-select:none; cursor:crosshair; height:clamp(112px, 21vw, 260px); padding-bottom:env(safe-area-inset-bottom, 0px); touch-action:pan-y; background:#060C1C;" title="Interactúa con el cursor o toca para crear ondas">
         <canvas id="halftone-wordmark-canvas" style="position:absolute; inset:0; width:100%; height:100%; display:block;" aria-label="Luna llena 🌛"></canvas>
     </div>
 
@@ -1313,7 +1135,7 @@
             es: {
                 page_title: 'Carta Oficial | Bar Luna Llena 16 — Santa Catalina, Palma',
                 close_label: 'Volver',
-                nav_inicio: 'Inicio', nav_historia: 'Historia', nav_carta: 'Carta', nav_ubicacion: 'Ubicación', btn_reservar_short: 'Reservar', btn_reservar_mesa: 'Reservar mesa',
+                nav_inicio: 'Inicio', nav_historia: 'Historia', nav_carta: 'Carta', nav_ubicacion: 'Dónde estamos', btn_reservar_short: 'Reservar Mesa', btn_reservar_mesa: 'Reservar mesa',
                 giant_word: 'La Carta',
                 cat_all: 'Todos', cat_desayunos: 'Desayunos', cat_cafes: 'Cafés',
                 cat_sand_boc: 'Sándwiches & Bocadillos', cat_sandwiches: 'Sándwiches', cat_bocadillos: 'Bocadillos',
@@ -1325,7 +1147,7 @@
                 view_pdf_menu: 'Ver carta en PDF',
                 footer_slogan: 'El bar del barrio', footer_tooltip_reviews: 'Reseñas', footer_tooltip_maintenance: 'En mantenimiento',
                 footer_col_nav: 'Navegación', footer_col_legal: 'Legal & Pagos', footer_legal_aviso: 'Aviso Legal', footer_legal_terminos: 'Términos y Condiciones', footer_legal_privacidad: 'Privacidad', footer_legal_cookies: 'Cookies',
-                footer_cards: 'Aceptamos tarjetas', footer_copyright: '© 2026 Bar Luna Llena 16. Todos los derechos reservados.', footer_made_by: 'Made by',
+                footer_cards: 'Aceptamos tarjetas', footer_copyright: '© 2026 Bar Luna Llena. Todos los derechos reservados.', footer_made_by: 'Desarrollado por',
                 dishes: {
                     1: 'Café + tostada con tomate o croissant',
                     2: 'Café + tostada con huevo revuelto',
@@ -1361,7 +1183,7 @@
             en: {
                 page_title: 'Official Menu | Bar Luna Llena 16 — Santa Catalina, Palma',
                 close_label: 'Back',
-                nav_inicio: 'Home', nav_historia: 'Our Story', nav_carta: 'Menu', nav_ubicacion: 'Location', btn_reservar_short: 'Book', btn_reservar_mesa: 'Book a table',
+                nav_inicio: 'Home', nav_historia: 'Our Story', nav_carta: 'Menu', nav_ubicacion: 'Find us', btn_reservar_short: 'Book a Table', btn_reservar_mesa: 'Book a table',
                 giant_word: 'The Menu',
                 cat_all: 'All', cat_desayunos: 'Breakfast', cat_cafes: 'Coffees',
                 cat_sand_boc: 'Sandwiches & Baguettes', cat_sandwiches: 'Sandwiches', cat_bocadillos: 'Baguettes',
@@ -1373,7 +1195,7 @@
                 view_pdf_menu: 'View PDF menu',
                 footer_slogan: 'Your neighbourhood bar', footer_tooltip_reviews: 'Reviews', footer_tooltip_maintenance: 'Coming soon',
                 footer_col_nav: 'Navigation', footer_col_legal: 'Legal & Payment', footer_legal_aviso: 'Legal Notice', footer_legal_terminos: 'Terms & Conditions', footer_legal_privacidad: 'Privacy Policy', footer_legal_cookies: 'Cookies Policy',
-                footer_cards: 'Card payments accepted', footer_copyright: '© 2026 Bar Luna Llena 16. All rights reserved.', footer_made_by: 'Made by',
+                footer_cards: 'Card payments accepted', footer_copyright: '© 2026 Bar Luna Llena. All rights reserved.', footer_made_by: 'Developed by',
                 dishes: {
                     1: 'Coffee + tomato toast or croissant',
                     2: 'Coffee + scrambled eggs on toast',
@@ -1421,7 +1243,7 @@
                 view_pdf_menu: 'PDF-Karte ansehen',
                 footer_slogan: 'Die Bar des Viertels', footer_tooltip_reviews: 'Bewertungen', footer_tooltip_maintenance: 'Demnächst',
                 footer_col_nav: 'Navigation', footer_col_legal: 'Rechtliches & Zahlung', footer_legal_aviso: 'Impressum', footer_legal_terminos: 'AGB', footer_legal_privacidad: 'Datenschutz', footer_legal_cookies: 'Cookies',
-                footer_cards: 'Kartenzahlung akzeptiert', footer_copyright: '© 2026 Bar Luna Llena 16. Alle Rechte vorbehalten.', footer_made_by: 'Made by',
+                footer_cards: 'Kartenzahlung akzeptiert', footer_copyright: '© 2026 Bar Luna Llena. Alle Rechte vorbehalten.', footer_made_by: 'Entwickelt von',
                 dishes: {
                     1: 'Kaffee + Tomatentoast oder Croissant',
                     2: 'Kaffee + Toast mit Rührei',
@@ -1693,7 +1515,7 @@
                     verticalStretch: 1.22,
                     moonEye: true,
                     colors: {
-                        background: '#050608',
+                        background: '#060C1C',
                         ink: '#F3EFE6',
                         moon: '#FFCD2D',
                         warm: '#FF851B'
