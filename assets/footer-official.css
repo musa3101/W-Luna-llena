@@ -1,0 +1,320 @@
+/* ==========================================================================
+   Footer Editorial Oficial (Azul Marino Oscuro) — Bar Luna Llena 16
+   Fuente única de verdad sincronizada con index.html
+   ========================================================================== */
+
+.ll-footer {
+    background: linear-gradient(180deg, #081024 0%, #060C1C 100%);
+    border-top: 1px solid rgba(197, 160, 89, 0.22);
+    padding: 2.5rem 0 1.75rem;
+    width: 100%;
+    color: #ffffff;
+    font-family: 'Work Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+.ll-footer-inner {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 0 1.25rem;
+}
+
+.ll-footer-top {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.15rem;
+    padding-bottom: 1.75rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+.ll-footer-brand {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.7rem;
+    text-align: center;
+    text-decoration: none;
+    transition: transform 0.3s ease;
+}
+
+.ll-footer-brand:hover {
+    transform: scale(1.02);
+}
+
+.ll-footer-logo {
+    width: 72px;
+    height: 72px;
+    border-radius: 9999px;
+    border: 1.5px solid rgba(197, 160, 89, 0.45);
+    object-fit: cover;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+    flex-shrink: 0;
+}
+
+.ll-footer-brand-title {
+    font-family: 'Young Serif', Georgia, serif;
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: #ffffff;
+    letter-spacing: 0.04em;
+    line-height: 1.2;
+    margin: 0;
+}
+
+.ll-footer-brand-slogan {
+    font-family: 'Work Sans', sans-serif;
+    font-size: 10px;
+    color: rgba(197, 160, 89, 0.85);
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    margin: 4px 0 0;
+    font-weight: 500;
+}
+
+/* Botones sociales oficiales (.wrapper .icon) */
+.ll-footer .wrapper {
+    display: inline-flex;
+    flex-wrap: wrap;
+    list-style: none;
+    width: auto;
+    padding: 0;
+    margin: 0;
+    justify-content: center;
+    font-family: 'Work Sans', sans-serif;
+}
+
+.ll-footer .wrapper .icon {
+    position: relative;
+    background: #111625;
+    border-radius: 50%;
+    margin: 5px;
+    width: 38px;
+    height: 38px;
+    font-size: 15px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.28);
+    cursor: pointer;
+    transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.25s ease, background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+    color: #F5F5F3;
+    border: 1px solid rgba(197, 160, 89, 0.3);
+}
+
+.ll-footer .wrapper .icon:hover {
+    transform: translateY(-5px) scale(1.07);
+}
+
+.ll-footer .wrapper .tooltip {
+    position: absolute;
+    top: 0;
+    font-size: 10px;
+    font-weight: 600;
+    background: #C5A059;
+    color: #0B0F19;
+    padding: 4px 8px;
+    border-radius: 5px;
+    box-shadow: 0 10px 10px rgba(0, 0, 0, 0.1);
+    opacity: 0;
+    pointer-events: none;
+    transition: all 0.3s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+
+.ll-footer .wrapper .tooltip::before {
+    position: absolute;
+    content: "";
+    height: 8px;
+    width: 8px;
+    background: #C5A059;
+    bottom: -3px;
+    left: 50%;
+    transform: translate(-50%) rotate(45deg);
+    transition: all 0.3s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+}
+
+.ll-footer .wrapper .icon:hover .tooltip {
+    top: -38px;
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+}
+
+.ll-footer .wrapper .icon:hover span,
+.ll-footer .wrapper .icon:hover .tooltip {
+    text-shadow: 0px -1px 0px rgba(0, 0, 0, 0.1);
+}
+
+.ll-footer .wrapper .facebook:hover,
+.ll-footer .wrapper .facebook:hover .tooltip,
+.ll-footer .wrapper .facebook:hover .tooltip::before {
+    background: #1877f2;
+    color: #ffffff;
+    border-color: #1877f2;
+}
+
+.ll-footer .wrapper .google-maps:hover,
+.ll-footer .wrapper .google-maps:hover .tooltip,
+.ll-footer .wrapper .google-maps:hover .tooltip::before {
+    background: #4285F4;
+    color: #ffffff;
+    border-color: #4285F4;
+}
+
+.ll-footer .wrapper .instagram:hover,
+.ll-footer .wrapper .instagram:hover .tooltip,
+.ll-footer .wrapper .instagram:hover .tooltip::before {
+    background: #e4405f;
+    color: #ffffff;
+    border-color: #e4405f;
+}
+
+/* Navegación Horizontal */
+.ll-footer-nav {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 10px 28px;
+    padding: 1.5rem 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+.ll-footer-nav a {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.16em;
+    color: rgba(255, 255, 255, 0.74);
+    text-decoration: none;
+    padding: 5px 4px;
+    transition: color 0.25s ease;
+}
+
+.ll-footer-nav a:hover {
+    color: #C5A059;
+}
+
+.ll-footer-nav a.ll-footer-nav-cta {
+    color: #C5A059;
+    font-weight: 600;
+}
+
+.ll-footer-nav a.ll-footer-nav-cta:hover {
+    color: #E5C98D;
+}
+
+/* Legal & Métodos de Pago */
+.ll-footer-meta {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.25rem;
+    padding: 1.5rem 0;
+}
+
+.ll-footer-legal {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 10px 24px;
+}
+
+.ll-footer-legal a {
+    font-size: 10.5px;
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    color: rgba(255, 255, 255, 0.58);
+    text-decoration: none;
+    padding: 4px 2px;
+    transition: color 0.25s ease;
+}
+
+.ll-footer-legal a:hover {
+    color: #C5A059;
+}
+
+.ll-footer-cards {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    opacity: 0.9;
+}
+
+.ll-footer-cards-text {
+    font-size: 9.5px;
+    letter-spacing: 0.16em;
+    color: rgba(255, 255, 255, 0.55);
+    text-transform: uppercase;
+}
+
+/* Copyright & Créditos */
+.ll-footer-bottom {
+    padding-top: 1.25rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.07);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    text-align: center;
+}
+
+.ll-footer-copy {
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.52);
+    font-weight: 300;
+}
+
+.ll-footer-mynext {
+    color: #C5A059;
+    font-weight: 500;
+    letter-spacing: 0.22em;
+    text-decoration: none;
+    opacity: 0.9;
+    transition: opacity 0.2s ease;
+}
+
+.ll-footer-mynext:hover {
+    opacity: 1;
+}
+
+@media (min-width: 768px) {
+    .ll-footer {
+        padding: 3rem 0 2rem;
+    }
+
+    .ll-footer-inner {
+        padding: 0 2.5rem;
+    }
+
+    .ll-footer-logo {
+        width: 80px;
+        height: 80px;
+    }
+
+    .ll-footer-nav {
+        gap: 12px 36px;
+    }
+
+    .ll-footer-legal {
+        gap: 10px 30px;
+    }
+
+    .ll-footer-meta {
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .ll-footer-bottom {
+        flex-direction: row;
+        justify-content: space-between;
+        text-align: left;
+    }
+}
